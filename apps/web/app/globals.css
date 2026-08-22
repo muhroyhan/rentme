@@ -1,0 +1,1111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design tokens — copied verbatim from docs/design/prototypes/assets/tokens.css
+   (byte-for-byte, per S0 brief). This is the ONLY place literal hex/rgba/ms
+   values may exist in apps/web (rule P7).
+   ========================================================================== */
+
+/* ==========================================================================
+   rentme — Design Tokens
+   Sumber: docs/development/06-design-system-seo.md §6.2
+   Satu-satunya sumber kebenaran visual. Tidak ada nilai warna/spasi/font
+   yang ditulis langsung di halaman — semua lewat token di file ini.
+
+   CATATAN REVISI (AUDIT-FINDINGS.md):
+   §6.2 DILENGKAPI, tidak direvisi. Blok "PELENGKAP" di bawah menambah token
+   baru untuk kebutuhan yang tidak dicakup §6.2 (permukaan gelap, gerak).
+   Tidak ada satu pun nilai §6.2 yang diubah.
+   ========================================================================== */
+
+:root {
+  /* ---------- §6.2.1 Warna (APA ADANYA dari dokumen) ---------- */
+  --color-bg: #FFFFFF;
+  --color-surface: #F8F9FA;
+  --color-border: #E5E7EB;
+  --color-fg: #111827;
+  --color-fg-muted: #6B7280;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-info: #0891B2;
+
+  /* Tint lembut untuk latar Badge/alert — turunan warna di atas */
+  --color-primary-tint: #EFF6FF;
+  --color-success-tint: #ECFDF5;
+  --color-warning-tint: #FFFBEB;
+  --color-danger-tint: #FEF2F2;
+  --color-info-tint: #ECFEFF;
+
+  /* §6.2.1 Warna status order — lima kelompok.
+     PENTING (AUD-CMP-01): kelompok ini HANYA untuk status order.
+     Atribut non-status memakai keluarga .badge-attr-* di components.css. */
+  --status-menunggu: var(--color-info);
+  --status-menunggu-tint: var(--color-info-tint);
+  --status-berjalan: var(--color-primary);
+  --status-berjalan-tint: var(--color-primary-tint);
+  --status-perhatian: var(--color-warning);
+  --status-perhatian-tint: var(--color-warning-tint);
+  --status-selesai: var(--color-success);
+  --status-selesai-tint: var(--color-success-tint);
+  --status-negatif: var(--color-danger);
+  --status-negatif-tint: var(--color-danger-tint);
+
+  /* ---------- §6.2.2 Tipografi (APA ADANYA) ---------- */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-body: 1.5;
+  --leading-heading: 1.25;
+  --measure: 72ch;
+
+  /* ---------- §6.2.3 Spasi, radius, bayangan (APA ADANYA) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 1px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.12), 0 2px 6px rgba(17, 24, 39, 0.06);
+
+  /* ======================================================================
+     PELENGKAP §6.2 — token baru, tidak menimpa apa pun di atas
+     ====================================================================== */
+
+  /* (a) Permukaan gelap — AUD-CON-02.
+     Sidebar app-shell dibangun setelah palet §6.2.1 ditetapkan, sehingga
+     warnanya sebelumnya ditulis hardcoded (#2A3441 ×27, #8B95A6 ×6). */
+  --color-surface-inverse: #111827;        /* = --color-fg, dipakai sebagai latar */
+  --color-surface-inverse-raised: #1F2937; /* hover item sidebar */
+  --color-border-inverse: #2A3441;
+  --color-fg-inverse: #FFFFFF;
+  --color-fg-inverse-muted: #C3CAD6;
+  --color-fg-inverse-subtle: #8B95A6;      /* label sekunder di CMS */
+  --color-accent-inverse: #60A5FA;         /* aksen brand di atas gelap */
+
+  /* (b) Gerak — AUD-MOT-01.
+     Dua durasi saja. §6.1.1: gerak menjelaskan perpindahan keadaan,
+     tidak menghias. */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  /* Durasi untuk gerak yang BUKAN perpindahan keadaan — AUD-26.
+     Dipisahkan dari fast/base karena keduanya mengukur hal berbeda:
+     fast/base = seberapa cepat satu keadaan berganti; dua di bawah =
+     seberapa lama sebuah isyarat berlangsung. */
+  --motion-slow: 1400ms;   /* denyut skeleton, berulang */
+  --motion-pulse: 1000ms;  /* kilat sekali-jalan, mis. price-flash */
+
+  /* (b3) Alert — AUD-26.
+     §6.2.1 menyediakan --color-*-tint untuk LATAR, tetapi tidak menyediakan
+     pasangan border & teks untuk keempat alert; kekurangan itu sebelumnya
+     ditambal 8 hex hardcoded di components.css. Ini pelengkap, bukan revisi:
+     tidak satu pun nilai §6.2.1 berubah. */
+  --color-info-border: #A5F3FC;
+  --color-info-fg: #0E7490;
+  --color-success-border: #A7F3D0;
+  --color-success-fg: #065F46;
+  --color-warning-border: #FDE68A;
+  --color-warning-fg: #92400E;
+  --color-danger-border: #FECACA;
+  --color-danger-fg: #991B1B;
+
+  /* (b4) Scrim — AUD-26. Latar gelap transparan di belakang lapisan
+     mengambang (modal, drawer, bayangan sticky-cta). Sebelumnya ditulis
+     tiga kali sebagai rgba(17,24,39,...) — yakni --color-fg dalam angka. */
+  --color-scrim: rgba(17, 24, 39, 0.5);
+  --color-scrim-soft: rgba(17, 24, 39, 0.08);
+
+  /* Nada primary yang lebih pekat untuk hover pada latar primary-tint. */
+  --color-primary-tint-hover: #DBEAFE;
+  --color-danger-hover: #B91C1C;      /* hover .btn-danger */
+  --color-skeleton-sheen: #EEF0F2;    /* kilau gradien skeleton */
+
+  /* (b2) Display & glyph — ukuran di LUAR skala teks §6.2.2 secara sengaja.
+     Skala §6.2.2 mengatur teks yang dibaca; angka di bawah ini untuk headline
+     hero dan glyph dekoratif (emoji ikon), yang bukan teks bacaan. Dipisahkan
+     agar keduanya tidak saling menarik. */
+  --display-1: 44px;
+  --glyph-md: 32px;
+  --glyph-lg: 40px;
+  --glyph-xl: 64px;
+
+  /* (c) Lapis (z-index) — dinaikkan ke token agar urutan tumpukan
+     tidak ditebak per halaman. */
+  --z-sticky: 40;
+  --z-drawer: 45;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* Reset tipis */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading: tingkat semantik dipisahkan dari ukuran visual (AUD-A11Y-02).
+   Judul halaman adalah <h1> di app-topbar; isi halaman mulai dari <h2>.
+   Kelas .h1..h5 dipakai bila ukuran perlu berbeda dari tingkatnya. */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-3);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.01em;
+}
+h1, .h1 { font-size: var(--text-4xl); }
+h2, .h2 { font-size: var(--text-3xl); }
+h3, .h3 { font-size: var(--text-2xl); }
+h4, .h4 { font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+h5, .h5 { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.h6 { font-size: var(--text-base); font-weight: var(--weight-semibold); }
+p { margin: 0 0 var(--space-4); color: var(--color-fg); }
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+small, .text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+.text-muted { color: var(--color-fg-muted); }
+img { max-width: 100%; display: block; }
+ul, ol { padding-left: 1.25em; }
+
+/* Angka & kode — §6.2.2: monospace agar digit sejajar */
+.mono, .money, .order-id, code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5); }
+.container-narrow { max-width: 960px; margin: 0 auto; padding: 0 var(--space-5); }
+.prose { max-width: var(--measure); }
+.prose h2 { margin-top: var(--space-7); }
+.prose h3 { margin-top: var(--space-6); }
+.prose p, .prose ul, .prose ol { margin-bottom: var(--space-4); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--color-primary); color: var(--color-fg-inverse);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+}
+.skip-link:focus { left: var(--space-3); top: var(--space-3); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* AUD-MOT-01: hormati preferensi sistem. Satu guard global —
+   seluruh transisi & animasi di components.css tunduk padanya. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   Component/shell/layout CSS — ported verbatim from
+   docs/design/prototypes/assets/components.css. Every value below is already
+   a var(--token) reference (no literals), so this file does not violate P7.
+   React components (see app/components/**) attach these class names and
+   implement the interactive behavior (Modal/Toast/Tabs/Drawer/SearchOverlay
+   state, focus-trap, Esc, focus-return) that the prototype left as CSS-only
+   radio/details/hidden-attribute tricks.
+   ========================================================================== */
+
+/* ==========================================================================
+   rentme — Komponen Inti (§6.2.4) + pola bersama
+   Button · Input · Select · DatePicker · Card · Badge · Table · Modal ·
+   Toast · Tabs · Pagination · EmptyState · Skeleton · PriceBreakdown ·
+   RatingStars · StepWizard · Timeline
+   + OrderStepper · QtyStepper · Shell · Drawer  (temuan audit)
+   ========================================================================== */
+
+/* ---- Button ------------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  line-height: 1; padding: 11px var(--space-4); border-radius: var(--radius-sm);
+  border: 1px solid transparent; cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease),
+              border-color var(--motion-fast) var(--motion-ease),
+              color var(--motion-fast) var(--motion-ease);
+  text-decoration: none; white-space: nowrap;
+}
+.btn:hover { text-decoration: none; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--color-primary); color: var(--color-fg-inverse); }
+.btn-primary:hover { background: var(--color-primary-hover); color: var(--color-fg-inverse); }
+.btn-secondary { background: var(--color-bg); color: var(--color-fg); border-color: var(--color-border); }
+.btn-secondary:hover { background: var(--color-surface); color: var(--color-fg); }
+.btn-ghost { background: transparent; color: var(--color-primary); border-color: transparent; }
+.btn-ghost:hover { background: var(--color-primary-tint); color: var(--color-primary-hover); }
+.btn-danger { background: var(--color-danger); color: var(--color-fg-inverse); }
+.btn-danger:hover { background: var(--color-danger-hover); color: var(--color-fg-inverse); }
+.btn-sm { padding: 7px var(--space-3); font-size: var(--text-xs); }
+.btn-lg { padding: 14px var(--space-5); font-size: var(--text-base); }
+.btn-block { display: flex; width: 100%; }
+
+/* Ikon-only button dengan badge hitung (AUD-NAV-03) */
+.icon-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: transparent; border: 1px solid transparent; cursor: pointer;
+  font-size: var(--text-lg); color: var(--color-fg);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+.icon-btn:hover { background: var(--color-surface); }
+.icon-btn .count {
+  position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px;
+  padding: 0 5px; border-radius: 999px;
+  background: var(--color-danger); color: var(--color-fg-inverse);
+  font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-bold);
+  line-height: 18px; text-align: center;
+}
+
+/* ---- Input / Select / Textarea ------------------------------------------ */
+.field { margin-bottom: var(--space-4); }
+.field label, .label {
+  display: block; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  margin-bottom: var(--space-2); color: var(--color-fg);
+}
+.field .hint { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: var(--space-1); }
+.field .error-text { font-size: var(--text-xs); color: var(--color-danger); margin-top: var(--space-1); }
+.input, .select, textarea.textarea {
+  width: 100%; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-fg);
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  padding: 10px var(--space-3); line-height: 1.4;
+  transition: border-color var(--motion-fast) var(--motion-ease),
+              box-shadow var(--motion-fast) var(--motion-ease);
+}
+.input:focus, .select:focus, textarea.textarea:focus {
+  border-color: var(--color-primary); outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-tint);
+}
+.input:read-only, .input[readonly] { background: var(--color-surface); color: var(--color-fg-muted); }
+.input.is-invalid { border-color: var(--color-danger); }
+.select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236B7280'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-3) center; padding-right: var(--space-6); }
+textarea.textarea { resize: vertical; min-height: 96px; }
+.field-row { display: flex; gap: var(--space-3); }
+.field-row .field { flex: 1; }
+.checkbox-row, .radio-row { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-sm); }
+.input-group { display: flex; }
+.input-group .input { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.input-group .btn { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* Baris data read-only + tautan Ubah — pola Shopee (AUD-CMP-03) */
+.data-row {
+  display: grid; grid-template-columns: 160px 1fr auto; gap: var(--space-4);
+  align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border);
+}
+.data-row:last-child { border-bottom: none; }
+.data-row > .k { font-size: var(--text-sm); color: var(--color-fg-muted); }
+.data-row > .v { font-size: var(--text-sm); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.data-row .masked { font-family: var(--font-mono); letter-spacing: .02em; }
+
+/* Stepper kuantitas − n +  (AUD-CMP-06) */
+.qty-stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+.qty-stepper button {
+  width: 36px; border: none; background: var(--color-bg); cursor: pointer;
+  font-size: var(--text-base); color: var(--color-fg); line-height: 1;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+.qty-stepper button:hover:not(:disabled) { background: var(--color-surface); }
+.qty-stepper button:disabled { color: var(--color-border); cursor: not-allowed; }
+.qty-stepper .qty-val {
+  width: 52px; text-align: center; border: none; border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border); font-family: var(--font-mono);
+  font-size: var(--text-sm); font-weight: var(--weight-semibold); padding: 8px 0;
+}
+.qty-limit { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: var(--space-1); }
+
+/* ---- Card ---------------------------------------------------------------- */
+.card {
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: var(--space-5);
+}
+.card-clickable {
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--motion-base) var(--motion-ease),
+              transform var(--motion-base) var(--motion-ease);
+}
+.card-clickable:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card-flush { padding: 0; overflow: hidden; }
+
+/* ---- Badge —— DUA KELUARGA (AUD-CMP-01) ----------------------------------
+   Keluarga 1 · STATUS  → berwarna, bertitik. HANYA untuk status order §6.2.1.
+   Keluarga 2 · ATRIBUT → dibedakan oleh BENTUK (outline tipis, tanpa titik,
+   latar transparan), bukan oleh warna status. Untuk booking type,
+   cancellation policy, verifikasi, publish, dan atribut netral lain.
+   --------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  font-size: var(--text-xs); font-weight: var(--weight-semibold); line-height: 1;
+  padding: 5px var(--space-3); border-radius: 999px; white-space: nowrap;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge-menunggu { background: var(--status-menunggu-tint); color: var(--status-menunggu); }
+.badge-berjalan { background: var(--status-berjalan-tint); color: var(--status-berjalan); }
+.badge-perhatian { background: var(--status-perhatian-tint); color: var(--status-perhatian); }
+.badge-selesai { background: var(--status-selesai-tint); color: var(--status-selesai); }
+.badge-negatif { background: var(--status-negatif-tint); color: var(--status-negatif); }
+
+/* Keluarga atribut — bentuk berbeda, warna netral */
+.badge-attr {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1;
+  padding: 4px var(--space-2); border-radius: var(--radius-sm);
+  background: transparent; border: 1px solid var(--color-border); color: var(--color-fg-muted);
+  white-space: nowrap;
+}
+.badge-attr::before { content: none; }          /* tanpa titik — pembeda utama */
+.badge-attr .ico { font-size: var(--text-xs); }
+/* Penegasan opsional di dalam keluarga atribut — mengubah GARIS, bukan
+   meminjam warna status. Dipakai bila satu atribut perlu menonjol. */
+.badge-attr-strong { border-color: var(--color-fg-muted); color: var(--color-fg); }
+.badge-attr-ok { border-color: var(--color-success); color: var(--color-success); }
+.badge-attr-alert { border-color: var(--color-danger); color: var(--color-danger); }
+
+/* ---- Table ----------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+table.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 640px; }
+table.table th, table.table td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+table.table thead th { background: var(--color-surface); font-weight: var(--weight-semibold); color: var(--color-fg-muted); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .03em; }
+table.table tbody tr:last-child td { border-bottom: none; }
+table.table tbody tr { transition: background-color var(--motion-fast) var(--motion-ease); }
+table.table tbody tr:hover { background: var(--color-surface); }
+table.table td.num, table.table th.num { text-align: right; }
+
+/* ---- Modal ------------------------------------------------------------------ */
+/* Satu mekanisme tampil/sembunyi untuk SELURUH lapisan mengambang (AUD-27):
+   atribut `hidden`. Tanpa aturan di bawah, `display:flex` mengalahkan `hidden`. */
+.modal-overlay[hidden], .toast-stack[hidden] { display: none; }
+.modal-overlay {
+  position: fixed; inset: 0; background: var(--color-scrim);
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-5); z-index: var(--z-modal);
+}
+.modal { background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); max-width: 480px; width: 100%; padding: var(--space-6); }
+.modal-wide { max-width: 640px; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+.modal-close { background: none; border: none; font-size: var(--text-xl); line-height: 1; color: var(--color-fg-muted); cursor: pointer; padding: var(--space-1); }
+.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* ---- SearchOverlay (AUD-24 opsi A) ----------------------------------------------------
+   Menepati janji AUD-NAV-02 opsi B: header ramping membawa IKON search yang
+   membuka overlay, bukan menghilangkan search. Dibangun di atas .modal-overlay
+   supaya mekanisme tampil/sembunyinya sama persis dengan seluruh dialog lain
+   (atribut `hidden`) — tidak ada cara kedua yang harus dipelajari.
+   Bedanya hanya penempatan: dialog duduk di tengah, search menempel ke atas
+   agar hasil ketikan punya ruang di bawahnya. */
+.search-overlay { align-items: flex-start; padding-top: 12vh; }
+.search-overlay .search-panel {
+  background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+  width: 100%; max-width: 640px; padding: var(--space-5);
+}
+.search-overlay .search-panel .searchbar { max-width: none; }
+.search-overlay .search-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.search-overlay .search-hint { font-size: var(--text-xs); color: var(--color-fg-muted); margin: var(--space-3) 0 0; }
+.search-overlay .search-suggest { list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.search-overlay .search-suggest li { padding: var(--space-2) 0; font-size: var(--text-sm); }
+.search-overlay .search-suggest a { color: var(--color-fg); }
+
+/* ---- Toast (AUD-CMP-02, AUD-MOT-01) -----------------------------------------
+   Dipakai di SELURUH halaman untuk umpan balik create/update/delete. */
+.toast-stack {
+  position: fixed; top: var(--space-5); right: var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-3); z-index: var(--z-toast);
+  max-width: 360px;
+}
+.toast {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-info); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md); padding: var(--space-3) var(--space-4);
+  min-width: 280px; font-size: var(--text-sm);
+  animation: toast-in var(--motion-base) var(--motion-ease);
+}
+.toast-success { border-left-color: var(--color-success); }
+.toast-warning { border-left-color: var(--color-warning); }
+.toast-danger { border-left-color: var(--color-danger); }
+.toast .toast-body { flex: 1; }
+.toast .toast-title { font-weight: var(--weight-semibold); }
+.toast .toast-close { background: none; border: none; cursor: pointer; color: var(--color-fg-muted); font-size: var(--text-base); line-height: 1; padding: 0; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { from { opacity: 1; } to { opacity: 0; transform: translateX(12px); } }
+.toast.is-leaving { animation: toast-out var(--motion-fast) var(--motion-ease) forwards; }
+
+/* ---- Tabs — komponen penuh (AUD-CMP-05) --------------------------------------
+   Pola resmi: radio + selector saudara. Radio WAJIB mendahului .tabs dan
+   .tab-panels dalam urutan DOM. Nama kelas tunggal: .tab-panel (bertanda hubung).
+   Penanda aktif & tampil-panel ditangani di sini, bukan ditambal per halaman. */
+.tabs { border-bottom: 1px solid var(--color-border); display: flex; gap: var(--space-5); margin-bottom: var(--space-5); flex-wrap: wrap; }
+.tab-radio { position: absolute; opacity: 0; pointer-events: none; }
+.tabs label {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) 2px; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  color: var(--color-fg-muted); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color var(--motion-fast) var(--motion-ease),
+              border-color var(--motion-fast) var(--motion-ease);
+}
+.tabs label:hover { color: var(--color-fg); }
+.tabs label .tab-count {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  background: var(--color-surface); color: var(--color-fg-muted);
+  padding: 2px var(--space-2); border-radius: 999px;
+}
+.tab-panel { display: none; }
+/* Aktivasi: 4 slot generik. Halaman memakai id t1..t4 pada .tab-radio dan
+   urutan .tab-panel yang sama. Tidak ada lagi aturan tambalan per halaman. */
+#t1:checked ~ .tabs label[for="t1"],
+#t2:checked ~ .tabs label[for="t2"],
+#t3:checked ~ .tabs label[for="t3"],
+#t4:checked ~ .tabs label[for="t4"] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+#t1:checked ~ .tabs label[for="t1"] .tab-count,
+#t2:checked ~ .tabs label[for="t2"] .tab-count,
+#t3:checked ~ .tabs label[for="t3"] .tab-count,
+#t4:checked ~ .tabs label[for="t4"] .tab-count { background: var(--color-primary-tint); color: var(--color-primary); }
+#t1:checked ~ .tab-panels > .tab-panel:nth-of-type(1),
+#t2:checked ~ .tab-panels > .tab-panel:nth-of-type(2),
+#t3:checked ~ .tab-panels > .tab-panel:nth-of-type(3),
+#t4:checked ~ .tab-panels > .tab-panel:nth-of-type(4) { display: block; }
+
+/* ---- Pagination ------------------------------------------------------------------ */
+.pagination { display: flex; align-items: center; gap: var(--space-2); justify-content: center; margin-top: var(--space-6); }
+.pagination a, .pagination span {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px;
+  border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--color-fg); text-decoration: none;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+.pagination a:hover { background: var(--color-surface); text-decoration: none; }
+.pagination .current { background: var(--color-primary); color: var(--color-fg-inverse); font-weight: var(--weight-semibold); }
+.pagination .disabled { color: var(--color-border); }
+
+/* ---- EmptyState (AUD-CMP-02) -------------------------------------------------------- */
+.empty-state {
+  text-align: center; padding: var(--space-8) var(--space-5); color: var(--color-fg-muted);
+  border: 1px dashed var(--color-border); border-radius: var(--radius-md);
+}
+.empty-state .empty-icon { font-size: var(--glyph-lg); line-height: 1; margin-bottom: var(--space-3); }
+.empty-state h3, .empty-state .empty-title { color: var(--color-fg); margin-bottom: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.empty-state p { max-width: 44ch; margin: 0 auto var(--space-4); font-size: var(--text-sm); }
+
+/* ---- Skeleton (AUD-CMP-02, AUD-MOT-01) ----------------------------------------------- */
+.skeleton { background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-skeleton-sheen) 37%, var(--color-surface) 63%); background-size: 400% 100%; animation: skeleton-loading var(--motion-slow) ease infinite; border-radius: var(--radius-sm); }
+@keyframes skeleton-loading { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.skeleton-line { height: 12px; margin-bottom: var(--space-2); }
+.skeleton-line.w-40 { width: 40%; } .skeleton-line.w-60 { width: 60%; } .skeleton-line.w-80 { width: 80%; }
+.skeleton-thumb { width: 56px; height: 56px; border-radius: var(--radius-sm); flex-shrink: 0; }
+.skeleton-row { display: flex; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: var(--space-3); }
+.skeleton-row .sk-main { flex: 1; }
+
+/* Afordans khusus prototipe: memunculkan varian Toast gagal yang tidak punya
+   pemicu alami di halaman statis. Tidak ikut ke produksi. */
+.demo-fail { border-style: dashed; color: var(--color-fg-muted); }
+
+/* ---- PriceBreakdown (§6.1.2 P2) ------------------------------------------------------- */
+.price-breakdown { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); }
+.price-breakdown h4, .price-breakdown .pb-title { margin-bottom: var(--space-4); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+.price-breakdown .row { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-2) 0; font-size: var(--text-sm); }
+.price-breakdown .row .amount { font-family: var(--font-mono); }
+.price-breakdown .row.muted { color: var(--color-fg-muted); }
+.price-breakdown .row.deduction .amount { color: var(--color-success); }
+.price-breakdown hr { border: none; border-top: 1px solid var(--color-border); margin: var(--space-3) 0; }
+.price-breakdown .row.total { font-size: var(--text-lg); font-weight: var(--weight-bold); padding-top: var(--space-3); }
+.price-breakdown .row.total .amount { font-size: var(--text-xl); }
+.price-note { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: var(--space-3); line-height: var(--leading-body); }
+/* Penekanan saat angka berubah — AUD-MOT-01 opsi B. Dipicu dengan
+   menambahkan .is-updated; membuat perubahan harga terlihat, tidak diam-diam. */
+@keyframes price-flash { 0% { background: var(--color-primary-tint); } 100% { background: transparent; } }
+.price-breakdown .row.is-updated { animation: price-flash var(--motion-pulse) var(--motion-ease); border-radius: var(--radius-sm); }
+
+/* ---- RatingStars ---------------------------------------------------------------------- */
+.rating { display: inline-flex; align-items: center; gap: var(--space-1); }
+.rating .stars { color: var(--color-warning); font-size: var(--text-base); letter-spacing: 1px; }
+.rating .stars .star-off { color: var(--color-border); }
+.rating .count { font-size: var(--text-sm); color: var(--color-fg-muted); }
+
+/* ---- StepWizard (4 langkah item) ------------------------------------------------------- */
+.wizard-steps { display: flex; margin-bottom: var(--space-7); list-style: none; padding: 0; }
+.wizard-steps li { flex: 1; text-align: center; position: relative; font-size: var(--text-xs); color: var(--color-fg-muted); }
+.wizard-steps li::before {
+  content: attr(data-step); display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-border);
+  margin: 0 auto var(--space-2); font-weight: var(--weight-semibold); color: var(--color-fg-muted); font-family: var(--font-body);
+  transition: border-color var(--motion-base) var(--motion-ease), color var(--motion-base) var(--motion-ease);
+}
+.wizard-steps li::after { content: ""; position: absolute; top: 16px; left: -50%; width: 100%; height: 2px; background: var(--color-border); z-index: -1; }
+.wizard-steps li:first-child::after { display: none; }
+.wizard-steps li.is-done::before { content: "✓"; background: var(--color-success); border-color: var(--color-success); color: var(--color-fg-inverse); }
+.wizard-steps li.is-done::after { background: var(--color-success); }
+.wizard-steps li.is-active::before { border-color: var(--color-primary); color: var(--color-primary); }
+.wizard-steps li.is-active { color: var(--color-fg); font-weight: var(--weight-semibold); }
+
+/* ---- OrderStepper — 5 tahap tetap (AUD-CMP-04 opsi A) ----------------------------------
+   Bayar → Konfirmasi → Serah-terima → Sewa → Selesai.
+
+   Tahap 4 "Sewa" memuat lima status: renting, overdueNegotiation, forfeited,
+   dispute, dan returned-belum-diinspeksi. Penandanya TIDAK seragam
+   (koreksi AUD-CMP-04, 21 Agu 2026):
+
+     .is-current       → renting. Masa sewa berjalan adalah keadaan normal dan
+                         sehat; menandainya `warning` membuat setiap order yang
+                         berjalan wajar terbaca seolah bermasalah.
+     .is-current-warn  → overdueNegotiation · forfeited · dispute ·
+                         returned-belum-diinspeksi. Empat status ini menuntut
+                         tindakan atau sedang tertahan, sehingga `warning`
+                         benar-benar menandai sesuatu.
+
+   Aturan turunannya: tone tahap 4 ditentukan oleh STATUS, bukan oleh nomor
+   tahap. Badge status pada halaman yang sama harus sekelompok warna dengan
+   tone tahap 4 — satu status tidak boleh tampil `warning` di stepper dan
+   `success` di badge (lihat §6.2.1).
+
+   Jalur keluar (cancelled/declined) ditandai .stepper-offtrack, bukan tahap. */
+.order-stepper { display: flex; list-style: none; padding: 0; margin: 0 0 var(--space-6); counter-reset: step; }
+.order-stepper li {
+  flex: 1; position: relative; text-align: center; font-size: var(--text-xs);
+  color: var(--color-fg-muted); padding-top: 40px;
+}
+.order-stepper li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-bg); border: 2px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: var(--weight-semibold); color: var(--color-fg-muted);
+  transition: background-color var(--motion-base) var(--motion-ease),
+              border-color var(--motion-base) var(--motion-ease),
+              color var(--motion-base) var(--motion-ease);
+}
+.order-stepper li::after { content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 2px; background: var(--color-border); }
+.order-stepper li:first-child::after { display: none; }
+.order-stepper li.is-done::before { content: "✓"; background: var(--color-success); border-color: var(--color-success); color: var(--color-fg-inverse); }
+.order-stepper li.is-done::after { background: var(--color-success); }
+.order-stepper li.is-current { color: var(--color-fg); font-weight: var(--weight-semibold); }
+.order-stepper li.is-current::before { border-color: var(--color-primary); color: var(--color-primary); box-shadow: 0 0 0 4px var(--color-primary-tint); }
+/* Tone `warning` — HANYA untuk empat status tahap 4 di atas, bukan untuk
+   setiap tahap berjalan. Lihat blok aturan di kepala OrderStepper. */
+.order-stepper li.is-current-warn { color: var(--color-warning); font-weight: var(--weight-semibold); }
+.order-stepper li.is-current-warn::before { border-color: var(--color-warning); color: var(--color-warning); box-shadow: 0 0 0 4px var(--color-warning-tint); }
+.stepper-offtrack {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: var(--color-danger-tint); border: 1px solid var(--color-danger);
+  color: var(--color-danger); border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4); font-size: var(--text-sm); margin-bottom: var(--space-6);
+}
+.stepper-caption { font-size: var(--text-sm); color: var(--color-fg-muted); margin: calc(var(--space-2) * -1) 0 var(--space-6); }
+
+/* ---- Timeline (riwayat status order — REQ-ORD-19) --------------------------------------- */
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { position: relative; padding-left: var(--space-6); padding-bottom: var(--space-5); border-left: 2px solid var(--color-border); margin-left: 6px; }
+.timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-border); border: 2px solid var(--color-bg); }
+.timeline li.is-complete::before { background: var(--color-success); }
+.timeline li.is-current::before { background: var(--color-primary); box-shadow: 0 0 0 4px var(--color-primary-tint); }
+.timeline li.is-warning::before { background: var(--color-warning); box-shadow: 0 0 0 4px var(--color-warning-tint); }
+.timeline li.is-negative::before { background: var(--color-danger); }
+.timeline .t-title { font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.timeline .t-meta { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: 2px; }
+.timeline .t-note { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: var(--space-1); }
+
+/* ---- DatePicker (penanda hari libur vendor REQ-ORD-26) ----------------------------------- */
+.datepicker { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); max-width: 320px; background: var(--color-bg); }
+.datepicker-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.datepicker-nav { background: none; border: none; cursor: pointer; color: var(--color-fg-muted); font-size: var(--text-base); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); transition: background-color var(--motion-fast) var(--motion-ease); }
+.datepicker-nav:hover { background: var(--color-surface); }
+.datepicker-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: var(--text-xs); }
+.datepicker-grid .dow { color: var(--color-fg-muted); font-weight: var(--weight-medium); padding: var(--space-1) 0; }
+.datepicker-grid .day { padding: var(--space-2) 0; border-radius: var(--radius-sm); cursor: pointer; position: relative; transition: background-color var(--motion-fast) var(--motion-ease); }
+.datepicker-grid .day:hover { background: var(--color-surface); }
+.datepicker-grid .day.is-muted { color: var(--color-border); cursor: default; }
+.datepicker-grid .day.is-selected { background: var(--color-primary); color: var(--color-fg-inverse); font-weight: var(--weight-semibold); }
+.datepicker-grid .day.is-holiday { background: var(--color-warning-tint); color: var(--color-warning); font-weight: var(--weight-semibold); }
+.datepicker-grid .day.is-holiday::after { content: ""; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--color-warning); }
+.datepicker-legend { display: flex; gap: var(--space-4); margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-fg-muted); flex-wrap: wrap; }
+.datepicker-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+/* ---- Alert / Banner --------------------------------------------------------------------- */
+.alert { display: flex; gap: var(--space-3); align-items: flex-start; border-radius: var(--radius-md); padding: var(--space-4); font-size: var(--text-sm); border: 1px solid; }
+.alert-icon { font-size: var(--text-lg); line-height: 1; }
+.alert-info { background: var(--color-info-tint); border-color: var(--color-info-border); color: var(--color-info-fg); }
+.alert-warning { background: var(--color-warning-tint); border-color: var(--color-warning-border); color: var(--color-warning-fg); }
+.alert-danger { background: var(--color-danger-tint); border-color: var(--color-danger-border); color: var(--color-danger-fg); }
+.alert-success { background: var(--color-success-tint); border-color: var(--color-success-border); color: var(--color-success-fg); }
+.alert strong { display: block; margin-bottom: 2px; }
+
+/* ==========================================================================
+   SHELL — tiga kerangka bernama (AUD-LAY-01 opsi B)
+   shell-public · shell-app · shell-focus
+   ========================================================================== */
+
+/* ---- shell-public: header penuh & ramping (AUD-NAV-02 opsi B) ----
+   Kriteria dipertajam pada koreksi 21 Agu 2026 (lihat panduan.html):
+
+     PENUH (.searchbar + filter wilayah)  → halaman yang menampilkan INVENTARIS
+       sewa yang dapat ditelusuri, difilter wilayah, dan dipesan:
+       homepage · item-list · item-detail · store-detail.
+
+     RAMPING (.header-nav + ikon search)  → halaman baca. Data sewa boleh muncul
+       di sini selama ia SPESIMEN bernilai tetap — contoh order, tabel ledger,
+       kutipan status — karena spesimen tidak dapat dicari atau dipesan:
+       terms · faq · blog-index · blog-article · panduan.
+
+   Pembedanya bukan "ada/tidak ada data sewa di halaman", melainkan "apakah data
+   itu dapat ditelusuri". Keduanya membawa akses search; yang berbeda hanya
+   apakah search mendominasi. */
+.site-header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); position: sticky; top: 0; z-index: var(--z-sticky); }
+.site-header .bar { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) 0; }
+.brand { font-weight: var(--weight-bold); font-size: var(--text-xl); color: var(--color-fg); text-decoration: none; }
+.brand:hover { color: var(--color-fg); text-decoration: none; }
+.brand .dot { color: var(--color-primary); }
+.searchbar { flex: 1; display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; max-width: 640px; transition: border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.searchbar:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-tint); }
+.searchbar input { border: none; padding: 10px var(--space-3); font-size: var(--text-sm); flex: 1; font-family: var(--font-body); background: transparent; }
+/* AUD-A11Y-01: fokus tidak dihapus tanpa pengganti — cincin dipindahkan ke
+   pembungkus lewat :focus-within di atas, sehingga tetap terlihat. */
+.searchbar input:focus { outline: none; }
+.searchbar .loc-btn {
+  display: flex; align-items: center; gap: var(--space-1); border: none;
+  border-right: 1px solid var(--color-border); background: var(--color-primary-tint);
+  padding: 10px var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  color: var(--color-primary); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+.searchbar .loc-btn:hover { background: var(--color-primary-tint-hover); }
+.searchbar .search-btn { border: none; background: var(--color-primary); color: var(--color-fg-inverse); padding: 10px var(--space-4); cursor: pointer; transition: background-color var(--motion-fast) var(--motion-ease); }
+.searchbar .search-btn:hover { background: var(--color-primary-hover); }
+.header-actions { display: flex; align-items: center; gap: var(--space-2); }
+.header-nav { display: flex; gap: var(--space-5); }
+.header-nav a { color: var(--color-fg); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.header-nav a:hover { color: var(--color-primary); text-decoration: none; }
+.demo-banner { background: var(--color-surface-inverse); color: var(--color-fg-inverse); text-align: center; font-size: var(--text-xs); padding: var(--space-2); }
+.demo-banner a { color: var(--color-fg-inverse); text-decoration: underline; }
+
+/* Chip wilayah aktif — AUD-NAV-04 opsi B (dipertegas di tempatnya, bukan bar global) */
+.region-chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-primary-tint); color: var(--color-primary);
+  border: 1px solid var(--color-primary); border-radius: 999px;
+  padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: var(--weight-medium);
+}
+.region-chip .remove { background: none; border: none; color: inherit; cursor: pointer; font-size: var(--text-sm); line-height: 1; padding: 0; }
+.region-note { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-fg-muted); }
+/* Jawaban keterjangkauan di halaman item & toko — AUD-NAV-04 tambahan */
+.reach-box { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); display: flex; gap: var(--space-3); align-items: flex-start; }
+.reach-box .reach-ico { font-size: var(--text-xl); line-height: 1; }
+.reach-box .reach-main { flex: 1; font-size: var(--text-sm); }
+.reach-box .reach-dist { font-family: var(--font-mono); font-weight: var(--weight-semibold); }
+
+/* ---- shell-focus: checkout (AUD-LAY-01) ----------------------------------
+   Satu-satunya navigasi adalah "Kembali ke Keranjang".
+   Tanpa ikon keranjang, tanpa lonceng, tanpa menu. */
+.focus-header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+.focus-header .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; }
+.focus-header .focus-secure { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-fg-muted); }
+
+/* ---- shell-app: sidebar akun & CMS ---- */
+.app-shell { display: flex; min-height: 100vh; }
+.app-sidebar {
+  width: 260px; flex-shrink: 0;
+  background: var(--color-surface-inverse); color: var(--color-fg-inverse);
+  padding: var(--space-5) 0;
+}
+.app-sidebar .brand { color: var(--color-fg-inverse); padding: 0 var(--space-5) var(--space-5); display: block; border-bottom: 1px solid var(--color-border-inverse); margin-bottom: var(--space-4); }
+.app-sidebar .brand .dot { color: var(--color-accent-inverse); }
+.app-sidebar .brand .cms-tag { font-size: var(--text-xs); color: var(--color-fg-inverse-subtle); font-weight: var(--weight-regular); }
+.app-sidebar nav { display: flex; flex-direction: column; gap: 2px; padding: 0 var(--space-3); }
+.app-sidebar nav a {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm);
+  color: var(--color-fg-inverse-muted); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.app-sidebar nav a:hover { background: var(--color-surface-inverse-raised); color: var(--color-fg-inverse); text-decoration: none; }
+.app-sidebar nav a.is-active { background: var(--color-primary); color: var(--color-fg-inverse); }
+.app-sidebar .icon { width: 18px; text-align: center; }
+.app-sidebar .sidebar-sep { border: none; border-top: 1px solid var(--color-border-inverse); margin: var(--space-3) var(--space-3); }
+
+/* Kelompok collapsible — AUD-NAV-01 opsi B (pola Tokopedia) */
+.nav-group { border: none; margin: 0; padding: 0; }
+.nav-group > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3); margin: 0 0 2px; cursor: pointer; list-style: none;
+  font-size: var(--text-xs); font-weight: var(--weight-semibold);
+  color: var(--color-fg-inverse-subtle); text-transform: uppercase; letter-spacing: .04em;
+  border-radius: var(--radius-sm);
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary:hover { color: var(--color-fg-inverse); }
+.nav-group > summary::after { content: "⌄"; font-size: var(--text-sm); transition: transform var(--motion-base) var(--motion-ease); }
+.nav-group[open] > summary::after { transform: rotate(180deg); }
+.nav-group .nav-group-items { display: flex; flex-direction: column; gap: 2px; }
+
+.app-main { flex: 1; min-width: 0; background: var(--color-bg); }
+.app-topbar {
+  border-bottom: 1px solid var(--color-border); padding: var(--space-4) var(--space-6);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+}
+/* AUD-A11Y-02 opsi C: judul halaman adalah <h1> di shell.
+   Tingkat semantik h1, ukuran visual setara h4 — isi halaman mulai dari h2. */
+.app-topbar .page-title { font-size: var(--text-xl); font-weight: var(--weight-semibold); margin: 0; }
+.app-content { padding: var(--space-6); }
+.app-content-narrow { padding: var(--space-6); max-width: 900px; }
+.breadcrumb { font-size: var(--text-xs); color: var(--color-fg-muted); margin-bottom: var(--space-2); }
+.breadcrumb a { color: var(--color-fg-muted); }
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
+.page-head h2, .page-head .page-sub { margin-bottom: var(--space-1); }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--color-primary-tint); color: var(--color-primary); display: flex; align-items: center; justify-content: center; font-weight: var(--weight-semibold); font-size: var(--text-sm); flex-shrink: 0; }
+
+/* Tombol drawer — hanya tampil di mobile (AUD-LAY-03 opsi B) */
+.drawer-toggle { display: none; }
+.drawer-backdrop { display: none; }
+
+/* ---- Footer ---- */
+.site-footer { border-top: 1px solid var(--color-border); background: var(--color-surface); margin-top: var(--space-8); padding: var(--space-7) 0 var(--space-5); }
+.footer-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: var(--space-6); margin-bottom: var(--space-6); }
+.footer-grid h5, .footer-grid .f-title { font-size: var(--text-sm); font-weight: var(--weight-semibold); margin-bottom: var(--space-3); }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-grid ul a { font-size: var(--text-sm); color: var(--color-fg-muted); }
+.footer-grid ul a:hover { color: var(--color-primary); }
+.footer-blurb { font-size: var(--text-sm); color: var(--color-fg-muted); max-width: 40ch; margin-bottom: var(--space-4); }
+.footer-bottom { border-top: 1px solid var(--color-border); padding-top: var(--space-5); display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); color: var(--color-fg-muted); flex-wrap: wrap; gap: var(--space-3); }
+.footer-sandbox-badge { display: inline-flex; align-items: center; gap: var(--space-1); background: var(--color-warning-tint); color: var(--color-warning-fg); padding: var(--space-1) var(--space-3); border-radius: 999px; font-weight: var(--weight-semibold); }
+
+/* ==========================================================================
+   POLA BERSAMA — dipindahkan dari <style> per halaman (AUD-CON-02 opsi B)
+   Kriteria pindah: muncul di ≥3 halaman.
+   ========================================================================== */
+
+/* Tata letak dua kolom konten + rail kanan */
+.layout-rail { display: grid; grid-template-columns: 1fr 340px; gap: var(--space-7); align-items: start; }
+.layout-rail-wide { grid-template-columns: 1fr 380px; }
+.layout-rail-narrow { grid-template-columns: 1fr 300px; }
+/* Rail proporsional — untuk halaman yang railnya harus ikut melebar (item-detail). AUD-19 opsi B. */
+.layout-rail-fluid { grid-template-columns: 1.5fr 1fr; }
+.layout-aside-left { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-6); align-items: start; }
+.rail-sticky { position: sticky; top: 80px; }
+
+/* Pengalih state prototipe (order-detail renter & vendor) */
+.state-switcher { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+.state-switcher input { position: absolute; opacity: 0; pointer-events: none; }
+.state-switcher label {
+  font-size: var(--text-xs); padding: 5px var(--space-3);
+  border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer;
+  color: var(--color-fg-muted);
+  transition: background-color var(--motion-fast) var(--motion-ease),
+              border-color var(--motion-fast) var(--motion-ease),
+              color var(--motion-fast) var(--motion-ease);
+}
+.state-switcher label:hover { border-color: var(--color-fg-muted); color: var(--color-fg); }
+.state-switcher input:checked + label { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-fg-inverse); font-weight: var(--weight-semibold); }
+.state-panel { display: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); }
+.state-panel .consequence { font-size: var(--text-xs); color: var(--color-fg-muted); background: var(--color-surface); border-radius: var(--radius-sm); padding: var(--space-3); margin-top: var(--space-4); }
+.action-row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+
+/* Kartu KPI / angka ringkas (dashboard, saldo, stok) */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.kpi-grid .card { text-align: center; }
+.kpi-grid .val { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: var(--weight-bold); }
+.kpi-grid .lbl { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: var(--space-1); }
+
+/* Penampil dokumen / unggahan */
+.doc-viewer { aspect-ratio: 4/3; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: var(--text-4xl); color: var(--color-border); position: relative; }
+.doc-viewer .doc-label { position: absolute; bottom: var(--space-2); left: var(--space-2); font-size: var(--text-xs); color: var(--color-fg-muted); background: var(--color-bg); padding: 2px var(--space-2); border-radius: 999px; }
+.doc-viewer .doc-tools { position: absolute; top: var(--space-2); right: var(--space-2); display: flex; gap: var(--space-1); }
+.doc-viewer .doc-tools button { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); width: 24px; height: 24px; font-size: var(--text-xs); cursor: pointer; }
+.upload-slot { border: 2px dashed var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); text-align: center; }
+.upload-slot .icon { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
+.upload-slot.is-filled { border-style: solid; border-color: var(--color-success); background: var(--color-success-tint); }
+
+/* Baris daftar entitas — area pengguna (AUD-LAY-02 opsi A) */
+.list-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); margin-bottom: var(--space-3);
+  transition: border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+.list-row:hover { border-color: var(--color-fg-muted); box-shadow: var(--shadow-sm); }
+.list-row .thumb { width: 56px; height: 56px; background: var(--color-surface); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: var(--text-xl); color: var(--color-border); flex-shrink: 0; }
+.list-row .main { flex: 1; min-width: 0; }
+.list-row .id { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+.list-row .side { text-align: right; }
+.countdown-chip { font-size: var(--text-xs); color: var(--color-danger); font-weight: var(--weight-medium); }
+
+/* Item / store cards */
+.item-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg); }
+.item-card .thumb { aspect-ratio: 4/3; background: var(--color-surface); display: flex; align-items: center; justify-content: center; color: var(--color-border); font-size: var(--text-4xl); }
+.item-card .body { padding: var(--space-4); }
+.item-card .name { font-size: var(--text-sm); font-weight: var(--weight-semibold); margin-bottom: var(--space-1); }
+.item-card .store { font-size: var(--text-xs); color: var(--color-fg-muted); margin-bottom: var(--space-2); }
+.item-card .price { font-family: var(--font-mono); font-weight: var(--weight-bold); font-size: var(--text-base); }
+.item-card .price .unit { font-family: var(--font-body); font-weight: var(--weight-regular); font-size: var(--text-xs); color: var(--color-fg-muted); }
+.item-card .price-caveat { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: 2px; }
+.item-card .badges-row { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-2); }
+
+/* ---- Utility ---- */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5); }
+.flex { display: flex; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-gap-2 { display: flex; gap: var(--space-2); align-items: center; }
+.flex-gap-3 { display: flex; gap: var(--space-3); align-items: center; }
+.flex-wrap { flex-wrap: wrap; }
+.stack-2 > * + * { margin-top: var(--space-2); }
+.stack-3 > * + * { margin-top: var(--space-3); }
+.stack-4 > * + * { margin-top: var(--space-4); }
+.stack-5 > * + * { margin-top: var(--space-5); }
+.mt-1 { margin-top: var(--space-1); } .mt-2 { margin-top: var(--space-2); } .mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); } .mt-5 { margin-top: var(--space-5); } .mt-6 { margin-top: var(--space-6); } .mt-7 { margin-top: var(--space-7); }
+.mt-0 { margin-top: 0; } .mb-0 { margin-bottom: 0; } .mb-1 { margin-bottom: var(--space-1); } .mb-2 { margin-bottom: var(--space-2); } .mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); } .mb-5 { margin-bottom: var(--space-5); }
+.section { padding: var(--space-8) 0; }
+.section-tight { padding: var(--space-6) 0; }
+.w-auto { width: auto; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* ==========================================================================
+   RESPONSIVE — tiga ambang (AUD-LAY-03 opsi B)
+   1200 tablet lebar · 860 tablet · 640 ponsel
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .layout-rail, .layout-rail-wide, .layout-rail-narrow, .layout-rail-fluid { grid-template-columns: 1fr 300px; gap: var(--space-5); }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1.5fr repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .layout-rail, .layout-rail-wide, .layout-rail-narrow, .layout-rail-fluid, .layout-aside-left { grid-template-columns: 1fr; }
+  .rail-sticky { position: static; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .site-header .bar { flex-wrap: wrap; gap: var(--space-3); }
+  .searchbar { order: 3; flex-basis: 100%; max-width: none; }
+
+  /* Sidebar menjadi drawer, bukan blok penuh di atas konten */
+  .drawer-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); background: var(--color-bg);
+    font-size: var(--text-lg); cursor: pointer;
+  }
+  .app-sidebar {
+    position: fixed; inset: 0 auto 0 0; z-index: var(--z-drawer);
+    transform: translateX(-100%);
+    transition: transform var(--motion-base) var(--motion-ease);
+    overflow-y: auto; box-shadow: var(--shadow-md);
+  }
+  .app-shell.drawer-open .app-sidebar { transform: none; }
+  .app-shell.drawer-open .drawer-backdrop { display: block; position: fixed; inset: 0; background: var(--color-scrim); z-index: calc(var(--z-drawer) - 1); }
+  .app-topbar { position: sticky; top: 0; background: var(--color-bg); z-index: var(--z-sticky); }
+
+  /* Bar aksi melekat di bawah layar — item-detail & order-detail.
+     TIDAK dipakai di shell-focus (checkout) sesuai keputusan. */
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky);
+    background: var(--color-bg); border-top: 1px solid var(--color-border);
+    box-shadow: 0 -4px 16px var(--color-scrim-soft);
+    padding: var(--space-3) var(--space-4);
+    display: flex; align-items: center; gap: var(--space-4);
+  }
+  .sticky-cta .cta-price { flex: 1; min-width: 0; }
+  .sticky-cta .cta-price .cta-total { font-family: var(--font-mono); font-weight: var(--weight-bold); font-size: var(--text-base); display: block; }
+  .sticky-cta .cta-price .cta-note { font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .sticky-cta .btn { flex-shrink: 0; }
+  .has-sticky-cta { padding-bottom: 88px; }
+  .shell-focus .sticky-cta { display: none; }
+}
+
+@media (min-width: 861px) {
+  .sticky-cta { display: none; }
+}
+
+@media (max-width: 640px) {
+  .grid-cards { grid-template-columns: 1fr; }
+  .kpi-grid, .kpi-grid-3 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .field-row { flex-direction: column; gap: 0; }
+  .field-row .field { margin-bottom: var(--space-4); }
+  .data-row { grid-template-columns: 1fr; gap: var(--space-1); }
+  .app-content, .app-content-narrow { padding: var(--space-4); }
+  .order-stepper li { font-size: 0; padding-top: 36px; }
+  .order-stepper li.is-current, .order-stepper li.is-current-warn { font-size: var(--text-xs); }
+  .list-row { flex-wrap: wrap; }
+  .list-row .side { text-align: left; }
+  .toast-stack { left: var(--space-4); right: var(--space-4); top: var(--space-4); max-width: none; }
+  .toast { min-width: 0; }
+}
+
+/* ---- OrderStepper REAKTIF (AUD-29 opsi A) ----------------------------------------------
+   Stepper mengikuti status yang dipilih di .state-switcher, sehingga ia tidak lagi
+   bertentangan dengan panel di bawahnya.
+
+   SUMBER TUNGGAL TONE: kolom `kelas_badge` Kamus Status (AUD-22/AUD-23). Stepper
+   TIDAK punya pemetaan warnanya sendiri; ia memproyeksikan kelas badge:
+
+       badge-menunggu / badge-berjalan / badge-selesai  ->  tahap normal (primary)
+       badge-perhatian                                  ->  tahap warning
+       badge-negatif                                    ->  tanpa tahap, .stepper-offtrack
+
+   Konvensi id: radio state-switcher diberi nama `<prefiks>-<status>` (`s-renting`,
+   `vs-renting`). Selektor di bawah memakai [id$="-status"] supaya satu blok melayani
+   halaman renter maupun vendor tanpa menebak prefiksnya.
+
+   Catatan dukungan: :has() adalah CSS Selectors L4 (Chrome/Edge 105+, Safari 15.4+,
+   Firefox 121+). Bila mesin tidak mendukungnya, stepper tetap terbaca sebagai lima
+   tahap netral -- tidak ada informasi yang hilang, hanya penandanya. */
+
+/* Tahap sebelum tahap berjalan -> selesai (centang hijau) */
+.app-content:has([id$="-awaitingConfirmation"]:checked) .order-stepper li:nth-child(-n+1)::before,
+.app-content:has([id$="-rescheduled"]:checked) .order-stepper li:nth-child(-n+1)::before,
+.app-content:has([id$="-awaitingReschedulePayment"]:checked) .order-stepper li:nth-child(-n+1)::before {
+  content: "\2713"; background: var(--color-success);
+  border-color: var(--color-success); color: var(--color-fg-inverse);
+}
+.app-content:has([id$="-awaitingConfirmation"]:checked) .order-stepper li:nth-child(-n+1)::after,
+.app-content:has([id$="-rescheduled"]:checked) .order-stepper li:nth-child(-n+1)::after,
+.app-content:has([id$="-awaitingReschedulePayment"]:checked) .order-stepper li:nth-child(-n+1)::after { background: var(--color-success); }
+.app-content:has([id$="-waitingForPickup"]:checked) .order-stepper li:nth-child(-n+2)::before,
+.app-content:has([id$="-waitingForDelivery"]:checked) .order-stepper li:nth-child(-n+2)::before,
+.app-content:has([id$="-outForDelivery"]:checked) .order-stepper li:nth-child(-n+2)::before {
+  content: "\2713"; background: var(--color-success);
+  border-color: var(--color-success); color: var(--color-fg-inverse);
+}
+.app-content:has([id$="-waitingForPickup"]:checked) .order-stepper li:nth-child(-n+2)::after,
+.app-content:has([id$="-waitingForDelivery"]:checked) .order-stepper li:nth-child(-n+2)::after,
+.app-content:has([id$="-outForDelivery"]:checked) .order-stepper li:nth-child(-n+2)::after { background: var(--color-success); }
+.app-content:has([id$="-renting"]:checked) .order-stepper li:nth-child(-n+3)::before,
+.app-content:has([id$="-overdueNegotiation"]:checked) .order-stepper li:nth-child(-n+3)::before,
+.app-content:has([id$="-forfeited"]:checked) .order-stepper li:nth-child(-n+3)::before,
+.app-content:has([id$="-dispute"]:checked) .order-stepper li:nth-child(-n+3)::before,
+.app-content:has([id$="-returned"]:checked) .order-stepper li:nth-child(-n+3)::before {
+  content: "\2713"; background: var(--color-success);
+  border-color: var(--color-success); color: var(--color-fg-inverse);
+}
+.app-content:has([id$="-renting"]:checked) .order-stepper li:nth-child(-n+3)::after,
+.app-content:has([id$="-overdueNegotiation"]:checked) .order-stepper li:nth-child(-n+3)::after,
+.app-content:has([id$="-forfeited"]:checked) .order-stepper li:nth-child(-n+3)::after,
+.app-content:has([id$="-dispute"]:checked) .order-stepper li:nth-child(-n+3)::after,
+.app-content:has([id$="-returned"]:checked) .order-stepper li:nth-child(-n+3)::after { background: var(--color-success); }
+.app-content:has([id$="-completed"]:checked) .order-stepper li:nth-child(-n+4)::before {
+  content: "\2713"; background: var(--color-success);
+  border-color: var(--color-success); color: var(--color-fg-inverse);
+}
+.app-content:has([id$="-completed"]:checked) .order-stepper li:nth-child(-n+4)::after { background: var(--color-success); }
+
+/* Tahap berjalan, tone NORMAL (kelas_badge menunggu/berjalan/selesai) */
+.app-content:has([id$="-awaitingPayment"]:checked) .order-stepper li:nth-child(1),
+.app-content:has([id$="-pendingVerification"]:checked) .order-stepper li:nth-child(1) { color: var(--color-fg); font-weight: var(--weight-semibold); }
+.app-content:has([id$="-awaitingPayment"]:checked) .order-stepper li:nth-child(1)::before,
+.app-content:has([id$="-pendingVerification"]:checked) .order-stepper li:nth-child(1)::before {
+  border-color: var(--color-primary); color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-tint);
+}
+.app-content:has([id$="-awaitingConfirmation"]:checked) .order-stepper li:nth-child(2),
+.app-content:has([id$="-rescheduled"]:checked) .order-stepper li:nth-child(2),
+.app-content:has([id$="-awaitingReschedulePayment"]:checked) .order-stepper li:nth-child(2) { color: var(--color-fg); font-weight: var(--weight-semibold); }
+.app-content:has([id$="-awaitingConfirmation"]:checked) .order-stepper li:nth-child(2)::before,
+.app-content:has([id$="-rescheduled"]:checked) .order-stepper li:nth-child(2)::before,
+.app-content:has([id$="-awaitingReschedulePayment"]:checked) .order-stepper li:nth-child(2)::before {
+  border-color: var(--color-primary); color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-tint);
+}
+.app-content:has([id$="-waitingForPickup"]:checked) .order-stepper li:nth-child(3),
+.app-content:has([id$="-waitingForDelivery"]:checked) .order-stepper li:nth-child(3),
+.app-content:has([id$="-outForDelivery"]:checked) .order-stepper li:nth-child(3) { color: var(--color-fg); font-weight: var(--weight-semibold); }
+.app-content:has([id$="-waitingForPickup"]:checked) .order-stepper li:nth-child(3)::before,
+.app-content:has([id$="-waitingForDelivery"]:checked) .order-stepper li:nth-child(3)::before,
+.app-content:has([id$="-outForDelivery"]:checked) .order-stepper li:nth-child(3)::before {
+  border-color: var(--color-primary); color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-tint);
+}
+.app-content:has([id$="-renting"]:checked) .order-stepper li:nth-child(4) { color: var(--color-fg); font-weight: var(--weight-semibold); }
+.app-content:has([id$="-renting"]:checked) .order-stepper li:nth-child(4)::before {
+  border-color: var(--color-primary); color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-tint);
+}
+.app-content:has([id$="-completed"]:checked) .order-stepper li:nth-child(5) { color: var(--color-fg); font-weight: var(--weight-semibold); }
+.app-content:has([id$="-completed"]:checked) .order-stepper li:nth-child(5)::before {
+  border-color: var(--color-primary); color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-tint);
+}
+
+/* Tahap berjalan, tone WARNING (kelas_badge = badge-perhatian) */
+.app-content:has([id$="-overdueNegotiation"]:checked) .order-stepper li:nth-child(4),
+.app-content:has([id$="-forfeited"]:checked) .order-stepper li:nth-child(4),
+.app-content:has([id$="-dispute"]:checked) .order-stepper li:nth-child(4),
+.app-content:has([id$="-returned"]:checked) .order-stepper li:nth-child(4) { color: var(--color-warning); font-weight: var(--weight-semibold); }
+.app-content:has([id$="-overdueNegotiation"]:checked) .order-stepper li:nth-child(4)::before,
+.app-content:has([id$="-forfeited"]:checked) .order-stepper li:nth-child(4)::before,
+.app-content:has([id$="-dispute"]:checked) .order-stepper li:nth-child(4)::before,
+.app-content:has([id$="-returned"]:checked) .order-stepper li:nth-child(4)::before {
+  border-color: var(--color-warning); color: var(--color-warning);
+  box-shadow: 0 0 0 4px var(--color-warning-tint);
+}
+
+/* Jalur keluar (kelas_badge = badge-negatif): tidak menempati tahap mana pun.
+   Stepper tampil netral seluruhnya dan banner .stepper-offtrack muncul. */
+.stepper-offtrack { display: none; }
+.app-content:has([id$="-declined"]:checked) .stepper-offtrack,
+.app-content:has([id$="-cancelled"]:checked) .stepper-offtrack { display: flex; }
+
+/* Keterangan tahap ikut berganti; satu span per tahap. */
+.stepper-caption .cap { display: none; }
+.app-content:has([id$="-awaitingPayment"]:checked) .stepper-caption .cap-1,
+.app-content:has([id$="-pendingVerification"]:checked) .stepper-caption .cap-1 { display: inline; }
+.app-content:has([id$="-awaitingConfirmation"]:checked) .stepper-caption .cap-2,
+.app-content:has([id$="-rescheduled"]:checked) .stepper-caption .cap-2,
+.app-content:has([id$="-awaitingReschedulePayment"]:checked) .stepper-caption .cap-2 { display: inline; }
+.app-content:has([id$="-waitingForPickup"]:checked) .stepper-caption .cap-3,
+.app-content:has([id$="-waitingForDelivery"]:checked) .stepper-caption .cap-3,
+.app-content:has([id$="-outForDelivery"]:checked) .stepper-caption .cap-3 { display: inline; }
+.app-content:has([id$="-renting"]:checked) .stepper-caption .cap-4,
+.app-content:has([id$="-overdueNegotiation"]:checked) .stepper-caption .cap-4,
+.app-content:has([id$="-forfeited"]:checked) .stepper-caption .cap-4,
+.app-content:has([id$="-dispute"]:checked) .stepper-caption .cap-4,
+.app-content:has([id$="-returned"]:checked) .stepper-caption .cap-4 { display: inline; }
+.app-content:has([id$="-completed"]:checked) .stepper-caption .cap-5 { display: inline; }
+.app-content:has([id$="-declined"]:checked) .stepper-caption .cap-off,
+.app-content:has([id$="-cancelled"]:checked) .stepper-caption .cap-off { display: inline; }

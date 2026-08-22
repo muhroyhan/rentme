@@ -1,0 +1,5 @@
+Real domain modules (OrderStateMachine, AvailabilityPolicy, PricingCalculator,
+CancellationPolicy, Ledger, BusinessHours — see CLAUDE.md §2.1) start in S1+.
+S0 only proves this directory is enforced pure via
+packages/config/eslint-domain-purity.js (no NestJS/Prisma/Fastify/BullMQ
+imports allowed under src/domain/**).

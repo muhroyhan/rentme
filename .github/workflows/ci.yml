@@ -1,0 +1,129 @@
+name: ci
+
+# §5.3.1: lint -> typecheck -> unit -> integration (Testcontainers) ->
+# concurrency -> build. §5.3.2 gates that live here: lint/typecheck failure,
+# domain/ branch coverage < 90%, migrations not reversible.
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w packages/contracts
+      - run: npm run lint --workspaces --if-present
+      - run: npm run typecheck --workspaces --if-present
+
+  api-unit-and-domain-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # coverageThreshold in apps/api/jest.config.js fails the run below 90%
+      # branch coverage on src/domain/ — the gate is enforced by Jest itself,
+      # not re-derived here.
+      - run: npm run test:coverage:domain -w apps/api
+
+  api-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate -w apps/api
+      # Testcontainers pulls its own Postgres image and talks to the
+      # runner's Docker daemon directly — no docker-compose service needed.
+      - run: npm run test:integration -w apps/api
+
+  api-migration-reversibility:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: rentme
+          POSTGRES_PASSWORD: rentme
+          POSTGRES_DB: rentme
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rentme"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://rentme:rentme@localhost:5432/rentme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Migrate from empty
+        working-directory: apps/api
+        run: npx prisma migrate deploy
+      - name: Apply hand-authored down.sql for every migration, newest first
+        working-directory: apps/api
+        run: |
+          for dir in $(ls -d prisma/migrations/*/ | sort -r); do
+            if [ -f "$dir/down.sql" ]; then
+              echo "Reverting $dir"
+              PGPASSWORD=rentme psql -h localhost -U rentme -d rentme -f "$dir/down.sql"
+            else
+              echo "::error::$dir has no down.sql — every migration must be reversible (§5.4.2)"
+              exit 1
+            fi
+          done
+      - name: Assert schema is back to empty
+        run: |
+          REMAINING=$(PGPASSWORD=rentme psql -h localhost -U rentme -d rentme -tAc \
+            "select count(*) from information_schema.tables where table_schema = 'public' and table_name != '_prisma_migrations'")
+          echo "Remaining application tables: $REMAINING"
+          if [ "$REMAINING" != "0" ]; then
+            echo "::error::down migrations left $REMAINING table(s) behind"
+            exit 1
+          fi
+
+  # Concurrency gate (TC-CON-01..04, G1) starts landing in S5 (Ketersediaan
+  # Kalender) once item_reservations exists — no anti-double-booking logic
+  # exists yet in S0, so there is nothing to test. Placeholder kept as a
+  # named, required job so branch protection can point at a stable job name
+  # from S0 onward instead of needing reconfiguration in S5.
+  concurrency-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No concurrency-sensitive domain code yet (lands S5) — nothing to test."
+
+  build:
+    needs: [lint-typecheck, api-unit-and-domain-coverage, api-integration]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate -w apps/api
+      - run: npm run build -w packages/contracts
+      - run: npm run build -w apps/api
+      - run: npm run build -w apps/web

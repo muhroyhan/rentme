@@ -1,0 +1,14 @@
+.claude/
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+apps/api/openapi.json
+packages/contracts/src/openapi.ts.bak
+npm-debug.log*
+.DS_Store
+Thumbs.db

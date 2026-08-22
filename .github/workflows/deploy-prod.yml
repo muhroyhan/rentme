@@ -1,0 +1,87 @@
+name: deploy-prod
+
+# §5.3.1: same pipeline as deploy-staging, gated behind a manual approval
+# via the "production" GitHub Environment (configure required reviewers
+# there once the environment exists). TODO(deploy-infra): no hosting
+# accounts exist yet (S0) — guarded the same way as deploy-staging.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  approval-gate:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Manual approval satisfied via the 'production' environment's required reviewers."
+
+  migrate:
+    needs: approval-gate
+    runs-on: ubuntu-latest
+    outputs:
+      skipped: ${{ steps.check.outputs.skipped }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -z "${{ secrets.PROD_DATABASE_URL }}" ]; then
+            echo "TODO(deploy-infra): PROD_DATABASE_URL not set — no production Neon instance yet. Skipping deploy-prod."
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skipped=false" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.skipped == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.check.outputs.skipped == 'false'
+        run: npm ci
+      - if: steps.check.outputs.skipped == 'false'
+        working-directory: apps/api
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: npx prisma migrate deploy
+
+  deploy-backend:
+    needs: migrate
+    if: needs.migrate.outputs.skipped == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deploy hook (production service)
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_PROD_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
+
+  deploy-frontend:
+    needs: migrate
+    if: needs.migrate.outputs.skipped == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: "--prod"
+          working-directory: apps/web
+
+  smoke-test:
+    needs: [deploy-backend, deploy-frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PROD_API_URL: ${{ secrets.PROD_API_URL }}
+          PROD_WEB_URL: ${{ secrets.PROD_WEB_URL }}
+        run: |
+          curl -fsS --max-time 20 "$PROD_API_URL/api/v1/health"
+          curl -fsS --max-time 20 "$PROD_WEB_URL"
+
+  skipped-notice:
+    needs: migrate
+    if: needs.migrate.outputs.skipped == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "deploy-prod skipped — hosting not provisioned yet (see TODO(deploy-infra) above)."
