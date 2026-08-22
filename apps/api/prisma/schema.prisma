@@ -32,3 +32,230 @@ model SystemHeartbeat {
 
   @@map("system_heartbeats")
 }
+
+// ===========================================================================
+// S1 — Identitas & Akun (§2.2.1)
+// ===========================================================================
+
+/// §2.2.1 `users.identity_status`. Spelled `pendingReview` (not `pending`)
+/// because the Kamus Status in docs/design/README.md is the naming authority
+/// for status values and §2.2.1 now records that spelling.
+enum IdentityStatus {
+  unverified
+  pendingReview
+  verified
+  rejected
+}
+
+/// §2.2.1 `user_auth_providers.provider` (REQ-INT-12). The table is built now
+/// so the shape is settled; social login itself is Fase 2 (PAGE-LIST §C.1 no.7
+/// explicitly drops the social buttons from register.html).
+enum AuthProvider {
+  google
+  facebook
+  apple
+}
+
+model User {
+  id              BigInt         @id @default(autoincrement())
+  /// CITEXT so uniqueness is case-insensitive (REQ-AUTH-07). The column type
+  /// is applied by the hand-written migration; Prisma has no CITEXT native type.
+  email           String         @unique
+  /// NULL when the account is social-login only (§2.2.1).
+  passwordHash    String?        @map("password_hash")
+  fullName        String         @map("full_name") @db.VarChar(255)
+  phoneNumber     String?        @unique @map("phone_number") @db.VarChar(20)
+  phoneVerifiedAt DateTime?      @map("phone_verified_at") @db.Timestamptz(6)
+  emailVerifiedAt DateTime?      @map("email_verified_at") @db.Timestamptz(6)
+  identityStatus  IdentityStatus @default(unverified) @map("identity_status")
+  isBanned        Boolean        @default(false) @map("is_banned")
+  /// Money is BIGINT, never FLOAT (§2.2). May legitimately go negative
+  /// (REQ-FIN-16) — no CHECK constraint, by design.
+  balanceCents    BigInt         @default(0) @map("balance_cents")
+  ratingAvg       Decimal?       @map("rating_avg") @db.Decimal(3, 2)
+  ratingCount     Int            @default(0) @map("rating_count")
+  forfeitCount    Int            @default(0) @map("forfeit_count")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  authProviders          UserAuthProvider[]
+  addresses              UserAddress[]
+  bankInfos              UserBankInfo[]
+  refreshTokens          RefreshToken[]
+  emailVerificationToken EmailVerificationToken[]
+  passwordResetTokens    PasswordResetToken[]
+  phoneOtpCodes          PhoneOtpCode[]
+
+  @@map("users")
+}
+
+model UserAuthProvider {
+  id             BigInt       @id @default(autoincrement())
+  userId         BigInt       @map("user_id")
+  provider       AuthProvider
+  providerUserId String       @map("provider_user_id") @db.VarChar(255)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@map("user_auth_providers")
+}
+
+// ---------------------------------------------------------------------------
+// Wilayah (§2.2.2) — pulled forward from S3 to S1 because
+// `user_addresses.district_id` is a NOT NULL FK and REQ-ADDR-07 requires the
+// city -> district cascade that the S1 address form already shows. Reference
+// data only; every store-side table stays in S3 (§2.2.1 note).
+// ---------------------------------------------------------------------------
+
+model City {
+  id           BigInt @id @default(autoincrement())
+  provinceName String @map("province_name") @db.VarChar(100)
+  name         String @db.VarChar(100)
+
+  districts District[]
+
+  @@map("cities")
+}
+
+model District {
+  id     BigInt @id @default(autoincrement())
+  cityId BigInt @map("city_id")
+  name   String @db.VarChar(100)
+  /// District centroid. Present so `user_addresses.latitude/longitude` can stay
+  /// NOT NULL with real (coarse) numbers until a map picker exists — GAP-05.
+  latitude  Decimal @db.Decimal(10, 7)
+  longitude Decimal @db.Decimal(10, 7)
+
+  city      City          @relation(fields: [cityId], references: [id])
+  addresses UserAddress[]
+
+  @@index([cityId])
+  @@map("districts")
+}
+
+model UserAddress {
+  id             BigInt  @id @default(autoincrement())
+  userId         BigInt  @map("user_id")
+  label          String? @db.VarChar(100)
+  recipientName  String  @map("recipient_name") @db.VarChar(255)
+  recipientPhone String  @map("recipient_phone") @db.VarChar(20)
+  addressLine    String  @map("address_line")
+  districtId     BigInt  @map("district_id")
+  /// Added S1 — present in renter/addresses.html but absent from the original
+  /// table. Nullable: in-house delivery pricing uses haversine, not postcode.
+  postalCode     String? @map("postal_code") @db.VarChar(10)
+  /// NOT NULL — the basis for haversine delivery pricing. Filled from the
+  /// district centroid until a map picker exists (GAP-05).
+  latitude       Decimal @db.Decimal(10, 7)
+  longitude      Decimal @db.Decimal(10, 7)
+  isPrimary      Boolean @default(false) @map("is_primary")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  district District @relation(fields: [districtId], references: [id])
+
+  // Exactly one primary address per user is enforced by a partial unique index
+  // (`WHERE is_primary`) created in the migration — Prisma cannot express a
+  // partial index, and enforcing it in application code would leave the race
+  // open (§2.2.1).
+  @@index([userId])
+  @@map("user_addresses")
+}
+
+model UserBankInfo {
+  id                BigInt  @id @default(autoincrement())
+  userId            BigInt  @map("user_id")
+  bankName          String  @map("bank_name") @db.VarChar(100)
+  accountNumber     String  @map("account_number") @db.VarChar(50)
+  accountHolderName String  @map("account_holder_name") @db.VarChar(255)
+  isPrimary         Boolean @default(false) @map("is_primary")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Same partial-unique rule as user_addresses, enforced in the same place.
+  @@index([userId])
+  @@map("user_bank_infos")
+}
+
+// ---------------------------------------------------------------------------
+// Tabel token autentikasi (§2.2.1) — added S1.
+//
+// All four store a SHA-256 hash of a 256-bit CSPRNG value, never the value
+// itself (TC-TOK-07). SHA-256 rather than Argon2id because these are random
+// machine-generated secrets, not human-chosen ones: no dictionary applies, so
+// a slow hash would only add latency to every refresh (§2.2.1).
+// ---------------------------------------------------------------------------
+
+model RefreshToken {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  /// Rotation issues a new row sharing this family_id. Presenting a token that
+  /// already has `rotated_at` set is a replay -> the whole family is revoked
+  /// (TC-TOK-06).
+  familyId  String    @map("family_id") @db.Uuid
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  rotatedAt DateTime? @map("rotated_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model EmailVerificationToken {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  /// 7 days (REQ-AUTH-04).
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("email_verification_tokens")
+}
+
+model PasswordResetToken {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  /// 2 hours (REQ-AUTH-05).
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model PhoneOtpCode {
+  id           BigInt    @id @default(autoincrement())
+  userId       BigInt    @map("user_id")
+  phoneNumber  String    @map("phone_number") @db.VarChar(20)
+  codeHash     String    @map("code_hash")
+  /// 6 digits, 5 minutes, max 5 attempts, 60s resend cooldown (§2.2.1).
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt   DateTime? @map("consumed_at") @db.Timestamptz(6)
+  attemptCount Int       @default(0) @map("attempt_count")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([phoneNumber])
+  @@map("phone_otp_codes")
+}
