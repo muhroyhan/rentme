@@ -1,0 +1,34 @@
+// Prisma schema for rentme's API.
+// Conventions (docs/development/02-system-design.md §2.2):
+//   - snake_case table/column names via @@map / @map
+//   - BigInt (BIGSERIAL-equivalent) primary keys
+//   - TIMESTAMPTZ for all timestamps (Prisma's DateTime maps to timestamptz
+//     by default on the postgresql provider)
+//   - money would be BigInt (never Float) — not relevant yet, no money model in S0
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Infrastructure proof-of-wiring — NOT a business model. Real domain tables
+// start in S1 (docs/development/09-sprint-execution.md, S0 §2 "BE").
+// This model exists only so that:
+//   1) `prisma generate` / `migrate` have at least one model to act on
+//      (Prisma refuses to generate anything from an empty schema), and
+//   2) the BullMQ heartbeat job has something concrete to write, proving the
+//      chain BullMQ -> Nest DI -> Prisma -> Postgres is wired end-to-end
+//      rather than just logged to the console.
+// ---------------------------------------------------------------------------
+model SystemHeartbeat {
+  id        BigInt   @id @default(autoincrement())
+  source    String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("system_heartbeats")
+}
