@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sewa Kamera di Jakarta Selatan — rentme</title>
+<meta name="description" content="342 item kamera & videografi tersedia untuk disewa di Jakarta Selatan. Harga mulai Rp35.000/hari, vendor terverifikasi.">
+<meta name="robots" content="index,follow">
+<!-- Kombinasi filter (query string) memakai noindex — §6.3.1. Halaman kategori dasar seperti ini tetap terindeks. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"url":"https://rentme.example/item/sony-a7-iii-lensa-24-70mm"},
+    {"@type":"ListItem","position":2,"url":"https://rentme.example/item/canon-eos-r6-mark-ii"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Beranda","item":"https://rentme.example/"},
+    {"@type":"ListItem","position":2,"name":"Kamera & Videografi","item":"https://rentme.example/kategori/kamera"}
+  ]
+}
+</script>
+<style>
+  .filter-group { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-4); margin-bottom: var(--space-4); }
+  .filter-group h5 { margin-bottom: var(--space-3); }
+  .result-count { color: var(--color-fg-muted); font-size: var(--text-sm); }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5); flex-wrap: wrap; gap: var(--space-3); }
+  .region-note { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: 2px; }
+  .price-caveat { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-banner">Proyek demo — pembayaran memakai <strong>Xendit sandbox</strong>. <a href="panduan.html">Lihat panduan interaktif →</a></div>
+<header class="site-header">
+    <div class="container bar">
+      <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+      <div class="searchbar">
+        <button class="loc-btn" type="button" aria-haspopup="dialog" aria-label="Ubah wilayah pencarian, saat ini Jakarta Selatan"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+        <input type="search" placeholder="Cari kamera, tenda, sound system&hellip;" aria-label="Cari item" value="kamera">
+        <button class="search-btn" type="button" aria-label="Cari"><span aria-hidden="true">&#128269;</span></button>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="../renter/cart.html" aria-label="Keranjang, 3 item"><span aria-hidden="true">&#128722;</span><span class="count">3</span></a>
+        <button class="icon-btn" type="button" id="bell" aria-label="Notifikasi, 2 belum dibaca"
+                onclick="document.getElementById('toast-phase2').hidden=false"><span aria-hidden="true">&#128276;</span><span class="count">2</span></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="container section-tight">
+  <nav class="breadcrumb"><a href="homepage.html">Beranda</a> / <a href="category.html">Kamera &amp; Videografi</a></nav>
+
+  <div class="toolbar">
+    <div>
+      <h1 class="h3 mb-1">Sewa Kamera &amp; Videografi</h1>
+      <div class="region-note mt-1">
+        <span aria-hidden="true">&#128205;</span>
+        <span>342 item ditemukan. Hasil <strong>disaring</strong> — item di luar wilayah ini tidak ditampilkan sama sekali.</span>
+      </div>
+      <div class="flex-gap-2 mt-2 flex-wrap">
+        <span class="region-chip">Jakarta Selatan <button class="remove" type="button" aria-label="Hapus filter wilayah Jakarta Selatan">&times;</button></span>
+        <span class="region-chip" style="background:transparent;color:var(--color-fg-muted);border-color:var(--color-border);">Kamera &amp; Videografi <button class="remove" type="button" aria-label="Hapus filter kategori">&times;</button></span>
+      </div>
+    </div>
+    <div class="flex-gap-3">
+      <label class="text-sm text-muted" for="sort">Urutkan</label>
+      <select id="sort" class="select" style="width:auto;">
+        <option>Paling relevan</option>
+        <option>Harga terendah</option>
+        <option>Harga tertinggi</option>
+        <option>Rating tertinggi</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="layout-aside-left">
+    <aside class="filter-panel rail-sticky">
+      <div class="card">
+        <div class="filter-group">
+          <h5>Lokasi</h5>
+          <button class="btn btn-primary btn-sm btn-block" type="button"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+          <p class="text-xs text-muted mt-2 mb-0">Filter ini <strong>menyembunyikan</strong> hasil, bukan sekadar mengurutkannya (REQ-SRC-01). Hapus untuk melihat seluruh wilayah.</p>
+        </div>
+        <div class="filter-group">
+          <h5>Tanggal sewa</h5>
+          <div class="field mb-0"><input type="text" class="input" placeholder="Pilih tanggal mulai" readonly aria-label="Pilih tanggal mulai"></div>
+        </div>
+        <div class="filter-group">
+          <h5>Rentang harga / hari</h5>
+          <div class="field-row mb-0">
+            <input type="text" class="input" placeholder="Min" aria-label="Min">
+            <input type="text" class="input" placeholder="Maks" aria-label="Maks">
+          </div>
+        </div>
+        <div class="filter-group">
+          <h5>Booking type</h5>
+          <label class="checkbox-row stack-2"><input type="checkbox" checked> Instant Booking</label>
+          <label class="checkbox-row stack-2"><input type="checkbox"> Standard Booking</label>
+          <label class="checkbox-row stack-2"><input type="checkbox"> 24 Jam Setelah Booking</label>
+        </div>
+        <div class="filter-group" style="border-bottom:none;margin-bottom:0;">
+          <h5>Rating minimum</h5>
+          <label class="checkbox-row stack-2"><input type="radio" name="rmin"> ★★★★★ ke atas</label>
+          <label class="checkbox-row stack-2"><input type="radio" name="rmin" checked> ★★★★ ke atas</label>
+        </div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="grid-cards">
+        <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+          <div class="thumb">📷</div>
+          <div class="body">
+            <div class="name">Sony A7 III + Lensa 24-70mm f/2.8</div>
+            <div class="store">Toko Lensa Kita · Jakarta Selatan</div>
+            <div class="rating"><span class="stars">★★★★★</span><span class="count">4,9 (128 ulasan)</span></div>
+            <div class="price mt-2">Rp150.000<span class="unit"> /hari</span></div>
+            <p class="price-caveat">Belum termasuk service fee, ongkir &amp; deposit</p>
+            <div class="badges-row"><span class="badge-attr">Instant Booking</span><span class="badge-attr">Immediate 14 Days</span></div>
+          </div>
+        </a>
+        <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+          <div class="thumb">📷</div>
+          <div class="body">
+            <div class="name">Canon EOS R6 Mark II Body Only</div>
+            <div class="store">Kamera Jakarta Rental · Jakarta Selatan</div>
+            <div class="rating"><span class="stars">★★★★★</span><span class="count">4,8 (96 ulasan)</span></div>
+            <div class="price mt-2">Rp135.000<span class="unit"> /hari</span></div>
+            <p class="price-caveat">Belum termasuk service fee, ongkir &amp; deposit</p>
+            <div class="badges-row"><span class="badge-attr">Standard Booking</span><span class="badge-attr">Immediate 7 Days</span></div>
+          </div>
+        </a>
+        <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+          <div class="thumb">🎥</div>
+          <div class="body">
+            <div class="name">DJI Ronin RS3 Gimbal Stabilizer</div>
+            <div class="store">Videografi Pro · Jakarta Selatan</div>
+            <div class="rating"><span class="stars">★★★★<span class="star-off">★</span></span><span class="count">4,3 (41 ulasan)</span></div>
+            <div class="price mt-2">Rp85.000<span class="unit"> /hari</span></div>
+            <p class="price-caveat">Belum termasuk service fee, ongkir &amp; deposit</p>
+            <div class="badges-row"><span class="badge-attr">Instant Booking</span><span class="badge-attr">No Cancellation</span></div>
+          </div>
+        </a>
+        <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+          <div class="thumb">📷</div>
+          <div class="body">
+            <div class="name">Fujifilm X-T5 + Kit Lens 18-55mm</div>
+            <div class="store">Lensa Kita · Jakarta Selatan</div>
+            <div class="rating"><span class="stars">★★★★★</span><span class="count">5,0 (17 ulasan)</span></div>
+            <div class="price mt-2">Rp110.000<span class="unit"> /hari</span></div>
+            <p class="price-caveat">Belum termasuk service fee, ongkir &amp; deposit</p>
+            <div class="badges-row"><span class="badge-attr">24 Jam Setelah Booking</span><span class="badge-attr">Last Minute</span></div>
+          </div>
+        </a>
+        <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+          <div class="thumb">🎬</div>
+          <div class="body">
+            <div class="name">Lighting Kit Softbox 2 Titik + Stand</div>
+            <div class="store">Studio Rental Kemang · Jakarta Selatan</div>
+            <div class="rating"><span class="stars">★★★★<span class="star-off">★</span></span><span class="count">4,2 (23 ulasan)</span></div>
+            <div class="price mt-2">Rp60.000<span class="unit"> /hari</span></div>
+            <p class="price-caveat">Belum termasuk service fee, ongkir &amp; deposit</p>
+            <div class="badges-row"><span class="badge-attr">Standard Booking</span><span class="badge-attr">Immediate 14 Days</span></div>
+          </div>
+        </a>
+        <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+          <div class="thumb">🎙️</div>
+          <div class="body">
+            <div class="name">Wireless Mic Rode Wireless GO II</div>
+            <div class="store">Audio Video Rental · Jakarta Selatan</div>
+            <div class="rating"><span class="stars">★★★★★</span><span class="count">4,6 (55 ulasan)</span></div>
+            <div class="price mt-2">Rp40.000<span class="unit"> /hari</span></div>
+            <p class="price-caveat">Belum termasuk service fee, ongkir &amp; deposit</p>
+            <div class="badges-row"><span class="badge-attr">Instant Booking</span><span class="badge-attr">Immediate 7 Days</span></div>
+          </div>
+        </a>
+      </div>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#128269;</div>
+        <p class="empty-title">Tidak ada item di Jakarta Selatan</p>
+        <p>Belum ada item yang cocok di wilayah ini. Coba hapus filter wilayah untuk melihat kota lain, atau longgarkan rentang harga dan tanggal.</p>
+        <button class="btn btn-primary" type="button" onclick="document.getElementById('t-filter').hidden=false">Hapus Filter Wilayah</button>
+      </div>
+
+      <nav class="pagination" aria-label="Navigasi halaman">
+        <span class="disabled">‹ Sebelumnya</span>
+        <a href="#" class="current">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <span>…</span>
+        <a href="#">29</a>
+        <a href="#">Berikutnya ›</a>
+      </nav>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 rentme. Proyek portofolio non-komersial.</span>
+      <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <span class="footer-sandbox-badge">🧪 Sandbox</span></span>
+    </div>
+  </div>
+</footer>
+<div class="toast-stack" id="toast-phase2" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#128276;</span>
+    <div class="toast-body"><span class="toast-title">Notifikasi</span><div class="text-xs text-muted">Fitur ini akan dibangun di Fase 2.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-filter" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Filter diperbarui</span><div class="text-xs text-muted">Filter wilayah dihapus. Hasil kini mencakup seluruh kota.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

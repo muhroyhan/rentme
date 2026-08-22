@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  /* Khas halaman ini saja — pola berulang sudah pindah ke components.css */
+  .order-group { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+  .order-group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+  .balance-toggle { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+  .pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  .pm-item { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-3); text-align: center; font-size: var(--text-xs); cursor: pointer; }
+  .pm-item.is-selected { border-color: var(--color-primary); background: var(--color-primary-tint); }
+  @media (max-width: 640px) { .pm-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<!-- shell-focus (AUD-LAY-01 opsi B; aturan dikoreksi oleh AUD-25 opsi B).
+     Navigasi dipersempit menjadi DUA jalan keluar yang disengaja:
+       1. jalan keluar KONTEKSTUAL — "Kembali ke Keranjang", yakni langkah sebelumnya;
+       2. logo sebagai JALAN PULANG UNIVERSAL — kebiasaan yang terlalu mapan untuk
+          dilanggar; logo tak-tertaut terbaca sebagai halaman rusak.
+     Tanpa ikon keranjang, tanpa lonceng, tanpa menu, tanpa sidebar, tanpa footer.
+     Keduanya dijaga #exit-guard: selama pembayaran belum selesai, jalan keluar mana
+     pun memunculkan konfirmasi lebih dulu (AUD-25).
+     Halaman ini hanya dicapai dari tombol checkout di cart.html — bukan URL langsung.
+     shell-focus juga TIDAK memakai sticky CTA mobile (AUD-LAY-03). -->
+<body class="shell-focus" onclick="var a=event.target.closest('a[href]');if(a&&!a.hasAttribute('data-allow-exit')&&!a.getAttribute('href').startsWith('#')){event.preventDefault();var g=document.getElementById('exit-guard');g.dataset.href=a.getAttribute('href');g.hidden=false;}">
+<a class="skip-link" data-allow-exit href="#main">Langsung ke konten</a>
+<div class="demo-banner">Proyek demo — pembayaran memakai <strong>Xendit sandbox</strong>. Tidak ada transaksi uang sungguhan.</div>
+
+<header class="focus-header">
+  <div class="container bar">
+    <a href="cart.html" class="btn btn-secondary btn-sm"><span aria-hidden="true">&larr;</span> Kembali ke Keranjang</a>
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <span class="focus-secure"><span aria-hidden="true">&#128274;</span> Pembayaran terenkripsi</span>
+  </div>
+</header>
+
+<main id="main" class="container section-tight">
+  <h1 class="h3">Checkout</h1>
+  <p class="text-muted">Langkah terakhir. Rincian di bawah sama persis dengan yang kamu lihat di keranjang.</p>
+
+  <div class="layout-rail layout-rail-wide">
+    <div>
+      <div class="alert alert-success">
+        <span class="alert-icon" aria-hidden="true">&#129706;</span>
+        <div><strong>Identitas terverifikasi.</strong> Order akan langsung menunggu konfirmasi vendor setelah pembayaran berhasil (tanpa jeda verifikasi tambahan).</div>
+      </div>
+
+      <h2 class="h5 mt-5">Alamat pengiriman</h2>
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <strong>Rumah</strong> <span class="badge-attr badge-attr-strong">Utama</span>
+            <p class="text-sm text-muted mb-0 mt-1">Jl. Kemang Raya No. 45, Jakarta Selatan 12730</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="document.getElementById('t-alamat-ganti').hidden=false">Ganti</button>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-5">Ringkasan order per toko</h2>
+
+      <div class="order-group">
+        <div class="order-group-head">
+          <div class="flex-gap-2"><strong>Toko Lensa Kita</strong><span class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">4,8</span></span></div>
+          <span class="mono text-sm">Rp472.500</span>
+        </div>
+        <p class="text-sm mb-0">Sony A7 III + Lensa 24-70mm (18&ndash;20 Sep, 3 hari, 1 unit) &middot; Store Pickup</p>
+        <p class="text-xs text-muted mt-1 mb-0">Cancellation: <span class="badge-attr">Immediate 14 Days</span> &mdash; refund 100% sewa bila dibatalkan &gt;14 hari sebelum mulai sewa &middot; Deposit Rp2.000.000 (jaminan, dikembalikan)</p>
+      </div>
+
+      <div class="order-group">
+        <div class="order-group-head">
+          <div class="flex-gap-2"><strong>Camp Gear Rental</strong><span class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">4,7</span></span></div>
+          <span class="mono text-sm">Rp205.000</span>
+        </div>
+        <p class="text-sm mb-0">Tenda Dome Eiger 4 Orang (22&ndash;24 Sep, 2 hari, 2 unit) &middot; In-house Delivery</p>
+        <p class="text-xs text-muted mt-1 mb-0">Cancellation: <span class="badge-attr">Last Minute</span> &mdash; refund 25% sewa sebelum H-24 jam &middot; Deposit Rp200.000 (jaminan, dikembalikan)</p>
+      </div>
+
+      <h2 class="h5 mt-5">Metode pembayaran (Xendit sandbox)</h2>
+      <div class="pm-grid">
+        <div class="pm-item is-selected"><span aria-hidden="true">&#128179;</span> Kartu Kredit</div>
+        <div class="pm-item"><span aria-hidden="true">&#127974;</span> Virtual Account BCA</div>
+        <div class="pm-item"><span aria-hidden="true">&#127974;</span> Virtual Account BNI</div>
+        <div class="pm-item"><span aria-hidden="true">&#128241;</span> OVO</div>
+        <div class="pm-item"><span aria-hidden="true">&#128241;</span> DANA</div>
+        <div class="pm-item"><span aria-hidden="true">&#127978;</span> Alfamart / Indomaret</div>
+        <div class="pm-item"><span aria-hidden="true">&#128241;</span> ShopeePay</div>
+        <div class="pm-item"><span aria-hidden="true">&#127974;</span> Virtual Account Mandiri</div>
+        <div class="pm-item"><span aria-hidden="true">&#128179;</span> QRIS</div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="balance-toggle">
+        <div class="flex-between mb-2">
+          <label class="mb-0" for="use-balance"><strong class="text-sm">Pakai saldo rentme</strong></label>
+          <input type="checkbox" id="use-balance" checked>
+        </div>
+        <p class="text-xs text-muted mb-2">Saldo tersedia: <strong class="mono">Rp350.000</strong></p>
+        <label class="visually-hidden" for="balance-amount">Jumlah saldo yang dipakai</label>
+        <input type="range" id="balance-amount" min="0" max="350000" value="350000" style="width:100%;">
+        <div class="flex-between text-xs mt-1"><span>Rp0</span><span class="mono">Terpakai: Rp350.000</span></div>
+      </div>
+
+      <div class="price-breakdown">
+        <h2 class="pb-title h5">Total Pembayaran</h2>
+        <div class="row"><span>Sewa</span><span class="amount">Rp630.000</span></div>
+        <div class="row"><span>Service fee (5%)</span><span class="amount">Rp31.500</span></div>
+        <div class="row"><span>Ongkir</span><span class="amount">Rp25.000</span></div>
+        <div class="row"><span>Deposit (dikembalikan)</span><span class="amount">Rp2.200.000</span></div>
+        <hr>
+        <div class="row" style="font-weight:var(--weight-semibold);"><span>Grand total</span><span class="amount">Rp2.886.500</span></div>
+        <div class="row deduction is-updated"><span>Dipakai dari saldo</span><span class="amount">&minus;Rp350.000</span></div>
+        <hr>
+        <div class="row total"><span>Dibayar ke Xendit</span><span class="amount">Rp2.536.500</span></div>
+        <p class="price-note">Sisa saldo setelah checkout: <strong>Rp0</strong>. Toggle pakai-saldo disembunyikan otomatis bila saldo negatif (REQ-FIN-18).</p>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg mt-4" type="button"
+              onclick="document.getElementById('xendit-modal').hidden=false">Bayar Rp2.536.500</button> <button class="btn btn-ghost btn-sm demo-fail" type="button" onclick="document.getElementById('t-bayar-gagal').hidden=false">Lihat contoh gagal</button>
+      <p class="text-xs text-muted text-center mt-2 mb-0">Dengan membayar, kamu menyetujui <a href="../public/terms.html">Terms of Use</a>.</p>
+    </aside>
+  </div>
+</main>
+
+<!-- Modal pembayaran Xendit — komponen yang sama dipanggil dari order-detail.html (Make Payment) -->
+<div class="modal-overlay" id="xendit-modal" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="h5 mb-0">Pembayaran Xendit (Sandbox)</h2>
+      <button class="modal-close" type="button" aria-label="Tutup" onclick="document.getElementById('xendit-modal').hidden=true">&times;</button>
+    </div>
+    <div class="alert alert-info mb-4">
+      <span class="alert-icon" aria-hidden="true">&#129514;</span>
+      <div>Lingkungan sandbox Xendit. Gunakan kartu uji <span class="mono">4000 0000 0000 0002</span> untuk simulasi pembayaran berhasil.</div>
+    </div>
+    <div class="field"><label for="cc-num">Nomor kartu</label><input id="cc-num" class="input" value="4000 0000 0000 0002"></div>
+    <div class="field-row">
+      <div class="field mb-0"><label for="cc-exp">Kedaluwarsa</label><input id="cc-exp" class="input" value="12/28"></div>
+      <div class="field mb-0"><label for="cc-cvv">CVV</label><input id="cc-cvv" class="input" value="123"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" onclick="document.getElementById('xendit-modal').hidden=true">Batal</button>
+      <a href="order-detail.html" class="btn btn-primary" data-allow-exit>Bayar Rp2.536.500</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="t-alamat-ganti" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Alamat diperbarui</span><div class="text-xs text-muted">Pengiriman diarahkan ke alamat &ldquo;Kantor&rdquo;. Ongkir dihitung ulang.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-bayar-gagal" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Pembayaran gagal</span><div class="text-xs text-muted">Xendit menolak transaksi. Saldo order belum berubah &mdash; coba metode pembayaran lain.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<!-- Penjaga keluar (AUD-25). Muncul pada SETIAP jalan keluar selama pembayaran
+     belum selesai: logo, tombol kembali, menu sidebar, tautan apa pun.
+     Mekanismenya sama dengan modal konfirmasi & SearchOverlay: atribut `hidden`. -->
+<div class="modal-overlay" id="exit-guard" role="dialog" aria-modal="true" aria-labelledby="exit-guard-t" hidden
+     onclick="if(event.target===this)this.hidden=true">
+  <div class="modal">
+    <div class="modal-header"><h4 class="mb-0" id="exit-guard-t">Pembayaran belum selesai. Yakin mau keluar?</h4>
+      <button class="modal-close" type="button" aria-label="Tutup" onclick="document.getElementById('exit-guard').hidden=true">&times;</button></div>
+    <p class="text-sm">Kamu sedang di langkah terakhir checkout senilai <strong>Rp2.536.500</strong>. Jika keluar sekarang, isian alamat dan metode pembayaran tidak disimpan.</p>
+    <div class="alert alert-warning"><span class="alert-icon" aria-hidden="true">&#9888;&#65039;</span><div class="text-xs">Order belum terbentuk sampai pembayaran berhasil. Ketersediaan tanggal tidak dikunci untukmu selama proses ini belum selesai.</div></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" onclick="document.getElementById('exit-guard').hidden=true">Lanjutkan Pembayaran</button>
+      <button class="btn btn-danger" type="button" onclick="location.href=document.getElementById('exit-guard').dataset.href">Ya, Keluar</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

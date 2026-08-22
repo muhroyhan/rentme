@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Verification — rentme CMS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+        </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span> <span class="cms-tag">CMS</span></a>
+    <nav aria-label="Navigasi CMS">
+      <a href="dashboard.html"><span class="icon" aria-hidden="true">&#128202;</span> Dashboard</a>
+      <details class="nav-group" open>
+        <summary>Pengguna</summary>
+        <div class="nav-group-items">
+        <a href="id-verification-detail.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#129706;</span> ID Verification</a>
+        <a href="member.html"><span class="icon" aria-hidden="true">&#128101;</span> Member</a>
+        <a href="admin-users.html"><span class="icon" aria-hidden="true">&#128272;</span> Admin Access Control</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-category.html"><span class="icon" aria-hidden="true">&#127991;&#65039;</span> Item Category</a>
+        <a href="item-management.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Management</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#129534;</span> Order Management</a>
+        <a href="resolution-center.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        <a href="review-moderation.html"><span class="icon" aria-hidden="true">&#11088;</span> Review Moderation</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#128184;</span> Withdrawal</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="dashboard.html">ID Verification</a> / Budi Santoso</nav>
+          <h1 class="page-title">Verifikasi Identitas</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">SA</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="page-head">
+        <div><h2 class="mb-0">Verifikasi Identitas — Budi Santoso</h2><p class="text-muted mb-0">Tipe: Individual · Diajukan 21 Agu 2026, 09:10</p></div>
+        <span class="badge-attr">Menunggu Tinjauan Admin</span>
+      </div>
+
+      <div class="layout-rail">
+        <div>
+          <h4>Dokumen</h4>
+          <div class="doc-grid">
+            <div class="doc-viewer">🪪<span class="doc-label">KTP</span><div class="doc-tools"><button>🔍</button><button>↻</button></div></div>
+            <div class="doc-viewer">🤳<span class="doc-label">Selfie + KTP</span><div class="doc-tools"><button>🔍</button><button>↻</button></div></div>
+            <div class="doc-viewer">🪪<span class="doc-label">SIM</span><div class="doc-tools"><button>🔍</button><button>↻</button></div></div>
+          </div>
+
+          <div class="card mt-5">
+            <h4>Nomor Identitas</h4>
+            <div class="field mb-0" style="max-width:320px;"><input class="input" value="3174xxxxxxxx0001" aria-label="3174xxxxxxxx0001"></div>
+            <p class="text-xs text-muted mt-2 mb-0">Wajib diisi/dikonfirmasi sebelum status dapat diverifikasi (REQ-KYC-06).</p>
+          </div>
+
+          <div class="card mt-4">
+            <h4>Keputusan</h4>
+            <div class="field mb-0"><label for="alasan-wajib-bila-menolak">Alasan (wajib bila menolak)</label><textarea id="alasan-wajib-bila-menolak" class="textarea" rows="2" placeholder="mis. Foto KTP buram, nomor tidak terbaca"></textarea></div>
+            <div class="action-row" style="display:flex;gap:var(--space-3);margin-top:var(--space-4);">
+              <button class="btn btn-primary" type="button" onclick="document.getElementById('t-kyc-setuju').hidden=false">✓ Verifikasi</button>
+              <button class="btn btn-danger" type="button" onclick="document.getElementById('t-kyc-tolak').hidden=false">✕ Tolak</button>
+            </div>
+            <p class="text-xs text-muted mt-3 mb-0">Keputusan mengirim email + notifikasi push ke pengguna, dan bila disetujui, order dengan status "Menunggu Verifikasi Identitas" miliknya otomatis lanjut ke "Menunggu Konfirmasi Vendor".</p>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h5>Data Pemohon</h5>
+          <p class="text-sm mb-1"><strong>Budi Santoso</strong></p>
+          <p class="text-xs text-muted mb-3">budi.santoso88@gmail.com · +62 812-3456-7890</p>
+          <h5>Riwayat</h5>
+          <ul class="timeline">
+            <li class="is-current"><div class="t-title">Dokumen diunggah</div><div class="t-meta">21 Agu, 09:10</div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-kyc-setuju" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Identitas disetujui</span><div class="text-xs text-muted">Status KYC Budi Santoso menjadi Terverifikasi. Order yang tertahan dilanjutkan otomatis.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-kyc-tolak" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Identitas ditolak</span><div class="text-xs text-muted">Alasan penolakan dikirim ke penyewa. Ia dapat mengunggah ulang dokumennya.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

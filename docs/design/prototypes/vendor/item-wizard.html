@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tambah Item — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .step-radio { display: none; }
+  .step-panel { display: none; }
+  #step1:checked ~ .wizard-steps li:nth-child(1),
+  #step2:checked ~ .wizard-steps li:nth-child(2),
+  #step3:checked ~ .wizard-steps li:nth-child(3),
+  #step4:checked ~ .wizard-steps li:nth-child(4) { color: var(--color-fg); font-weight: var(--weight-semibold); }
+  #step1:checked ~ .wizard-steps li:nth-child(1)::before,
+  #step2:checked ~ .wizard-steps li:nth-child(2)::before,
+  #step3:checked ~ .wizard-steps li:nth-child(3)::before,
+  #step4:checked ~ .wizard-steps li:nth-child(4)::before { border-color: var(--color-primary); color: var(--color-primary); }
+  #step1:checked ~ .panels #panel1,
+  #step2:checked ~ .panels #panel2,
+  #step3:checked ~ .panels #panel3,
+  #step4:checked ~ .panels #panel4 { display: block; }
+  .tier-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: var(--space-3); align-items: end; margin-bottom: var(--space-3); }
+  .photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-3); }
+  .photo-slot { aspect-ratio: 1; border: 2px dashed var(--color-border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: var(--text-2xl); color: var(--color-border); position: relative; }
+  .photo-slot.is-filled { border-style: solid; background: var(--color-surface); color: var(--color-fg-muted); font-size: var(--text-3xl); }
+  .photo-slot .remove { position: absolute; top: 4px; right: 4px; background: var(--color-bg); border-radius: 50%; width: 20px; height: 20px; font-size: var(--text-xs); border: 1px solid var(--color-border); cursor: pointer; }
+  .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .option-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); cursor: pointer; }
+  .option-card:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-tint); }
+  .wizard-nav { display: flex; justify-content: space-between; margin-top: var(--space-6); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi toko">
+      <details class="nav-group" open>
+        <summary>Toko</summary>
+        <div class="nav-group-items">
+        <a href="store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Profil Toko</a>
+        <a href="store-hours.html"><span class="icon" aria-hidden="true">&#128336;</span> Jam Operasional</a>
+        <a href="store-holidays.html"><span class="icon" aria-hidden="true">&#128197;</span> Hari Libur</a>
+        <a href="delivery-settings.html"><span class="icon" aria-hidden="true">&#128666;</span> Pengaturan Ongkir</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128230;</span> Item Toko</a>
+        <a href="stock-management.html"><span class="icon" aria-hidden="true">&#128202;</span> Stok</a>
+        <a href="item-calendar.html"><span class="icon" aria-hidden="true">&#128198;</span> Kalender Stok</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#129534;</span> Order Masuk</a>
+        <a href="dispute-list.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="../renter/balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Toko</a>
+        <a href="../renter/withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../renter/order-list.html"><span class="icon" aria-hidden="true">&#129485;</span> Beralih ke Renter</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="item-list.html">Item Toko</a> / Tambah Item</nav>
+          <h1 class="page-title">Tambah Item Baru</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content-narrow">
+
+      <input type="radio" name="step" id="step1" class="step-radio" checked>
+      <input type="radio" name="step" id="step2" class="step-radio">
+      <input type="radio" name="step" id="step3" class="step-radio">
+      <input type="radio" name="step" id="step4" class="step-radio">
+
+      <ul class="wizard-steps">
+        <li data-step="1" class="is-active"><label for="step1" style="cursor:pointer;">Detail Produk</label></li>
+        <li data-step="2"><label for="step2" style="cursor:pointer;">Tarif</label></li>
+        <li data-step="3"><label for="step3" style="cursor:pointer;">Foto</label></li>
+        <li data-step="4"><label for="step4" style="cursor:pointer;">Kebijakan Sewa</label></li>
+      </ul>
+
+      <div class="panels">
+        <div class="step-panel" id="panel1">
+          <h4>Step 1 — Fill Your Product</h4>
+          <div class="field"><label for="nama-produk">Nama produk</label><input id="nama-produk" class="input" value="Sony A7 III + Lensa 24-70mm f/2.8"></div>
+          <div class="field-row">
+            <div class="field mb-0"><label for="kategori">Kategori</label><select id="kategori" class="select"><option>Kamera &amp; Videografi</option><option>Outdoor &amp; Camping</option></select></div>
+            <div class="field mb-0"><label for="sub-kategori">Sub Kategori</label><select id="sub-kategori" class="select"><option>Kamera Mirrorless</option><option>Lensa</option></select></div>
+          </div>
+        </div>
+
+        <div class="step-panel" id="panel2">
+          <h4>Step 2 — Rates</h4>
+          <div class="field-row">
+            <div class="field mb-0"><label for="kuantitas">Kuantitas</label><input id="kuantitas" class="input" value="2"></div>
+            <div class="field mb-0"><label for="min-rent-quantity">Min. Rent Quantity</label><input id="min-rent-quantity" class="input" value="1"></div>
+            <div class="field mb-0"><label for="outstanding-quantity">Outstanding Quantity</label><input id="outstanding-quantity" class="input" value="0" readonly style="background:var(--color-surface);"></div>
+          </div>
+          <div class="field-row">
+            <div class="field mb-0"><label for="rental-unit">Rental Unit</label><select id="rental-unit" class="select"><option>Days</option><option>Hours</option></select></div>
+            <div class="field mb-0"><label for="min-rent-duration">Min. Rent Duration</label><input id="min-rent-duration" class="input" value="1 hari"></div>
+          </div>
+
+          <h5 class="mt-5">Tarif berjenjang</h5>
+          <div class="tier-row">
+            <div class="field mb-0"><label class="text-xs" for="durasi-awal">Durasi awal</label><input id="durasi-awal" class="input" value="1"></div>
+            <div class="field mb-0"><label class="text-xs" for="durasi-akhir">Durasi akhir</label><input id="durasi-akhir" class="input" value="2"></div>
+            <div class="field mb-0"><label class="text-xs" for="harga-hari">Harga /hari</label><input id="harga-hari" class="input" value="Rp150.000"></div>
+            <button class="btn btn-ghost btn-sm" type="button">✕</button>
+          </div>
+          <div class="tier-row">
+            <div class="field mb-0"><input class="input" value="3" aria-label="3"></div>
+            <div class="field mb-0"><input class="input" value="6" aria-label="6"></div>
+            <div class="field mb-0"><input class="input" value="Rp135.000" aria-label="Rp135.000"></div>
+            <button class="btn btn-ghost btn-sm" type="button">✕</button>
+          </div>
+          <button class="btn btn-secondary btn-sm">+ Tambah baris tarif</button>
+
+          <div class="alert alert-info mt-4" hidden>
+            <span class="alert-icon" aria-hidden="true">🕐</span>
+            <div>Rental Unit = Hours mewajibkan <strong>Earliest Time To Rent</strong> &amp; <strong>Latest Time To Rent</strong> diisi.</div>
+          </div>
+        </div>
+
+        <div class="step-panel" id="panel3">
+          <h4>Step 3 — Add Photo</h4>
+          <div class="photo-grid">
+            <div class="photo-slot is-filled">📷<button class="remove" type="button">✕</button></div>
+            <div class="photo-slot is-filled">📷<button class="remove" type="button">✕</button></div>
+            <div class="photo-slot is-filled">📷<button class="remove" type="button">✕</button></div>
+            <div class="photo-slot">＋</div>
+            <div class="photo-slot">＋</div>
+          </div>
+        </div>
+
+        <div class="step-panel" id="panel4">
+          <h4>Step 4 — Rental Policy</h4>
+
+          <label class="label">Booking Type</label>
+          <div class="option-grid mb-4">
+            <label class="option-card"><input type="radio" name="bt" checked> Instant Booking</label>
+            <label class="option-card"><input type="radio" name="bt"> Standard Booking</label>
+            <label class="option-card"><input type="radio" name="bt"> 24 Hours After Booking</label>
+          </div>
+
+          <label class="label">Cancellation Policy</label>
+          <div class="option-grid mb-4">
+            <label class="option-card"><input type="radio" name="cp"> No Cancellation</label>
+            <label class="option-card"><input type="radio" name="cp" checked> Immediate 14 Days</label>
+            <label class="option-card"><input type="radio" name="cp"> Immediate 7 Days</label>
+            <label class="option-card"><input type="radio" name="cp"> Last Minute</label>
+          </div>
+
+          <label class="label">Inspection</label>
+          <div class="option-grid mb-4">
+            <label class="option-card"><input type="radio" name="insp" checked> In-house Inspection</label>
+            <label class="option-card"><input type="radio" name="insp"> Third Party Inspection</label>
+          </div>
+
+          <label class="label">Other Policies</label>
+          <div class="option-grid mb-4">
+            <label class="option-card"><input type="radio" name="op"> Operator Included <span class="text-xs text-muted">(fee vendor 3%)</span></label>
+            <label class="option-card"><input type="radio" name="op" checked> Others <span class="text-xs text-muted">(fee vendor 10%, auto-asuransi)</span></label>
+          </div>
+
+          <label class="label">Delivery Options</label>
+          <div class="stack-2 mb-4">
+            <label class="checkbox-row"><input type="checkbox" checked> Store Pickup</label>
+            <label class="checkbox-row"><input type="checkbox" checked> In House Courier</label>
+            <label class="checkbox-row"><input type="checkbox" disabled> Online Courier <span class="text-xs text-muted">(ditunda Fase 2)</span></label>
+          </div>
+
+          <label class="label">Location — Same As Store?</label>
+          <div class="flex-gap-3 mb-4"><label class="checkbox-row"><input type="radio" name="loc" checked> Ya</label><label class="checkbox-row"><input type="radio" name="loc"> Tidak, alamat lain</label></div>
+
+          <div class="field-row">
+            <div class="field mb-0"><label for="sku">SKU</label><input id="sku" class="input" value="CAM-SNY-A7M3"></div>
+            <div class="field mb-0"><label for="berat-kg">Berat (kg)</label><input id="berat-kg" class="input" value="1.2"></div>
+            <div class="field mb-0"><label for="dimensi-plt-cm">Dimensi P×L×T (cm)</label><input id="dimensi-plt-cm" class="input" value="15×10×12"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" type="button">← Sebelumnya</button>
+        <button class="btn btn-primary" type="button" onclick="document.getElementById('t-item-draf').hidden=false">Lanjut →</button> <button class="btn btn-primary" type="button" onclick="document.getElementById('t-item-terbit').hidden=false">Terbitkan Item</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-item-draf" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Draf item tersimpan</span><div class="text-xs text-muted">Langkah 1 dari 4 tersimpan. Kamu bisa melanjutkan kapan saja.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-item-terbit" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Item tayang</span><div class="text-xs text-muted">Sony A7 III kini tampil di katalog dan dapat disewa.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

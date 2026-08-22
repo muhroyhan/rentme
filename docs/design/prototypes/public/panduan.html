@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Interaktif — rentme</title>
+<meta name="description" content="Pahami cara kerja rentme dalam 5 menit: coba sebagai renter/vendor/admin, lihat anti-double-booking dan state machine bekerja langsung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Cara memahami rentme dalam 5 menit",
+  "step": [
+    {"@type":"HowToStep","name":"Pilih peran","text":"Masuk sebagai Renter, Vendor, atau Admin dengan akun demo satu klik."},
+    {"@type":"HowToStep","name":"Ikuti alur sewa","text":"Tur berpandu dari pilih item sampai order selesai."},
+    {"@type":"HowToStep","name":"Coba tiga demo teknis","text":"Anti-double-booking, state machine, dan ledger keuangan — dapat dicoba langsung."}
+  ]
+}
+</script>
+<style>
+  .hero-p { max-width: 640px; margin: 0 auto var(--space-6); text-align: center; }
+  .role-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-5); max-width: 900px; margin: 0 auto; }
+  .role-card { text-align: center; }
+  .role-card .emoji { font-size: var(--text-4xl); margin-bottom: var(--space-3); }
+  .tour-steps { display: flex; gap: var(--space-4); overflow-x: auto; padding-bottom: var(--space-3); }
+  .tour-step { flex: 0 0 200px; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); position: relative; }
+  .tour-step .n { width: 28px; height: 28px; border-radius: 50%; background: var(--color-primary); color: var(--color-fg-inverse); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--text-sm); margin-bottom: var(--space-3); }
+  .demo-card { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-5); }
+  .demo-card h4 { display: flex; align-items: center; gap: var(--space-2); }
+  .demo-result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px; margin-top: var(--space-4); }
+  .demo-result-grid span { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: var(--radius-sm); font-size: var(--text-xs); font-family: var(--font-mono); font-weight: 700; }
+  .demo-result-grid span.ok { background: var(--color-success-tint); color: var(--color-success); }
+  .demo-result-grid span.rejected { background: var(--color-danger-tint); color: var(--color-danger); }
+  .sm-diagram { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .sm-node { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs); cursor: pointer; background: var(--color-bg); }
+  .sm-node:hover, .sm-node.is-selected { border-color: var(--color-primary); background: var(--color-primary-tint); }
+  .sm-detail { background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); margin-top: var(--space-4); font-size: var(--text-sm); }
+  .ledger-mini th, .ledger-mini td { font-size: var(--text-xs); }
+  .sim-table td:first-child { font-weight: var(--weight-medium); }
+  .link-list a { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); font-weight: var(--weight-medium); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-banner">Kamu sedang membaca panduan interaktif — <strong>< 5 menit</strong>, tanpa perlu registrasi, dapat dilewati kapan saja</div>
+<!-- KEPUTUSAN HEADER — ramping (koreksi AUD-NAV-02, 21 Agu 2026).
+     Kriteria AUD-NAV-02 adalah "halaman berdata sewa". Halaman ini memuat order
+     demo #RM-20260814-0032 dan tabel ledger-nya, sehingga pertanyaannya nyata:
+     apakah itu membuat panduan menjadi halaman berdata sewa?
+
+     TIDAK. "Data sewa" dalam kriteria itu berarti INVENTARIS yang dapat dicari,
+     difilter wilayah, dan dipesan — persis yang membuat search dominan berguna di
+     homepage/item-list/item-detail/store-detail. Order dan ledger di halaman ini
+     adalah SPESIMEN mekanisme: nilainya tetap, tidak dapat dicari, difilter, atau
+     dibooking. Fungsinya menjelaskan cara kerja sistem, sekelas dengan contoh order
+     yang dikutip di blog-article.html — dan blog sudah diputuskan ramping.
+
+     Dua alasan pendukung:
+     1. Halaman ini adalah tur linear 5 menit (C10). Search dominan akan bersaing
+        dengan CTA-nya sendiri ("Masuk sebagai Renter/Vendor/Admin"), yang justru
+        merupakan jalan masuk yang dituju halaman ini.
+     2. Lebar baca 72ch (§6.2.2) berlaku di sini seperti di halaman baca lain.
+
+     Konsekuensinya kriteria dipertajam menjadi: header PENUH bila halaman
+     menampilkan inventaris yang dapat ditelusuri; header RAMPING bila data sewa
+     yang muncul hanyalah contoh tetap. Ikon search tetap ada (membuka overlay),
+     jadi search tidak pernah hilang — hanya tidak mendominasi. -->
+<header class="site-header">
+    <div class="container bar">
+      <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+      <nav class="header-nav" style="flex:1;"><a href="faq.html">FAQ</a><a href="blog-index.html">Blog</a><a href="about.html">Tentang</a><a href="panduan.html">Panduan</a></nav>
+      <button class="icon-btn" type="button" aria-label="Buka pencarian" aria-haspopup="dialog"
+              onclick="document.getElementById('search-overlay').hidden=false"><span aria-hidden="true">&#128269;</span></button>
+      <div class="header-actions">
+        <a class="icon-btn" href="../renter/cart.html" aria-label="Keranjang, 3 item"><span aria-hidden="true">&#128722;</span><span class="count">3</span></a>
+        <button class="icon-btn" type="button" id="bell" aria-label="Notifikasi, 2 belum dibaca"
+                onclick="document.getElementById('toast-phase2').hidden=false"><span aria-hidden="true">&#128276;</span><span class="count">2</span></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="container section">
+  <!-- 1. Apa ini -->
+  <section id="apa-ini">
+    <h1 style="text-align:center;">Cara kerja rentme, dijelaskan sambil dicoba</h1>
+    <p class="hero-p text-muted">rentme adalah replika desain fungsional marketplace rental. <strong>Pembayaran memakai Xendit sandbox</strong> — tidak ada uang sungguhan yang berpindah tangan.</p>
+    <div class="grid-3" style="max-width:800px;margin:0 auto;">
+      <div class="card" style="text-align:center;"><strong>Next.js + NestJS</strong><div class="text-xs text-muted mt-2">Monorepo, tipe bersama via OpenAPI</div></div>
+      <div class="card" style="text-align:center;"><strong>PostgreSQL</strong><div class="text-xs text-muted mt-2">tstzrange untuk ketersediaan kalender</div></div>
+      <div class="card" style="text-align:center;"><strong>BullMQ</strong><div class="text-xs text-muted mt-2">Penjadwal job — pengganti 14 Lambda</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Coba sebagai siapa -->
+  <section class="mt-7" id="coba-sebagai">
+    <h2 style="text-align:center;">Coba sebagai siapa?</h2>
+    <p class="hero-p text-muted">Satu klik, langsung masuk dengan akun demo — tanpa registrasi.</p>
+    <div class="role-cards">
+      <div class="card role-card card-clickable">
+        <div class="emoji">🧍</div>
+        <h4>Renter</h4>
+        <p class="text-sm text-muted">Jelajahi katalog, sewa item, kelola order dari sisi penyewa.</p>
+        <a href="../renter/order-list.html" class="btn btn-primary btn-block">Masuk sebagai Renter</a>
+      </div>
+      <div class="card role-card card-clickable">
+        <div class="emoji">🏪</div>
+        <h4>Vendor</h4>
+        <p class="text-sm text-muted">Kelola toko, item, dan order masuk dari sisi pemilik barang.</p>
+        <a href="../vendor/order-list.html" class="btn btn-primary btn-block">Masuk sebagai Vendor</a>
+      </div>
+      <div class="card role-card card-clickable">
+        <div class="emoji">🛠️</div>
+        <h4>Admin</h4>
+        <p class="text-sm text-muted">Lihat dashboard CMS, verifikasi identitas, kelola withdrawal.</p>
+        <a href="../admin/dashboard.html" class="btn btn-primary btn-block">Masuk sebagai Admin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Alur sewa -->
+  <section class="mt-7" id="alur-sewa">
+    <h2 style="text-align:center;">Alur sewa, langkah demi langkah</h2>
+    <div class="tour-steps mt-5">
+      <div class="tour-step"><div class="n">1</div><strong>Pilih item</strong><p class="text-xs text-muted mb-0">Cari &amp; filter berdasarkan lokasi</p></div>
+      <div class="tour-step"><div class="n">2</div><strong>Pilih tanggal</strong><p class="text-xs text-muted mb-0">Kalender menunjukkan ketersediaan real</p></div>
+      <div class="tour-step"><div class="n">3</div><strong>Checkout</strong><p class="text-xs text-muted mb-0">Harga lengkap sejak awal — tanpa biaya tersembunyi</p></div>
+      <div class="tour-step"><div class="n">4</div><strong>Bayar (sandbox)</strong><p class="text-xs text-muted mb-0">Xendit sandbox — kartu uji tersedia</p></div>
+      <div class="tour-step"><div class="n">5</div><strong>Konfirmasi vendor</strong><p class="text-xs text-muted mb-0">Vendor menerima atau menolak order</p></div>
+      <div class="tour-step"><div class="n">6</div><strong>Renting</strong><p class="text-xs text-muted mb-0">Barang di tangan penyewa</p></div>
+      <div class="tour-step"><div class="n">7</div><strong>Return</strong><p class="text-xs text-muted mb-0">Vendor inspeksi, deposit dilepas</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Yang membuatnya sulit — 3 demo -->
+  <section class="mt-7" id="sulit">
+    <h2 style="text-align:center;">Yang membuatnya sulit — coba sendiri</h2>
+    <p class="hero-p text-muted">Tiga keputusan teknis yang paling menentukan kebenaran sistem ini.</p>
+
+    <div class="demo-card">
+      <h4>🔒 Demo A — Anti-double-booking</h4>
+      <p class="text-sm text-muted">Item dengan stok 1 unit. Tekan tombol di bawah untuk mengirim <strong>20 permintaan checkout paralel</strong> secara bersamaan.</p>
+      <button class="btn btn-primary" type="button" onclick="document.getElementById('t-demo').hidden=false">Kirim 20 checkout paralel</button>
+      <span class="text-xs text-muted" style="margin-left:var(--space-3);">Dibatasi rate-limit untuk mencegah penyalahgunaan</span>
+      <div class="demo-result-grid">
+        <span class="ok">201 · 42ms</span>
+        <span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span>
+        <span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span>
+        <span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span>
+        <span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span>
+        <span class="rejected">409</span><span class="rejected">409</span><span class="rejected">409</span>
+      </div>
+      <p class="text-xs text-muted mt-3 mb-0"><strong>Hasil contoh:</strong> 1 berhasil (201), 19 ditolak (409 Availability Conflict) — dengan waktu respons masing-masing. Penguncian baris item + perhitungan pemakaian dalam satu transaksi database yang membuat ini terjamin, bukan sekadar klaim.</p>
+    </div>
+
+    <div class="demo-card">
+      <h4>🔀 Demo B — State machine order (16 status)</h4>
+      <p class="text-sm text-muted">Klik status untuk melihat siapa yang boleh memicu transisi keluar dan apa efek sampingnya.</p>
+      <div class="sm-diagram">
+        <span class="sm-node">awaitingPayment</span>
+        <span class="sm-node">pendingVerification</span>
+        <span class="sm-node is-selected">awaitingConfirmation</span>
+        <span class="sm-node">waitingForDelivery</span>
+        <span class="sm-node">waitingForPickup</span>
+        <span class="sm-node">outForDelivery</span>
+        <span class="sm-node">renting</span>
+        <span class="sm-node">overdueNegotiation</span>
+        <span class="sm-node">forfeited</span>
+        <span class="sm-node">returned</span>
+        <span class="sm-node">dispute</span>
+        <span class="sm-node">completed</span>
+        <span class="sm-node">declined</span>
+        <span class="sm-node">cancelled</span>
+        <span class="sm-node">rescheduled</span>
+        <span class="sm-node">awaitingReschedulePayment</span>
+      </div>
+      <div class="sm-detail">
+        <strong>awaitingConfirmation</strong> — dipilih<br>
+        <span class="text-muted">Aktor sah:</span> Vendor (Confirm/Decline) · Renter (Cancel, sesuai policy)<br>
+        <span class="text-muted">Efek samping:</span> Confirm → waitingForDelivery/Pickup · Decline → menaikkan cancel counter vendor<br>
+        <span class="text-muted">Requirement:</span> REQ-ORD-06, REQ-ORD-24, REQ-CNL-04
+      </div>
+      <button class="btn btn-secondary btn-sm mt-3" type="button">Jalankan order demo maju satu langkah →</button>
+    </div>
+
+    <div class="demo-card">
+      <h4>📒 Demo C — Ledger keuangan</h4>
+      <p class="text-sm text-muted">Order #RM-20260814-0032 beserta seluruh entri ledger yang dihasilkannya.</p>
+      <div class="table-wrap">
+        <table class="table ledger-mini">
+          <thead><tr><th>Waktu</th><th>Jenis</th><th class="num">Jumlah</th><th class="num">Saldo berjalan</th></tr></thead>
+          <tbody>
+            <tr><td>14 Agu 10:02</td><td>Checkout — debit saldo</td><td class="num mono">−Rp0</td><td class="num mono">Rp0</td></tr>
+            <tr><td>14 Agu 10:03</td><td>Deposit ditahan</td><td class="num mono">Rp2.000.000</td><td class="num mono">—</td></tr>
+            <tr><td>15 Agu 09:15</td><td>Dana vendor dirilis (renting 1×24j)</td><td class="num mono">Rp427.500</td><td class="num mono">—</td></tr>
+            <tr><td>18 Agu 14:30</td><td>Deposit dilepas ke saldo renter</td><td class="num mono">+Rp2.000.000</td><td class="num mono">Rp2.000.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-secondary btn-sm mt-3" type="button">Picu pembatalan &amp; lihat entri penyeimbang →</button>
+      <p class="text-xs text-muted mt-3 mb-0">Ledger bersifat <em>append-only</em> — tidak ada kolom saldo yang ditimpa. Ini mengapa saldo selalu bisa direkonsiliasi dari riwayatnya.</p>
+    </div>
+  </section>
+
+  <!-- 5. Lihat sendiri -->
+  <section class="mt-7" id="lihat-sendiri">
+    <h2>Lihat sendiri</h2>
+    <div class="link-list">
+      <a href="#">📄 Swagger / OpenAPI docs</a>
+      <a href="#">🗺️ ERD skema database</a>
+      <a href="#">💻 Repositori GitHub</a>
+      <a href="../../development/README.md">📚 Dokumen perencanaan lengkap (dokumen ini)</a>
+    </div>
+  </section>
+
+  <!-- 6. Simulasi -->
+  <section class="mt-7" id="simulasi">
+    <h2>Apa yang disimulasikan</h2>
+    <p class="text-muted">Kejujuran soal batas sistem, bukan disembunyikan.</p>
+    <div class="table-wrap">
+      <table class="table sim-table">
+        <thead><tr><th>Bagian</th><th>Status</th><th>Alasan</th></tr></thead>
+        <tbody>
+          <tr><td>OTP telepon (Twilio)</td><td><span class="badge-attr">Stub</span></td><td>Provider berbayar, tidak free-tier</td></tr>
+          <tr><td>Notifikasi WhatsApp</td><td><span class="badge-attr">Mock tercatat</span></td><td>WA Business API tidak free-tier</td></tr>
+          <tr><td>Asuransi Salvus</td><td><span class="badge-attr">Adapter no-op</span></td><td>Tidak ada sandbox publik</td></tr>
+          <tr><td>Verifikasi Dukcapil</td><td><span class="badge-attr">Ditunda Fase 2</span></td><td>API pemerintah, tidak publik</td></tr>
+          <tr><td>Pembayaran Xendit</td><td><span class="badge-attr badge-attr-ok">Sandbox nyata</span></td><td>Alur bisnis identik produksi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 rentme. Proyek portofolio non-komersial.</span>
+      <span><a href="terms.html">Terms</a> · <span class="footer-sandbox-badge">🧪 Sandbox</span></span>
+    </div>
+  </div>
+</footer>
+<div class="toast-stack" id="toast-phase2" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#128276;</span>
+    <div class="toast-body"><span class="toast-title">Notifikasi</span><div class="text-xs text-muted">Fitur ini akan dibangun di Fase 2.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-demo" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Demo dijalankan</span><div class="text-xs text-muted">20 permintaan checkout paralel selesai: 1 berhasil (201), 19 ditolak (409).</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<!-- SearchOverlay (AUD-24 opsi A) — mekanisme dialog SAMA dengan modal konfirmasi:
+     atribut `hidden`, tombol tutup, klik latar untuk menutup. -->
+<div class="modal-overlay search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="search-overlay-t" hidden
+     onclick="if(event.target===this)this.hidden=true">
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 class="h6 mb-0" id="search-overlay-t">Cari item</h2>
+      <button class="modal-close" type="button" aria-label="Tutup pencarian"
+              onclick="document.getElementById('search-overlay').hidden=true">&times;</button>
+    </div>
+    <div class="searchbar">
+      <button class="loc-btn" type="button" aria-haspopup="dialog" aria-label="Ubah wilayah pencarian, saat ini Jakarta Selatan"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+      <input type="search" placeholder="Cari kamera, tenda, sound system&hellip;" aria-label="Cari item">
+      <button class="search-btn" type="button" aria-label="Cari"><span aria-hidden="true">&#128269;</span></button>
+    </div>
+    <p class="search-hint">Pencarian dibatasi wilayah aktif &mdash; item di luar Jakarta Selatan tidak ditampilkan (REQ-SRC-01).</p>
+    <ul class="search-suggest">
+      <li><a href="item-list.html">&#128247; Kamera mirrorless</a></li>
+      <li><a href="item-list.html">&#9962; Tenda &amp; alat kemah</a></li>
+      <li><a href="item-list.html">&#127908; Sound system</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

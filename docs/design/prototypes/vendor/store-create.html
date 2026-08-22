@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buka Toko — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+
+</head>
+<body>
+<!-- Diakses oleh RENTER yang belum punya toko, jadi memakai sidebar renter
+     (AUD-LAY-01). Sebelumnya halaman ini melempar pengguna keluar dari area akun. -->
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="../renter/profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="../renter/addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="../renter/identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="../renter/bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="../renter/cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="../renter/order-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="../renter/dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="../renter/balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="../renter/withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="store-create.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="../renter/profile.html">Akun</a> / Buka Toko</nav>
+          <h1 class="page-title">Buka Toko</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content-narrow">
+
+  
+  <p class="text-muted" style="text-align:center;">Sewakan barangmu dan terima 90–97% dari harga sewa setelah service fee.</p>
+
+  <!-- Gerbang: identitas belum terverifikasi (REQ-KYC-08) -->
+  <div class="alert alert-danger">
+    <span class="alert-icon" aria-hidden="true">🚫</span>
+    <div><strong>Identitas belum terverifikasi.</strong> Kamu wajib menyelesaikan verifikasi KYC sebelum dapat membuka toko (REQ-KYC-08). <a href="../renter/identification.html">Lengkapi verifikasi identitas →</a></div>
+  </div>
+
+  <div class="card" style="opacity:.5;pointer-events:none;">
+    <form class="stack-4">
+      <div class="field mb-0">
+        <label for="nama-toko">Nama toko</label>
+        <input id="nama-toko" class="input" placeholder="mis. Lensa Kita Rental" value="Lensa Kita Rental">
+        <div class="error-text">Nama toko sudah dipakai vendor lain (409).</div>
+      </div>
+      <div class="field mb-0"><label for="deskripsi-singkat">Deskripsi singkat</label><textarea id="deskripsi-singkat" class="textarea" rows="3" placeholder="Ceritakan tentang tokomu"></textarea></div>
+      <div class="field mb-0">
+        <label for="alamat-toko">Alamat toko</label>
+        <select id="alamat-toko" class="select"><option>Pilih dari alamat tersimpan…</option><option>Rumah — Jl. Kemang Raya No. 45</option><option>Kantor — Menara Kuningan Lt. 12</option></select>
+        <div class="hint">Toko berstatus tutup hanya bisa dibuka bila punya primary address (REQ-ADDR-06).</div>
+      </div>
+      <button class="btn btn-primary btn-block" type="button" disabled onclick="document.getElementById('t-toko-gagal').hidden=false">Buka Toko</button>
+    </form>
+  </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="t-toko-gagal" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Belum dapat membuka toko</span><div class="text-xs text-muted">Identitas (KYC) harus Terverifikasi lebih dulu sebelum toko dapat dibuat.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

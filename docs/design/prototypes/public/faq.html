@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — rentme</title>
+<meta name="description" content="Pertanyaan yang sering diajukan tentang deposit, cancellation policy, booking type, dan cara kerja rentme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Berapa deposit sewa kamera?","acceptedAnswer":{"@type":"Answer","text":"Deposit dihitung dari nilai barang dikalikan persentase kategori, dengan batas minimum dan maksimum. Untuk kamera umumnya berkisar Rp1.500.000–Rp3.000.000 per unit, dan dikembalikan penuh setelah order selesai tanpa sengketa."}},
+    {"@type":"Question","name":"Apa bedanya sewa harian dan per jam?","acceptedAnswer":{"@type":"Answer","text":"Sewa harian dihitung per hari kalender dengan tarif berjenjang; sewa per jam dihitung per jam dan hanya tersedia pada item yang mengatur Earliest/Latest Time To Rent."}},
+    {"@type":"Question","name":"Kapan deposit saya kembali?","acceptedAnswer":{"@type":"Answer","text":"Deposit masuk ke saldo platform kamu otomatis saat order berstatus selesai tanpa riwayat sengketa. Bila order pernah bersengketa, pengembaliannya menunggu keputusan admin."}}
+  ]
+}
+</script>
+<style>
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  details.faq-item { border-bottom: 1px solid var(--color-border); padding: var(--space-4) 0; }
+  details.faq-item summary { cursor: pointer; font-weight: var(--weight-semibold); font-size: var(--text-base); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after { content: "+"; font-size: var(--text-xl); color: var(--color-fg-muted); font-weight: var(--weight-regular); }
+  details.faq-item[open] summary::after { content: "−"; }
+  details.faq-item p { margin-top: var(--space-3); color: var(--color-fg-muted); font-size: var(--text-sm); }
+  .faq-cat { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--color-fg-muted); font-weight: var(--weight-semibold); margin: var(--space-6) 0 var(--space-2); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-banner">Proyek demo — pembayaran memakai <strong>Xendit sandbox</strong></div>
+<header class="site-header">
+    <div class="container bar">
+      <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+      <nav class="header-nav" style="flex:1;"><a href="faq.html">FAQ</a><a href="blog-index.html">Blog</a><a href="about.html">Tentang</a><a href="panduan.html">Panduan</a></nav>
+      <button class="icon-btn" type="button" aria-label="Buka pencarian" aria-haspopup="dialog"
+              onclick="document.getElementById('search-overlay').hidden=false"><span aria-hidden="true">&#128269;</span></button>
+      <div class="header-actions">
+        <a class="icon-btn" href="../renter/cart.html" aria-label="Keranjang, 3 item"><span aria-hidden="true">&#128722;</span><span class="count">3</span></a>
+        <button class="icon-btn" type="button" id="bell" aria-label="Notifikasi, 2 belum dibaca"
+                onclick="document.getElementById('toast-phase2').hidden=false"><span aria-hidden="true">&#128276;</span><span class="count">2</span></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="container section">
+  <div style="text-align:center;max-width:640px;margin:0 auto var(--space-7);">
+    <h1>Pertanyaan yang Sering Diajukan</h1>
+    <p class="text-muted">Jawaban singkat dulu, penjelasan lengkap menyusul — supaya kamu bisa langsung lanjut.</p>
+  </div>
+
+  <div class="faq-list">
+    <p class="faq-cat">Deposit &amp; Pembayaran</p>
+    <details class="faq-item" open>
+      <summary>Berapa deposit sewa kamera?</summary>
+      <p>Deposit dihitung dari nilai barang dikalikan persentase kategori, dengan batas minimum dan maksimum. Untuk kamera umumnya berkisar Rp1.500.000–Rp3.000.000 per unit, dan dikembalikan penuh setelah order selesai tanpa sengketa.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kapan deposit saya kembali?</summary>
+      <p>Deposit masuk ke saldo platform kamu otomatis saat order berstatus selesai tanpa riwayat sengketa. Bila order pernah bersengketa, pengembaliannya menunggu keputusan admin lewat Resolution Center.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Bisa bayar pakai saldo rentme?</summary>
+      <p>Bisa. Saat checkout kamu dapat memakai sebagian atau seluruh saldo; sisa tagihan dibayar lewat metode pembayaran Xendit yang tersedia.</p>
+    </details>
+
+    <p class="faq-cat">Booking &amp; Pembatalan</p>
+    <details class="faq-item">
+      <summary>Apa bedanya sewa harian dan per jam?</summary>
+      <p>Sewa harian dihitung per hari kalender dengan tarif berjenjang; sewa per jam dihitung per jam dan hanya tersedia pada item yang mengatur Earliest/Latest Time To Rent.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Booking type: Instant, Standard, atau 24 Jam — mana yang cocok?</summary>
+      <p>Ketiganya tetap menunggu konfirmasi vendor — bedanya hanya pada tenggat auto-cancel bila vendor tidak merespons. Instant Booking punya tenggat tercepat (1 jam), cocok untuk item populer; Standard Booking memberi vendor waktu 24 jam kerja; 24 Jam Setelah Booking memberi 24 jam penuh tanpa memandang jam operasional toko.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apa yang terjadi kalau saya batalkan order?</summary>
+      <p>Persentase pengembalian dana bergantung pada cancellation policy item dan seberapa dekat dengan tanggal mulai sewa kamu membatalkannya. Deposit dan ongkir selalu kembali 100% sebelum barang diserahkan; service fee tidak pernah dikembalikan.</p>
+    </details>
+
+    <p class="faq-cat">Keamanan &amp; Verifikasi</p>
+    <details class="faq-item">
+      <summary>Kenapa saya harus verifikasi identitas?</summary>
+      <p>Verifikasi identitas melindungi kedua pihak — vendor tahu barangnya disewa oleh orang yang teridentifikasi, dan kamu terlindungi dari toko yang belum terverifikasi.</p>
+    </details>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 rentme. Proyek portofolio non-komersial.</span>
+      <span><a href="terms.html">Terms</a> · <span class="footer-sandbox-badge">🧪 Sandbox</span></span>
+    </div>
+  </div>
+</footer>
+<div class="toast-stack" id="toast-phase2" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#128276;</span>
+    <div class="toast-body"><span class="toast-title">Notifikasi</span><div class="text-xs text-muted">Fitur ini akan dibangun di Fase 2.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<!-- SearchOverlay (AUD-24 opsi A) — mekanisme dialog SAMA dengan modal konfirmasi:
+     atribut `hidden`, tombol tutup, klik latar untuk menutup. -->
+<div class="modal-overlay search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="search-overlay-t" hidden
+     onclick="if(event.target===this)this.hidden=true">
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 class="h6 mb-0" id="search-overlay-t">Cari item</h2>
+      <button class="modal-close" type="button" aria-label="Tutup pencarian"
+              onclick="document.getElementById('search-overlay').hidden=true">&times;</button>
+    </div>
+    <div class="searchbar">
+      <button class="loc-btn" type="button" aria-haspopup="dialog" aria-label="Ubah wilayah pencarian, saat ini Jakarta Selatan"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+      <input type="search" placeholder="Cari kamera, tenda, sound system&hellip;" aria-label="Cari item">
+      <button class="search-btn" type="button" aria-label="Cari"><span aria-hidden="true">&#128269;</span></button>
+    </div>
+    <p class="search-hint">Pencarian dibatasi wilayah aktif &mdash; item di luar Jakarta Selatan tidak ditampilkan (REQ-SRC-01).</p>
+    <ul class="search-suggest">
+      <li><a href="item-list.html">&#128247; Kamera mirrorless</a></li>
+      <li><a href="item-list.html">&#9962; Tenda &amp; alat kemah</a></li>
+      <li><a href="item-list.html">&#127908; Sound system</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

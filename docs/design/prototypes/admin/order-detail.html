@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order #RM-20260810-0055 — rentme CMS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .override-box { border: 2px solid var(--color-danger); border-radius: var(--radius-md); padding: var(--space-4); background: var(--color-danger-tint); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span> <span class="cms-tag">CMS</span></a>
+    <nav aria-label="Navigasi CMS">
+      <a href="dashboard.html"><span class="icon" aria-hidden="true">&#128202;</span> Dashboard</a>
+      <details class="nav-group" open>
+        <summary>Pengguna</summary>
+        <div class="nav-group-items">
+        <a href="id-verification-detail.html"><span class="icon" aria-hidden="true">&#129706;</span> ID Verification</a>
+        <a href="member.html"><span class="icon" aria-hidden="true">&#128101;</span> Member</a>
+        <a href="admin-users.html"><span class="icon" aria-hidden="true">&#128272;</span> Admin Access Control</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-category.html"><span class="icon" aria-hidden="true">&#127991;&#65039;</span> Item Category</a>
+        <a href="item-management.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Management</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#129534;</span> Order Management</a>
+        <a href="resolution-center.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        <a href="review-moderation.html"><span class="icon" aria-hidden="true">&#11088;</span> Review Moderation</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#128184;</span> Withdrawal</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="order-list.html">Order Management</a> / #RM-20260810-0055</nav>
+          <h1 class="page-title">Detail Order</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">SA</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="page-head">
+        <div>
+          <h2 class="mb-0">Order #RM-20260810-0055</h2>
+          <p class="text-muted mb-0">Sound System JBL 2x15" · Budi Santoso → Audio Pro Rental</p>
+        </div>
+        <span class="badge badge-perhatian">Negosiasi Keterlambatan</span>
+      </div>
+
+      <ol class="order-stepper" aria-label="Tahap order">
+          <li class="is-done">Bayar</li>
+          <li class="is-done">Konfirmasi</li>
+          <li class="is-done">Serah-terima</li>
+          <li class="is-current-warn">Sewa</li>
+          <li class="">Selesai</li>
+      </ol>
+      <p class="stepper-caption">Tahap <strong>4 dari 5</strong> &middot; Order berada di tahap Sewa dengan keterlambatan pengembalian (<em>overdueNegotiation</em>) &mdash; salah satu dari empat status tahap 4 yang ditandai <strong>peringatan</strong>. Order yang sedang disewa tanpa masalah ditandai warna utama.</p>
+
+      <div class="layout-rail">
+        <div>
+          <div class="card">
+            <h4>Rincian Harga (dibekukan)</h4>
+            <div class="price-breakdown" style="background: var(--color-bg);padding:0;border:none;">
+              <div class="row"><span>Sewa</span><span class="amount">Rp280.000</span></div>
+              <div class="row"><span>Service fee user</span><span class="amount">Rp14.000</span></div>
+              <div class="row"><span>Ongkir</span><span class="amount">Rp15.000</span></div>
+              <div class="row"><span>Deposit — <strong>posisi: ditahan</strong></span><span class="amount">Rp600.000</span></div>
+              <hr><div class="row total"><span>Total</span><span class="amount">Rp909.000</span></div>
+            </div>
+          </div>
+
+          <div class="card mt-4 override-box">
+            <h4>⚠️ Override Status Manual</h4>
+            <p class="text-sm">Status kini: <strong>Negosiasi Keterlambatan</strong>. Perubahan ini melewati aturan aktor state machine biasa dan tercatat atas nama akunmu.</p>
+            <div class="field mb-0">
+              <label for="ubah-ke-status">Ubah ke status</label>
+              <select id="ubah-ke-status" class="select">
+                <option>Sedang Disewa (setuju mundur manual)</option>
+                <option>Wanprestasi</option>
+                <option>Dibatalkan</option>
+                <option>Selesai</option>
+              </select>
+            </div>
+            <div class="alert alert-warning mt-3" style="padding:var(--space-3);">
+              <span class="alert-icon" aria-hidden="true">ℹ️</span>
+              <div class="text-xs">Efek samping yang akan terjadi: tanggal sewa diperpanjang 24 jam, biaya keterlambatan Rp150.000 dibatalkan, notifikasi ke renter &amp; vendor dikirim ulang.</div>
+            </div>
+            <div class="field mb-0 mt-3">
+              <label for="alasan-override">Alasan override <span style="color:var(--color-danger);">*</span></label>
+              <textarea id="alasan-override" class="textarea" rows="2" placeholder="Wajib diisi — akan tercatat permanen di riwayat status">Renter menghubungi CS via WhatsApp, kendala teknis kurir pengembalian, disetujui mundur manual.</textarea>
+            </div>
+            <button class="btn btn-danger mt-3" type="button" onclick="document.getElementById('t-override').hidden=false">Terapkan Override</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h5>Riwayat Status (order_status_histories)</h5>
+          <ul class="timeline">
+            <li class="is-current"><div class="t-title">Negosiasi Keterlambatan</div><div class="t-meta">21 Agu, 00:05 · Sistem</div></li>
+            <li class="is-complete"><div class="t-title">Sedang Disewa</div><div class="t-meta">16 Agu, 10:30 · Renter</div></li>
+            <li class="is-complete"><div class="t-title">Dalam Pengiriman</div><div class="t-meta">16 Agu, 08:15 · Vendor</div></li>
+            <li class="is-complete"><div class="t-title">Menunggu Konfirmasi Vendor</div><div class="t-meta">15 Agu, 19:00 · Sistem</div></li>
+            <li class="is-complete"><div class="t-title">Menunggu Pembayaran</div><div class="t-meta">15 Agu, 18:55 · Sistem</div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-override" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#9888;&#65039;</span>
+    <div class="toast-body"><span class="toast-title">Override diterapkan</span><div class="text-xs text-muted">Transisi status dipaksa oleh Admin. Alasan tercatat permanen di riwayat status (REQ-ORD-19).</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

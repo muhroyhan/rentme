@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — rentme CMS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+        .job-row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .job-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span> <span class="cms-tag">CMS</span></a>
+    <nav aria-label="Navigasi CMS">
+      <a href="dashboard.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128202;</span> Dashboard</a>
+      <details class="nav-group" open>
+        <summary>Pengguna</summary>
+        <div class="nav-group-items">
+        <a href="id-verification-detail.html"><span class="icon" aria-hidden="true">&#129706;</span> ID Verification</a>
+        <a href="member.html"><span class="icon" aria-hidden="true">&#128101;</span> Member</a>
+        <a href="admin-users.html"><span class="icon" aria-hidden="true">&#128272;</span> Admin Access Control</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-category.html"><span class="icon" aria-hidden="true">&#127991;&#65039;</span> Item Category</a>
+        <a href="item-management.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Management</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#129534;</span> Order Management</a>
+        <a href="resolution-center.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        <a href="review-moderation.html"><span class="icon" aria-hidden="true">&#11088;</span> Review Moderation</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#128184;</span> Withdrawal</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Admin CMS / Dashboard</nav>
+          <h1 class="page-title">Dashboard Operasional</h1>
+        </div>
+      </div>
+      <div class="flex-gap-3"><span class="text-sm">Sri Admin</span><div class="avatar">SA</div></div>
+    </div>
+
+    <div class="app-content">
+
+      <div class="kpi-grid">
+        <div class="card"><div class="val">128</div><div class="text-xs text-muted">Order aktif</div></div>
+        <div class="card"><div class="val">14</div><div class="text-xs text-muted">Menunggu verifikasi ID</div></div>
+        <div class="card"><div class="val">6</div><div class="text-xs text-muted">Withdrawal tertunda</div></div>
+        <div class="card"><div class="val">3</div><div class="text-xs text-muted">Dispute eskalasi</div></div>
+      </div>
+
+      <h3 class="mt-6">Job Terjadwal</h3>
+      <div class="card">
+        <div class="job-row"><span>autoCancelOrders</span><span class="text-muted">Terakhir jalan 21 Agu, 14:00 · <span style="color:var(--color-success);">✓ Sukses</span></span></div>
+        <div class="job-row"><span>autoUpdateOrderStatus</span><span class="text-muted">Terakhir jalan 21 Agu, 14:00 · <span style="color:var(--color-success);">✓ Sukses</span></span></div>
+        <div class="job-row">
+          <span>autoResolveForfeited</span>
+          <span><span style="color:var(--color-danger);">✕ Gagal (21 Agu, 13:00)</span> <button class="btn btn-ghost btn-sm" onclick="document.getElementById('t-job-retry').hidden=false">Jalankan Ulang</button></span>
+        </div>
+        <div class="job-row"><span>autoCancelOrderInvalidIdentification</span><span class="text-muted">Terakhir jalan 21 Agu, 09:00 · <span style="color:var(--color-success);">✓ Sukses</span></span></div>
+      </div>
+
+      <h3 class="mt-6">Aktivitas Terbaru</h3>
+      <div class="card">
+        <ul class="timeline">
+          <li class="is-current"><div class="t-title">ID Verification disetujui — Budi Santoso</div><div class="t-meta">14:22 · oleh Sri Admin</div></li>
+          <li class="is-complete"><div class="t-title">Penarikan WD-0031 ditandai Dana Dikirim</div><div class="t-meta">13:50 · oleh Sri Admin</div></li>
+          <li class="is-complete"><div class="t-title">Dispute #DSP-0039 dieskalasi ke Raggam</div><div class="t-meta">11:10 · sistem</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-job-retry" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Job dijalankan ulang</span><div class="text-xs text-muted">Job terjadwal yang gagal dimasukkan kembali ke antrean BullMQ.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

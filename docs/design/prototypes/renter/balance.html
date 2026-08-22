@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saldo Saya — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .balance-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-bottom: var(--space-6); }
+  .balance-cards .card { text-align: center; }
+  .balance-cards .val { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: var(--weight-bold); }
+  .entry-type { font-size: var(--text-xs); color: var(--color-fg-muted); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Akun / Saldo Saya</nav>
+          <h1 class="page-title">Saldo Saya</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="page-head">
+        <a href="withdrawal.html" class="btn btn-primary">Tarik Saldo</a>
+      </div>
+
+      <div class="balance-cards">
+        <div class="card"><div class="text-xs text-muted">Saldo Tersedia</div><div class="val">Rp350.000</div></div>
+        <div class="card"><div class="text-xs text-muted">Terpakai di Order Berjalan</div><div class="val">Rp0</div></div>
+        <div class="card"><div class="text-xs text-muted">Deposit Masih Ditahan</div><div class="val">Rp600.000</div></div>
+      </div>
+
+      <!-- State: saldo negatif -->
+      <div class="alert alert-danger">
+        <span class="alert-icon" aria-hidden="true">⚠️</span>
+        <div><strong>Contoh state — Saldo negatif Rp150.000</strong> dari denda keterlambatan order #RM-20260810-0055. Pelunasan bersifat <strong>otomatis dan menyeluruh</strong> pada order berikutnya (REQ-FIN-17) — toggle pakai-saldo di checkout akan disembunyikan sampai lunas, dan penarikan saldo ditolak selama saldo ≤ Rp0.</div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="flex-between">
+          <div><strong>Set-off manual dari saldo toko</strong><p class="text-sm text-muted mb-0">Kamu memiliki toko dengan saldo Rp1.200.000 — dapat dipakai melunasi utang di atas, dibatasi nilai saldo toko dan nilai utang (REQ-FIN-19).</p></div>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('t-lunas').hidden=false">Lunasi Rp150.000 dari saldo toko</button>
+        </div>
+      </div>
+
+      <h3 class="mt-6">Riwayat Transaksi (Ledger)</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Tanggal</th><th>Jenis</th><th>Order</th><th class="num">Jumlah</th></tr></thead>
+          <tbody>
+            <tr><td>21 Agu 2026</td><td>Denda keterlambatan <span class="entry-type">(overdue_charge)</span></td><td>#RM-20260810-0055</td><td class="num mono" style="color:var(--color-danger);">−Rp150.000</td></tr>
+            <tr><td>18 Agu 2026</td><td>Deposit dilepas ke saldo</td><td>#RM-20260701-0021</td><td class="num mono" style="color:var(--color-success);">+Rp2.000.000</td></tr>
+            <tr><td>18 Agu 2026</td><td>Penarikan disetujui &amp; dibayar</td><td>WD-0031</td><td class="num mono" style="color:var(--color-danger);">−Rp1.650.000</td></tr>
+            <tr><td>15 Agu 2026</td><td>Dipakai saat checkout</td><td>#RM-20260810-0055</td><td class="num mono" style="color:var(--color-danger);">−Rp909.000</td></tr>
+            <tr><td>10 Agu 2026</td><td>Refund pembatalan (dana ditolak vendor)</td><td>#RM-20260615-0009</td><td class="num mono" style="color:var(--color-success);">+Rp180.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#128176;</div>
+        <p class="empty-title">Belum ada transaksi</p>
+        <p>Setiap pergerakan saldo — deposit yang dilepas, refund, dan pemakaian saat checkout — tercatat di sini sebagai entri yang tidak pernah ditimpa.</p>
+        <a href="../public/item-list.html" class="btn btn-primary">Mulai Menyewa</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-lunas" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Tunggakan dilunasi</span><div class="text-xs text-muted">Rp150.000 dipotong dari saldo toko. Penarikan saldo kini terbuka kembali.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

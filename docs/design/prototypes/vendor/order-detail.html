@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order #RM-20260821-0093 — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+                .risk-panel { border: 1px solid var(--color-warning); background: var(--color-warning-tint); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
+  #vs-awaitingConfirmation:checked ~ .panels #vp-awaitingConfirmation,
+  #vs-waitingForPickup:checked ~ .panels #vp-waitingForPickup,
+  #vs-waitingForDelivery:checked ~ .panels #vp-waitingForDelivery,
+  #vs-outForDelivery:checked ~ .panels #vp-outForDelivery,
+  #vs-renting:checked ~ .panels #vp-renting,
+  #vs-returned:checked ~ .panels #vp-returned,
+  #vs-forfeited:checked ~ .panels #vp-forfeited,
+  #vs-completed:checked ~ .panels #vp-completed { display: block; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi toko">
+      <details class="nav-group" open>
+        <summary>Toko</summary>
+        <div class="nav-group-items">
+        <a href="store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Profil Toko</a>
+        <a href="store-hours.html"><span class="icon" aria-hidden="true">&#128336;</span> Jam Operasional</a>
+        <a href="store-holidays.html"><span class="icon" aria-hidden="true">&#128197;</span> Hari Libur</a>
+        <a href="delivery-settings.html"><span class="icon" aria-hidden="true">&#128666;</span> Pengaturan Ongkir</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Toko</a>
+        <a href="stock-management.html"><span class="icon" aria-hidden="true">&#128202;</span> Stok</a>
+        <a href="item-calendar.html"><span class="icon" aria-hidden="true">&#128198;</span> Kalender Stok</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#129534;</span> Order Masuk</a>
+        <a href="dispute-list.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="../renter/balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Toko</a>
+        <a href="../renter/withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../renter/order-list.html"><span class="icon" aria-hidden="true">&#129485;</span> Beralih ke Renter</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="order-list.html">Order Masuk</a> / #RM-20260821-0093</nav>
+          <h1 class="page-title">Detail Order</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="page-head">
+        <div>
+          <span class="order-id text-muted">#RM-20260821-0093</span>
+          <h2 class="mb-0">Sony A7 III + Lensa 24-70mm f/2.8</h2>
+          <p class="text-muted mb-0">Penyewa: Dimas Prasetyo · 18–20 Sep 2026 (3 hari) · 1 unit</p>
+        </div>
+      </div>
+
+      <ol class="order-stepper" aria-label="Tahap order">
+          <li>Bayar</li>
+          <li>Konfirmasi</li>
+          <li>Serah-terima</li>
+          <li>Sewa</li>
+          <li>Selesai</li>
+      </ol>
+      <p class="stepper-caption">
+        <span class="cap cap-1">Tahap <strong>1 dari 5</strong> &middot; Order belum diteruskan ke vendor sampai pembayaran &amp; verifikasi identitas selesai.</span>
+        <span class="cap cap-2">Tahap <strong>2 dari 5</strong> &middot; Order menunggu keputusan vendor.</span>
+        <span class="cap cap-3">Tahap <strong>3 dari 5</strong> &middot; Barang sedang berpindah tangan.</span>
+        <span class="cap cap-4">Tahap <strong>4 dari 5</strong> &middot; Masa sewa. Tonenya mengikuti <strong>kelas badge status</strong>: <em>Sedang Disewa</em> ditandai warna utama; keterlambatan, wanprestasi, dispute, dan menunggu inspeksi ditandai peringatan.</span>
+        <span class="cap cap-5">Tahap <strong>5 dari 5</strong> &middot; Order selesai; deposit sudah diselesaikan.</span>
+      </p>
+      <p class="text-sm text-muted mb-2">👇 Klik status untuk melihat blok aksi vendor yang berbeda. Contoh order aktual sedang pada status <strong>Menunggu Konfirmasi</strong>.</p>
+      <div class="state-switcher">
+        <input type="radio" name="vstate" id="vs-awaitingConfirmation" checked><label for="vs-awaitingConfirmation">Menunggu Konfirmasimu</label>
+        <input type="radio" name="vstate" id="vs-waitingForPickup"><label for="vs-waitingForPickup">Menunggu Diambil</label>
+        <input type="radio" name="vstate" id="vs-waitingForDelivery"><label for="vs-waitingForDelivery">Menunggu Kamu Kirim</label>
+        <input type="radio" name="vstate" id="vs-outForDelivery"><label for="vs-outForDelivery">Dalam Pengiriman</label>
+        <input type="radio" name="vstate" id="vs-renting"><label for="vs-renting">Sedang Disewa</label>
+        <input type="radio" name="vstate" id="vs-returned"><label for="vs-returned">Menunggu Inspeksimu</label>
+        <input type="radio" name="vstate" id="vs-forfeited"><label for="vs-forfeited">Wanprestasi</label>
+        <input type="radio" name="vstate" id="vs-completed"><label for="vs-completed">Selesai</label>
+      </div>
+
+      <div class="layout-rail layout-rail-wide">
+        <div class="panels">
+          <div class="state-panel" id="vp-awaitingConfirmation">
+            <span class="badge badge-menunggu">Menunggu Konfirmasimu</span>
+
+            <div class="risk-panel">
+              <strong class="text-sm">⚠️ Info Risiko Renter</strong>
+              <p class="text-sm mb-1 mt-2">Forfeit rate: <strong>12%</strong> (di atas ambang 10%) · Rating: 4,6 ★ · 8 order renting sebelumnya</p>
+              <p class="text-xs text-muted mb-0">Ambang hanya peringatan UX — tidak pernah memblokir kamu mengonfirmasi (REQ-RVW-07).</p>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-danger" type="button" onclick="document.getElementById('t-order-konfirmasi').hidden=false">⚠️ Konfirmasi dengan Kesadaran Risiko</button>
+              <button class="btn btn-secondary" type="button" onclick="document.getElementById('t-order-tolak').hidden=false">Tolak Order</button>
+            </div>
+            <div class="consequence">⏱️ Booking type Instant — wajib direspons dalam <strong>1 jam</strong> sejak order dibuat. 🚫 Decline menaikkan cancel counter yang memengaruhi service fee-mu (REQ-CNL-04).</div>
+          </div>
+
+          <div class="state-panel" id="vp-waitingForPickup">
+            <span class="badge badge-menunggu">Menunggu Diambil</span>
+            <p>Barang sudah kamu siapkan. Renter akan mengambil di lokasi tokomu.</p>
+            <div class="action-row"><button class="btn btn-primary" type="button">Mulai Masa Sewa</button></div>
+          </div>
+
+          <div class="state-panel" id="vp-waitingForDelivery">
+            <span class="badge badge-menunggu">Menunggu Kamu Kirim</span>
+            <div class="field-row">
+              <div class="field mb-0"><label for="nama-driver">Nama driver</label><input id="nama-driver" class="input" placeholder="Nama driver"></div>
+              <div class="field mb-0"><label for="no-telepon-driver">No. telepon driver</label><input id="no-telepon-driver" class="input" placeholder="0812xxxxxxx"></div>
+            </div>
+            <div class="action-row"><button class="btn btn-primary" type="button">Mulai Pengiriman</button></div>
+            <div class="consequence">⏱️ Batas waktu Standard Booking: 24 jam dari tanggal mulai sewa, dihitung hanya pada jam operasional tokomu.</div>
+          </div>
+
+          <div class="state-panel" id="vp-outForDelivery">
+            <span class="badge badge-berjalan">Dalam Pengiriman</span>
+            <p>Driver: <strong>Andi Wijaya</strong> · 0812-9988-7766 — menunggu konfirmasi renter.</p>
+          </div>
+
+          <div class="state-panel" id="vp-renting">
+            <span class="badge badge-berjalan">Sedang Disewa</span>
+            <p>Masa sewa berlangsung hingga 20 Sep 2026.</p>
+            <div class="consequence">💰 Dana kamu (Rp449.500 bersih) dirilis otomatis <strong>1×24 jam</strong> setelah status ini dimulai (REQ-FIN-07).</div>
+          </div>
+
+          <div class="state-panel" id="vp-returned">
+            <span class="badge badge-perhatian">Menunggu Inspeksimu</span>
+            <p>Renter sudah menekan Return. Periksa kondisi barang.</p>
+            <div class="action-row">
+              <button class="btn btn-primary" type="button">Inspeksi &amp; Selesaikan (tidak ada masalah)</button>
+              <button class="btn btn-danger" type="button">Laporkan Kerusakan</button>
+            </div>
+            <div class="consequence">⏱️ Bila tidak diselesaikan dalam <strong>48 jam</strong>, order otomatis menjadi Selesai (REQ-ORD-16).</div>
+          </div>
+
+          <div class="state-panel" id="vp-forfeited">
+            <span class="badge badge-perhatian">Wanprestasi</span>
+            <p>Renter tidak mengembalikan barang setelah negosiasi habis. Deposit tertahan sebagai jaminan.</p>
+            <div class="action-row"><button class="btn btn-primary" type="button">Tandai Selesai Secara Kekeluargaan (tanpa denda)</button></div>
+            <div class="consequence">Kamu juga bisa menunggu renter membayar denda tertunggak, atau menunggu cron 2 hari yang otomatis melepas deposit penuh ke kamu lewat dispute sistem (REQ-ORD-37).</div>
+          </div>
+
+          <div class="state-panel" id="vp-completed">
+            <span class="badge badge-selesai">Selesai</span>
+            <p>Order selesai tanpa masalah.</p>
+            <div class="action-row"><a href="../renter/review-form.html" class="btn btn-primary">Tulis Review Renter</a></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4>Harga Sisi Vendor</h4>
+            <div class="price-breakdown" style="background: var(--color-bg);padding:0;border:none;">
+              <div class="row"><span>Sewa (3 × Rp150.000)</span><span class="amount">Rp450.000</span></div>
+              <div class="row deduction"><span>Service fee vendor (10%, tanpa operator)</span><span class="amount">−Rp45.000</span></div>
+              <div class="row"><span>Ongkir in-house (dibayar renter)</span><span class="amount">Rp0</span></div>
+              <hr>
+              <div class="row total"><span>Dana bersih untukmu</span><span class="amount">Rp405.000</span></div>
+              <p class="price-note">Dirilis otomatis ke saldo tokomu 1×24 jam setelah status "Sedang Disewa" dimulai.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-order-konfirmasi" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Order dikonfirmasi</span><div class="text-xs text-muted">Order berpindah ke Menunggu Kamu Kirim. Siapkan barang sebelum 18 Sep 2026.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-order-tolak" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Order ditolak</span><div class="text-xs text-muted">Dana dikembalikan penuh ke penyewa. Cancel counter tokomu bertambah 1 (REQ-CNL-04).</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

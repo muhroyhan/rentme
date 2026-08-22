@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tulis Review — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .star-input { display: flex; gap: var(--space-1); font-size: var(--glyph-md); color: var(--color-border); cursor: pointer; }
+  .star-input span:nth-child(-n+4) { color: var(--color-warning); }
+  .review-subject { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-5); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="order-detail.html">Order #RM-20260701-0021</a> / Tulis Review</nav>
+          <h1 class="page-title">Tulis Review</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content-narrow">
+      <p class="text-muted">Order #RM-20260701-0021 · Canon EOS R6 Mark II — status <strong>Selesai</strong>, kamu dapat menulis review.</p>
+
+      <div class="alert alert-info">
+        <span class="alert-icon" aria-hidden="true">👁️</span>
+        <div><strong>Double-blind reveal.</strong> Reviewmu baru tampil publik setelah vendor juga menulis review untukmu, atau setelah <strong>14 hari</strong> — mana yang lebih dulu.</div>
+      </div>
+
+      <div class="review-subject">
+        <h4>📷 Item: Canon EOS R6 Mark II</h4>
+        <div class="star-input" aria-label="Rating item"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="field mt-3 mb-0"><textarea class="textarea" rows="3" aria-label="Ulasan untuk item" placeholder="Bagaimana kondisi &amp; performa barangnya?">Kondisi sangat baik, hasil foto tajam dan baterai awet. Sesuai deskripsi.</textarea></div>
+      </div>
+
+      <div class="review-subject">
+        <h4>🏪 Toko: Kamera Jakarta Rental</h4>
+        <div class="star-input" aria-label="Rating toko"><span>★</span><span>★</span><span>★</span><span>★</span><span class="star-off">★</span></div>
+        <div class="field mt-3 mb-0"><textarea class="textarea" rows="3" aria-label="Ulasan untuk toko" placeholder="Bagaimana pengalaman dengan vendornya?">Responsif dan ramah, pengiriman tepat waktu. Proses pengambilan sedikit lama karena antrean.</textarea></div>
+      </div>
+
+      <button class="btn btn-primary" type="button" onclick="document.getElementById('t-review').hidden=false">Kirim Review</button>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-review" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Ulasan terkirim</span><div class="text-xs text-muted">Ulasan untuk item dan toko dipublikasikan setelah moderasi Admin.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

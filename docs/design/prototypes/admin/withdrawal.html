@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withdrawal — rentme CMS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span> <span class="cms-tag">CMS</span></a>
+    <nav aria-label="Navigasi CMS">
+      <a href="dashboard.html"><span class="icon" aria-hidden="true">&#128202;</span> Dashboard</a>
+      <details class="nav-group" open>
+        <summary>Pengguna</summary>
+        <div class="nav-group-items">
+        <a href="id-verification-detail.html"><span class="icon" aria-hidden="true">&#129706;</span> ID Verification</a>
+        <a href="member.html"><span class="icon" aria-hidden="true">&#128101;</span> Member</a>
+        <a href="admin-users.html"><span class="icon" aria-hidden="true">&#128272;</span> Admin Access Control</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-category.html"><span class="icon" aria-hidden="true">&#127991;&#65039;</span> Item Category</a>
+        <a href="item-management.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Management</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#129534;</span> Order Management</a>
+        <a href="resolution-center.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        <a href="review-moderation.html"><span class="icon" aria-hidden="true">&#11088;</span> Review Moderation</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="withdrawal.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128184;</span> Withdrawal</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Admin CMS / Withdrawal</nav>
+          <h1 class="page-title">Withdrawal</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">SA</div></div>
+    </div>
+
+    <div class="app-content">
+      <p class="text-muted">Persetujuan admin bersifat mutlak — pastikan data rekening benar sebelum menyetujui.</p>
+
+      <input class="tab-radio" type="radio" name="wtab" id="t1" checked>
+      <input class="tab-radio" type="radio" name="wtab" id="t2">
+      <div class="tabs">
+        <label for="t1">User Withdrawal <span class="tab-count">2</span></label>
+        <label for="t2">Vendor Withdrawal <span class="tab-count">2</span></label>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>ID</th><th>User</th><th class="num">Jumlah</th><th>Rekening</th><th>Saldo tersisa</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="mono">WD-0025</td><td>Budi Santoso</td><td class="num mono">Rp200.000</td><td class="text-sm">BCA •••4567</td><td class="mono">Rp150.000</td>
+                  <td><span class="badge-attr">Menunggu Persetujuan</span></td>
+                  <td><button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('approve-modal').hidden=false">Setujui</button></td>
+                </tr>
+                <tr>
+                  <td class="mono">WD-0028</td><td>Sari Wulandari</td><td class="num mono">Rp500.000</td><td class="text-sm">BNI •••8821</td><td class="mono">Rp0</td>
+                  <td><span class="badge-attr badge-attr-strong">Disetujui</span></td>
+                  <td><button class="btn btn-primary btn-sm" onclick="document.getElementById('t-wd-kirim').hidden=false">Tandai Dana Dikirim</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>ID</th><th>Toko</th><th class="num">Jumlah</th><th>Rekening</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="mono">WV-0071</td><td>Toko Lensa Kita</td><td class="num mono">Rp1.850.000</td><td class="text-sm">Mandiri •••2201</td>
+                  <td><span class="badge-attr">Menunggu Persetujuan</span></td>
+                  <td><button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('approve-modal').hidden=false">Setujui</button></td>
+                </tr>
+                <tr>
+                  <td class="mono">WV-0069</td><td>Camp Gear Rental</td><td class="num mono">Rp620.000</td><td class="text-sm">BCA •••9012</td>
+                  <td><span class="badge-attr badge-attr-strong">Disetujui</span></td>
+                  <td><button class="btn btn-primary btn-sm">Tandai Dana Dikirim</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#128184;</div>
+        <p class="empty-title">Tidak ada permintaan penarikan</p>
+        <p>Permintaan baru dari renter maupun vendor akan muncul di sini untuk ditinjau. Persetujuan bersifat mutlak dan tidak dapat dibatalkan dari CMS.</p>
+      </div>
+
+      <!-- Modal konfirmasi ganda -->
+      <div class="modal-overlay" id="approve-modal" hidden>
+        <div class="modal">
+          <div class="modal-header"><h4 class="mb-0">Setujui Penarikan?</h4></div>
+          <p class="text-sm">Kamu akan menyetujui penarikan <strong>Rp200.000</strong> ke rekening <strong>BCA •••4567 a.n. Budi Santoso</strong>. Tindakan ini <strong>tidak dapat dibatalkan</strong> dari CMS.</p>
+          <div class="alert alert-info" style="padding:var(--space-3);"><span class="alert-icon" aria-hidden="true">ℹ️</span><div class="text-xs">Setelah ditandai <strong>Dana Dikirim</strong>, sistem mengirim notifikasi "Dana akan segera masuk, maks. 2×24 jam (jam operasional bank)" (REQ-FIN-08).</div></div>
+          <div class="modal-footer"><button class="btn btn-secondary" type="button" onclick="document.getElementById('approve-modal').hidden=true">Batal</button><button class="btn btn-primary" type="button" onclick="document.getElementById('approve-modal').hidden=true;document.getElementById('t-wd-setuju').hidden=false">Ya, Setujui</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-wd-setuju" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Penarikan disetujui</span><div class="text-xs text-muted">WD-0025 berpindah ke status Disetujui. Persetujuan tidak dapat dibatalkan dari CMS.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-wd-kirim" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Ditandai Dana Dikirim</span><div class="text-xs text-muted">Notifikasi terkirim: dana masuk maks. 2&times;24 jam jam operasional bank (REQ-FIN-08).</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

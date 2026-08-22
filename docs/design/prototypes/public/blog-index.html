@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — rentme</title>
+<meta name="description" content="Panduan menyewa dan menyewakan barang: deposit, cancellation policy, booking type, dan tips keamanan transaksi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .article-card { border-bottom: 1px solid var(--color-border); padding: var(--space-5) 0; display: grid; grid-template-columns: 160px 1fr; gap: var(--space-5); }
+  .article-thumb { aspect-ratio: 4/3; background: var(--color-surface); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: var(--text-3xl); color: var(--color-border); }
+  .article-meta { font-size: var(--text-xs); color: var(--color-fg-muted); margin-bottom: var(--space-1); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+    <div class="container bar">
+      <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+      <nav class="header-nav" style="flex:1;"><a href="faq.html">FAQ</a><a href="blog-index.html">Blog</a><a href="about.html">Tentang</a><a href="panduan.html">Panduan</a></nav>
+      <button class="icon-btn" type="button" aria-label="Buka pencarian" aria-haspopup="dialog"
+              onclick="document.getElementById('search-overlay').hidden=false"><span aria-hidden="true">&#128269;</span></button>
+      <div class="header-actions">
+        <a class="icon-btn" href="../renter/cart.html" aria-label="Keranjang, 3 item"><span aria-hidden="true">&#128722;</span><span class="count">3</span></a>
+        <button class="icon-btn" type="button" id="bell" aria-label="Notifikasi, 2 belum dibaca"
+                onclick="document.getElementById('toast-phase2').hidden=false"><span aria-hidden="true">&#128276;</span><span class="count">2</span></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="container section">
+  <h1>Blog rentme</h1>
+  <p class="text-muted mb-0" style="max-width:60ch;">Panduan praktis seputar sewa-menyewa — ditulis untuk menjawab pertanyaan nyata, bukan basa-basi.</p>
+
+  <div class="mt-7" style="max-width:760px;">
+    <article class="article-card">
+      <div class="article-thumb">🔒</div>
+      <div>
+        <div class="article-meta">Untuk Penyewa · 5 Agu 2026</div>
+        <h3 class="h5"><a href="blog-article.html">Cara menyewa barang dengan aman: 7 hal yang perlu dicek sebelum bayar</a></h3>
+        <p class="text-sm text-muted mb-0">Dari status verifikasi vendor sampai membaca cancellation policy — checklist sebelum menekan tombol checkout.</p>
+      </div>
+    </article>
+    <article class="article-card">
+      <div class="article-thumb">💰</div>
+      <div>
+        <div class="article-meta">AEO · 3 Agu 2026</div>
+        <h3 class="h5"><a href="blog-article.html">Apa itu deposit sewa dan kapan uangnya kembali?</a></h3>
+        <p class="text-sm text-muted mb-0">Deposit bukan biaya — ini jaminan yang kembali penuh. Berikut cara kerjanya dari checkout sampai order selesai.</p>
+      </div>
+    </article>
+    <article class="article-card">
+      <div class="article-thumb">🏪</div>
+      <div>
+        <div class="article-meta">Untuk Vendor · 30 Jul 2026</div>
+        <h3 class="h5"><a href="blog-article.html">Panduan vendor: menentukan harga sewa harian vs per jam</a></h3>
+        <p class="text-sm text-muted mb-0">Kapan sebaiknya memakai tarif per jam, dan bagaimana menyusun tarif berjenjang yang kompetitif.</p>
+      </div>
+    </article>
+    <article class="article-card">
+      <div class="article-thumb">📦</div>
+      <div>
+        <div class="article-meta">AEO · 25 Jul 2026</div>
+        <h3 class="h5"><a href="blog-article.html">Booking type: Instant, Standard, atau 24 Jam — mana yang cocok?</a></h3>
+        <p class="text-sm text-muted mb-0">Ketiganya sama-sama menunggu konfirmasi vendor. Yang berbeda hanya tenggat auto-cancel-nya.</p>
+      </div>
+    </article>
+    <article class="article-card">
+      <div class="article-thumb">🛡️</div>
+      <div>
+        <div class="article-meta">Untuk Vendor · 20 Jul 2026</div>
+        <h3 class="h5"><a href="blog-article.html">Cancellation policy untuk pemilik barang: memilih tingkat yang tepat</a></h3>
+        <p class="text-sm text-muted mb-0">Empat tingkat kebijakan, dan bagaimana masing-masing memengaruhi tingkat konversi tokomu.</p>
+      </div>
+    </article>
+    <article class="article-card">
+      <div class="article-thumb">📖</div>
+      <div>
+        <div class="article-meta">GEO · 15 Jul 2026</div>
+        <h3 class="h5"><a href="blog-article.html">Glosarium istilah rental marketplace</a></h3>
+        <p class="text-sm text-muted mb-0">Deposit, cancellation policy, booking type, dan istilah lain — didefinisikan singkat dan jelas.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 rentme. Proyek portofolio non-komersial.</span>
+      <span><a href="terms.html">Terms</a> · <span class="footer-sandbox-badge">🧪 Sandbox</span></span>
+    </div>
+  </div>
+</footer>
+<div class="toast-stack" id="toast-phase2" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#128276;</span>
+    <div class="toast-body"><span class="toast-title">Notifikasi</span><div class="text-xs text-muted">Fitur ini akan dibangun di Fase 2.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<!-- SearchOverlay (AUD-24 opsi A) — mekanisme dialog SAMA dengan modal konfirmasi:
+     atribut `hidden`, tombol tutup, klik latar untuk menutup. -->
+<div class="modal-overlay search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="search-overlay-t" hidden
+     onclick="if(event.target===this)this.hidden=true">
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 class="h6 mb-0" id="search-overlay-t">Cari item</h2>
+      <button class="modal-close" type="button" aria-label="Tutup pencarian"
+              onclick="document.getElementById('search-overlay').hidden=true">&times;</button>
+    </div>
+    <div class="searchbar">
+      <button class="loc-btn" type="button" aria-haspopup="dialog" aria-label="Ubah wilayah pencarian, saat ini Jakarta Selatan"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+      <input type="search" placeholder="Cari kamera, tenda, sound system&hellip;" aria-label="Cari item">
+      <button class="search-btn" type="button" aria-label="Cari"><span aria-hidden="true">&#128269;</span></button>
+    </div>
+    <p class="search-hint">Pencarian dibatasi wilayah aktif &mdash; item di luar Jakarta Selatan tidak ditampilkan (REQ-SRC-01).</p>
+    <ul class="search-suggest">
+      <li><a href="item-list.html">&#128247; Kamera mirrorless</a></li>
+      <li><a href="item-list.html">&#9962; Tenda &amp; alat kemah</a></li>
+      <li><a href="item-list.html">&#127908; Sound system</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

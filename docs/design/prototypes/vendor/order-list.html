@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Masuk — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi toko">
+      <details class="nav-group" open>
+        <summary>Toko</summary>
+        <div class="nav-group-items">
+        <a href="store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Profil Toko</a>
+        <a href="store-hours.html"><span class="icon" aria-hidden="true">&#128336;</span> Jam Operasional</a>
+        <a href="store-holidays.html"><span class="icon" aria-hidden="true">&#128197;</span> Hari Libur</a>
+        <a href="delivery-settings.html"><span class="icon" aria-hidden="true">&#128666;</span> Pengaturan Ongkir</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Toko</a>
+        <a href="stock-management.html"><span class="icon" aria-hidden="true">&#128202;</span> Stok</a>
+        <a href="item-calendar.html"><span class="icon" aria-hidden="true">&#128198;</span> Kalender Stok</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#129534;</span> Order Masuk</a>
+        <a href="dispute-list.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="../renter/balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Toko</a>
+        <a href="../renter/withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../renter/order-list.html"><span class="icon" aria-hidden="true">&#129485;</span> Beralih ke Renter</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Toko Lensa Kita / Order Masuk</nav>
+          <h1 class="page-title">Order Masuk</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+      <input class="tab-radio" type="radio" name="vt" id="t1" checked>
+      <input class="tab-radio" type="radio" name="vt" id="t2">
+      <input class="tab-radio" type="radio" name="vt" id="t3">
+      <input class="tab-radio" type="radio" name="vt" id="t4">
+      <div class="tabs" role="tablist">
+        <label for="t1">Semua <span class="tab-count">4</span></label>
+        <label for="t2">Perlu Aksi <span class="tab-count">2</span></label>
+        <label for="t3">Berjalan <span class="tab-count">1</span></label>
+        <label for="t4">Selesai <span class="tab-count">1</span></label>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260821-0093 · Instant Booking</div>
+          <strong>Sony A7 III + Lensa 24-70mm</strong> — Dimas Prasetyo
+          <div class="text-xs text-muted mt-1">18–20 Sep 2026 · Rp472.500 bersih Rp449.500</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-menunggu">Menunggu Konfirmasimu</span>
+          <div class="countdown-chip mt-1">Batal otomatis dalam 00:38:12 (Instant, 1 jam)</div>
+        </div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Tinjau</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260820-0090 · Standard Booking</div>
+          <strong>Fujifilm X-T5 + Kit Lens</strong> — Sari Wulandari
+          <div class="text-xs text-muted mt-1">19–21 Sep 2026 · Rp350.000 bersih Rp332.500</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-menunggu">Menunggu Kamu Kirim</span>
+          <div class="countdown-chip mt-1">Batal otomatis dalam 18j 20m (24j, jam operasional)</div>
+        </div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Kirim</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">🎒</div>
+        <div class="main">
+          <div class="id">#RM-20260815-0080 · 24 Jam Setelah Booking</div>
+          <strong>Camera Bag Lowepro</strong> — Andi Kurniawan
+          <div class="text-xs text-muted mt-1">Sedang disewa · berakhir 24 Agu 2026</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-berjalan">Sedang Disewa</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260701-0021</div>
+          <strong>Canon EOS R6 Mark II</strong> — Budi Santoso
+          <div class="text-xs text-muted mt-1">1–3 Jul 2026 · Rp405.000 bersih Rp385.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-selesai">Selesai</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a>
+      </div>
+        </div>
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260821-0093 · Instant Booking</div>
+          <strong>Sony A7 III + Lensa 24-70mm</strong> — Dimas Prasetyo
+          <div class="text-xs text-muted mt-1">18–20 Sep 2026 · Rp472.500 bersih Rp449.500</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-menunggu">Menunggu Konfirmasimu</span>
+          <div class="countdown-chip mt-1">Batal otomatis dalam 00:38:12 (Instant, 1 jam)</div>
+        </div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Tinjau</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260820-0090 · Standard Booking</div>
+          <strong>Fujifilm X-T5 + Kit Lens</strong> — Sari Wulandari
+          <div class="text-xs text-muted mt-1">19–21 Sep 2026 · Rp350.000 bersih Rp332.500</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-menunggu">Menunggu Kamu Kirim</span>
+          <div class="countdown-chip mt-1">Batal otomatis dalam 18j 20m (24j, jam operasional)</div>
+        </div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Kirim</a>
+      </div>
+        </div>
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">🎒</div>
+        <div class="main">
+          <div class="id">#RM-20260815-0080 · 24 Jam Setelah Booking</div>
+          <strong>Camera Bag Lowepro</strong> — Andi Kurniawan
+          <div class="text-xs text-muted mt-1">Sedang disewa · berakhir 24 Agu 2026</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-berjalan">Sedang Disewa</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a>
+      </div>
+        </div>
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260701-0021</div>
+          <strong>Canon EOS R6 Mark II</strong> — Budi Santoso
+          <div class="text-xs text-muted mt-1">1–3 Jul 2026 · Rp405.000 bersih Rp385.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-selesai">Selesai</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a>
+      </div>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#129534;</div>
+        <p class="empty-title">Belum ada order masuk</p>
+        <p>Order dari penyewa akan muncul di sini. Pastikan itemmu sudah dipublikasikan agar dapat ditemukan di katalog.</p>
+        <a href="item-list.html" class="btn btn-primary">Kelola Item Toko</a>
+      </div>
+
+
+
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Management — rentme CMS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .filter-bar { display: flex; gap: var(--space-3); margin-bottom: var(--space-5); flex-wrap: wrap; }
+  .filter-bar .input, .filter-bar .select { width: auto; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span> <span class="cms-tag">CMS</span></a>
+    <nav aria-label="Navigasi CMS">
+      <a href="dashboard.html"><span class="icon" aria-hidden="true">&#128202;</span> Dashboard</a>
+      <details class="nav-group" open>
+        <summary>Pengguna</summary>
+        <div class="nav-group-items">
+        <a href="id-verification-detail.html"><span class="icon" aria-hidden="true">&#129706;</span> ID Verification</a>
+        <a href="member.html"><span class="icon" aria-hidden="true">&#128101;</span> Member</a>
+        <a href="admin-users.html"><span class="icon" aria-hidden="true">&#128272;</span> Admin Access Control</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-category.html"><span class="icon" aria-hidden="true">&#127991;&#65039;</span> Item Category</a>
+        <a href="item-management.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Management</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#129534;</span> Order Management</a>
+        <a href="resolution-center.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        <a href="review-moderation.html"><span class="icon" aria-hidden="true">&#11088;</span> Review Moderation</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#128184;</span> Withdrawal</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Admin CMS / Order Management</nav>
+          <h1 class="page-title">Order Management</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">SA</div></div>
+    </div>
+
+    <div class="app-content">
+
+      <div class="filter-bar">
+        <input class="input" placeholder="Cari nomor order / nama…" aria-label="Cari nomor order / nama…">
+        <select class="select" aria-label="Saring menurut status order"><option>Semua status</option><option>Menunggu Pembayaran</option><option>Berjalan</option><option>Perhatian</option><option>Selesai</option></select>
+        <select class="select" aria-label="Saring menurut toko"><option>Semua toko</option><option>Toko Lensa Kita</option><option>Camp Gear Rental</option></select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Order</th><th>Renter</th><th>Toko</th><th class="num">Total</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono">#RM-20260821-0091</td><td>Budi Santoso</td><td>Toko Lensa Kita</td><td class="num mono">Rp472.500</td>
+              <td><span class="badge badge-menunggu">Menunggu Pembayaran</span></td>
+              <td><a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a></td>
+            </tr>
+            <tr>
+              <td class="mono">#RM-20260810-0055</td><td>Budi Santoso</td><td>Audio Pro Rental</td><td class="num mono">Rp909.000</td>
+              <td><span class="badge badge-perhatian">Negosiasi Keterlambatan</span></td>
+              <td><a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a></td>
+            </tr>
+            <tr>
+              <td class="mono">#RM-20260701-0021</td><td>Budi Santoso</td><td>Kamera Jakarta Rental</td><td class="num mono">Rp405.000</td>
+              <td><span class="badge badge-selesai">Selesai</span></td>
+              <td><a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a></td>
+            </tr>
+            <tr>
+              <td class="mono">#RM-20260615-0009</td><td>Sari Wulandari</td><td>Bike Rental Jaksel</td><td class="num mono">Rp180.000</td>
+              <td><span class="badge badge-negatif">Dibatalkan</span></td>
+              <td><a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pagination">
+        <span class="disabled">‹</span><a href="#" class="current">1</a><a href="#">2</a><a href="#">3</a><a href="#">›</a>
+      </nav>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#129534;</div>
+        <p class="empty-title">Tidak ada order yang cocok</p>
+        <p>Tidak ada order yang cocok dengan filter saat ini. Longgarkan filter status atau ubah rentang tanggal.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

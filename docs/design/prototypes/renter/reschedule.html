@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reschedule Order — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .date-compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-4); align-items: center; margin: var(--space-5) 0; }
+  .date-box { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); text-align: center; }
+  .date-box.is-new { border-color: var(--color-primary); background: var(--color-primary-tint); }
+  .arrow { font-size: var(--text-xl); color: var(--color-fg-muted); }
+</style>
+</head>
+<!-- reschedule TETAP shell-app (AUD-25 opsi B): membayar selisih adalah lanjutan
+     pengelolaan order yang sudah ada, bukan alur checkout baru — jadi sidebar renter
+     tetap bermakna di sini. Yang dipinjam dari checkout bukan shell-nya, melainkan
+     #exit-guard: selama selisih belum dibayar, setiap jalan keluar dikonfirmasi. -->
+<body>
+<div class="app-shell" onclick="var a=event.target.closest('a[href]');if(a&&!a.hasAttribute('data-allow-exit')&&!a.getAttribute('href').startsWith('#')){event.preventDefault();var g=document.getElementById('exit-guard');g.dataset.href=a.getAttribute('href');g.hidden=false;}">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="order-list.html">Order Saya</a> / <a href="order-detail.html">#RM-20260810-0055</a> / Reschedule</nav>
+          <h1 class="page-title">Ajukan Reschedule</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content-narrow">
+      <p class="text-muted">Sound System JBL 2x15" + Mixer · Toko Audio Pro Rental</p>
+
+      <div class="date-compare">
+        <div class="date-box"><div class="text-xs text-muted">Tanggal saat ini</div><strong>16–20 Agu 2026</strong><div class="text-xs text-muted">4 hari</div></div>
+        <span class="arrow">→</span>
+        <div class="date-box is-new"><div class="text-xs text-muted">Tanggal baru</div><strong>16–22 Agu 2026</strong><div class="text-xs text-muted">6 hari (+2 hari)</div></div>
+      </div>
+
+      <div class="field">
+        <label>Pilih rentang tanggal baru</label>
+        <div class="datepicker">
+          <div class="datepicker-head"><button class="datepicker-nav" type="button">‹</button>Agustus 2026<button class="datepicker-nav" type="button">›</button></div>
+          <div class="datepicker-grid">
+            <span class="dow">M</span><span class="dow">S</span><span class="dow">S</span><span class="dow">R</span><span class="dow">K</span><span class="dow">J</span><span class="dow">S</span>
+            <span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day is-selected">16</span>
+            <span class="day is-selected">17</span><span class="day is-selected">18</span><span class="day is-selected">19</span><span class="day is-selected">20</span><span class="day is-selected">21</span><span class="day is-selected">22</span><span class="day">23</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-breakdown mt-5">
+        <h4>Selisih Biaya Reschedule</h4>
+        <div class="row"><span>Harga sewa lama (4 hari × Rp70.000)</span><span class="amount">Rp280.000</span></div>
+        <div class="row"><span>Harga sewa baru (6 hari × Rp70.000)</span><span class="amount">Rp420.000</span></div>
+        <hr>
+        <div class="row total"><span>Selisih dibayar</span><span class="amount">Rp140.000</span></div>
+        <p class="price-note">Tarif <strong>Rp70.000/hari mengikuti harga sewa pertama</strong> saat order dibuat — bukan tarif katalog saat ini, meski harga toko sudah berubah (REQ-RES-06).</p>
+      </div>
+
+      <div class="alert alert-info mt-4">
+        <span class="alert-icon" aria-hidden="true">ℹ️</span>
+        <div>Reschedule ini <strong>menunggu konfirmasi vendor</strong> setelah kamu membayar selisihnya. Kamu dapat membatalkan proses ini kapan saja selama pembayaran belum diselesaikan.</div>
+      </div>
+
+      <div class="action-row" style="display:flex;gap:var(--space-3);margin-top:var(--space-5);">
+        <a href="order-detail.html" class="btn btn-primary" data-allow-exit>Bayar Selisih Rp140.000</a>
+        <a href="order-detail.html" class="btn btn-secondary" onclick="document.getElementById('t-resched-batal').hidden=false">Batalkan Pengajuan</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-resched-batal" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#9888;&#65039;</span>
+    <div class="toast-body"><span class="toast-title">Pengajuan reschedule dibatalkan</span><div class="text-xs text-muted">Tanggal sewa kembali ke 18&ndash;20 Sep 2026. Tidak ada biaya yang ditagih.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<!-- Penjaga keluar (AUD-25). Muncul pada SETIAP jalan keluar selama pembayaran
+     belum selesai: logo, tombol kembali, menu sidebar, tautan apa pun.
+     Mekanismenya sama dengan modal konfirmasi & SearchOverlay: atribut `hidden`. -->
+<div class="modal-overlay" id="exit-guard" role="dialog" aria-modal="true" aria-labelledby="exit-guard-t" hidden
+     onclick="if(event.target===this)this.hidden=true">
+  <div class="modal">
+    <div class="modal-header"><h4 class="mb-0" id="exit-guard-t">Pembayaran selisih belum selesai. Yakin mau keluar?</h4>
+      <button class="modal-close" type="button" aria-label="Tutup" onclick="document.getElementById('exit-guard').hidden=true">&times;</button></div>
+    <p class="text-sm">Pengajuan reschedule ke <strong>25&ndash;27 Sep 2026</strong> baru berlaku setelah selisih <strong>Rp140.000</strong> dibayar. Jika keluar sekarang, tanggal lamamu tetap berlaku.</p>
+    <div class="alert alert-warning"><span class="alert-icon" aria-hidden="true">&#9888;&#65039;</span><div class="text-xs">Order belum terbentuk sampai pembayaran berhasil. Ketersediaan tanggal tidak dikunci untukmu selama proses ini belum selesai.</div></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" type="button" onclick="document.getElementById('exit-guard').hidden=true">Lanjutkan Pembayaran</button>
+      <button class="btn btn-danger" type="button" onclick="location.href=document.getElementById('exit-guard').dataset.href">Ya, Keluar</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

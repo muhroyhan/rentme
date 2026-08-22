@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifikasi Nomor Telepon — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .auth-wrap { min-height: calc(100vh - 48px); display: flex; align-items: center; justify-content: center; padding: var(--space-6); }
+  .auth-card { width: 100%; max-width: 400px; }
+  .auth-card .brand { display: block; text-align: center; margin-bottom: var(--space-6); }
+  .otp-inputs { display: flex; gap: var(--space-2); justify-content: center; margin: var(--space-5) 0; }
+  .otp-inputs input { width: 44px; height: 52px; text-align: center; font-size: var(--text-xl); font-family: var(--font-mono); font-weight: var(--weight-bold); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+  .otp-inputs input:focus { border-color: var(--color-primary); outline: none; box-shadow: 0 0 0 3px var(--color-primary-tint); }
+  .countdown { text-align: center; font-size: var(--text-sm); color: var(--color-fg-muted); }
+</style>
+</head>
+<body>
+<div class="demo-banner">OTP disimulasikan di proyek ini — tidak ada SMS sungguhan (REQ-AUTH-03 memakai stub)</div>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <a href="homepage.html" class="brand" style="font-size:var(--text-2xl);">rent<span class="dot">me</span></a>
+    <div class="card" style="text-align:center;">
+      <h1 class="h4">Verifikasi Nomor Telepon</h1>
+      <p class="text-sm text-muted">Kami mengirim kode 6 digit ke <strong>+62 812-3456-7890</strong></p>
+
+      <div class="alert alert-info" style="text-align:left;">
+        <span class="alert-icon" aria-hidden="true">🧪</span>
+        <div><strong>Mode demo — kode OTP:</strong> <span class="mono" style="font-size:var(--text-lg);font-weight:700;">482915</span></div>
+      </div>
+
+      <div class="otp-inputs">
+        <input type="text" maxlength="1" value="4" aria-label="4">
+        <input type="text" maxlength="1" value="8" aria-label="8">
+        <input type="text" maxlength="1" value="2" aria-label="2">
+        <input type="text" maxlength="1" aria-label="Isian">
+        <input type="text" maxlength="1" aria-label="Isian">
+        <input type="text" maxlength="1" aria-label="Isian">
+      </div>
+
+      <p class="countdown">Kirim ulang kode dalam <strong class="mono">00:47</strong></p>
+      <a href="../renter/identification.html" class="btn btn-primary btn-block mt-4">Verifikasi</a>
+      <button class="btn btn-ghost btn-block mt-2" type="button" disabled onclick="document.getElementById('t-otp').hidden=false">Kirim ulang kode</button> <button class="btn btn-ghost btn-sm demo-fail" type="button" onclick="document.getElementById('t-otp-gagal').hidden=false">Lihat contoh gagal</button>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-otp" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Kode terkirim</span><div class="text-xs text-muted">Kode 6 digit dikirim ulang ke +62 812-****-7890. Berlaku 5 menit.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-otp-gagal" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Kode salah</span><div class="text-xs text-muted">Kode yang kamu masukkan tidak cocok atau sudah kedaluwarsa. Minta kode baru.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

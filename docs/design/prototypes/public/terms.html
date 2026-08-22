@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — rentme</title>
+<meta name="description" content="Syarat &amp; Ketentuan penggunaan rentme: peran pengguna, aturan sewa, cancellation policy, deposit, dan service fee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .toc { font-size: var(--text-sm); }
+  .toc a { display: block; padding: var(--space-1) 0; color: var(--color-fg-muted); }
+  .toc a:hover { color: var(--color-primary); text-decoration: none; }
+  .prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; font-size: var(--text-sm); }
+  .prose th, .prose td { border: 1px solid var(--color-border); padding: var(--space-2) var(--space-3); text-align: left; }
+  .prose th { background: var(--color-surface); }
+  .updated-note { font-size: var(--text-xs); color: var(--color-fg-muted); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-banner">Proyek demo — pembayaran memakai <strong>Xendit sandbox</strong></div>
+<header class="site-header">
+    <div class="container bar">
+      <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+      <nav class="header-nav" style="flex:1;"><a href="faq.html">FAQ</a><a href="blog-index.html">Blog</a><a href="about.html">Tentang</a><a href="panduan.html">Panduan</a></nav>
+      <button class="icon-btn" type="button" aria-label="Buka pencarian" aria-haspopup="dialog"
+              onclick="document.getElementById('search-overlay').hidden=false"><span aria-hidden="true">&#128269;</span></button>
+      <div class="header-actions">
+        <a class="icon-btn" href="../renter/cart.html" aria-label="Keranjang, 3 item"><span aria-hidden="true">&#128722;</span><span class="count">3</span></a>
+        <button class="icon-btn" type="button" id="bell" aria-label="Notifikasi, 2 belum dibaca"
+                onclick="document.getElementById('toast-phase2').hidden=false"><span aria-hidden="true">&#128276;</span><span class="count">2</span></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="container section">
+  <h1>Terms of Use</h1>
+  <p class="updated-note">Terakhir diperbarui: 1 Agustus 2026</p>
+
+  <div class="layout-aside-left mt-6">
+    <nav class="toc rail-sticky">
+      <a href="#peran">1. Definisi Peran</a>
+      <a href="#sewa">2. Aturan Sewa &amp; Pengembalian</a>
+      <a href="#cancel">3. Cancellation Policy</a>
+      <a href="#deposit">4. Deposit</a>
+      <a href="#fee">5. Service Fee</a>
+      <a href="#sengketa">6. Penyelesaian Sengketa</a>
+      <a href="#tanggung-jawab">7. Batasan Tanggung Jawab</a>
+      <a href="#demo">8. Status Proyek Demo</a>
+    </nav>
+
+    <div class="prose">
+      <h2 id="peran">1. Definisi Peran</h2>
+      <p><strong>Renter</strong> adalah pengguna terdaftar yang menyewa barang. <strong>Vendor</strong> adalah renter yang memiliki toko — peran ini melekat pada kepemilikan toko, bukan tipe akun terpisah; satu akun dapat menjadi renter pada satu order dan vendor pada order lain secara bersamaan. <strong>Admin</strong> adalah pengelola sistem dengan hak akses per modul. Guest (belum masuk) dapat menelusuri katalog tetapi tidak dapat membuat order.</p>
+
+      <h2 id="sewa">2. Aturan Sewa &amp; Pengembalian</h2>
+      <p>Order melewati serangkaian status mulai dari menunggu pembayaran hingga selesai. Vendor wajib mengonfirmasi setiap order dalam tenggat sesuai booking type (Instant Booking, Standard Booking, atau 24 Jam Setelah Booking). Renter wajib mengembalikan barang pada tanggal yang disepakati; keterlambatan memicu proses negosiasi mundur sebagaimana dijelaskan pada bagian ketersediaan mundur di bawah.</p>
+      <p>Bila renter tidak merespons proses negosiasi keterlambatan, tidak mampu membayar biaya keterlambatan, atau menolak dua kali penawaran perpanjangan, order dinyatakan <strong>wanprestasi (forfeited)</strong>: biaya sewa tidak dikembalikan dan kasus diteruskan ke tim penyelesaian sengketa.</p>
+
+      <h2 id="cancel">3. Cancellation Policy</h2>
+      <p>Setiap item memiliki salah satu dari empat tingkat kebijakan pembatalan berikut. Persentase berlaku atas biaya sewa saja.</p>
+      <table>
+        <thead><tr><th>Kebijakan</th><th>Batas waktu</th><th>Refund sebelum batas</th><th>Refund setelah batas</th></tr></thead>
+        <tbody>
+          <tr><td>No Cancellation</td><td>0 jam</td><td>—</td><td>0%</td></tr>
+          <tr><td>Immediate 14 Days</td><td>H-14</td><td>100%</td><td>0%</td></tr>
+          <tr><td>Immediate 7 Days</td><td>H-7</td><td>50%</td><td>0%</td></tr>
+          <tr><td>Last Minute</td><td>H-24 jam</td><td>25%</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p>Tombol pembatalan selalu tersedia, termasuk setelah batas waktu — perbedaannya hanya pada persentase pengembalian dana, bukan ketersediaan tombol. Deposit dikembalikan 100% dan ongkir dikembalikan 100% pada setiap pembatalan sebelum barang diserahkan, karena keduanya adalah jaminan dan biaya jasa, bukan bagian dari harga sewa.</p>
+
+      <h2 id="deposit">4. Deposit</h2>
+      <p>Deposit adalah jaminan atas barang yang disewa, dihitung dari nilai barang dan kebijakan kategori. Deposit dikembalikan penuh ke saldo platform milik renter setelah order berstatus selesai tanpa riwayat sengketa. Order yang pernah bersengketa menunggu keputusan admin sebelum deposit dilepaskan.</p>
+
+      <h2 id="fee">5. Service Fee</h2>
+      <p>rentme mengenakan service fee <strong>5%</strong> dari nilai sewa kepada renter. Vendor dikenakan service fee <strong>3%</strong> bila barang disertai operator, atau <strong>10%</strong> bila tanpa operator. <strong>Service fee tidak pernah dikembalikan</strong> pada pembatalan dalam bentuk apa pun.</p>
+
+      <h2 id="sengketa">6. Penyelesaian Sengketa</h2>
+      <p>Perselisihan antara renter dan vendor — termasuk kerusakan barang dan keterlambatan pengembalian — ditangani melalui Resolution Center. Admin dapat melakukan intervensi manual, termasuk pembagian deposit, bila diperlukan.</p>
+
+      <h2 id="tanggung-jawab">7. Batasan Tanggung Jawab</h2>
+      <p>rentme adalah platform perantara dan tidak memiliki barang yang disewakan. Tanggung jawab atas kondisi barang berada pada vendor; tanggung jawab atas penggunaan yang wajar berada pada renter. rentme tidak bertanggung jawab atas kerugian tidak langsung yang timbul dari transaksi antar pengguna.</p>
+
+      <h2 id="demo">8. Status Proyek Demo</h2>
+      <div class="alert alert-warning">
+        <span class="alert-icon" aria-hidden="true">🧪</span>
+        <div><strong>Ini adalah proyek portofolio non-komersial.</strong> Seluruh pembayaran diproses lewat Xendit dalam mode sandbox — tidak ada uang sungguhan yang berpindah tangan. Dokumen identitas, alamat, dan data lain yang kamu masukkan digunakan hanya untuk mendemonstrasikan alur sistem.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 rentme. Proyek portofolio non-komersial.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · <span class="footer-sandbox-badge">🧪 Sandbox</span></span>
+    </div>
+  </div>
+</footer>
+<div class="toast-stack" id="toast-phase2" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#128276;</span>
+    <div class="toast-body"><span class="toast-title">Notifikasi</span><div class="text-xs text-muted">Fitur ini akan dibangun di Fase 2.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<!-- SearchOverlay (AUD-24 opsi A) — mekanisme dialog SAMA dengan modal konfirmasi:
+     atribut `hidden`, tombol tutup, klik latar untuk menutup. -->
+<div class="modal-overlay search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="search-overlay-t" hidden
+     onclick="if(event.target===this)this.hidden=true">
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 class="h6 mb-0" id="search-overlay-t">Cari item</h2>
+      <button class="modal-close" type="button" aria-label="Tutup pencarian"
+              onclick="document.getElementById('search-overlay').hidden=true">&times;</button>
+    </div>
+    <div class="searchbar">
+      <button class="loc-btn" type="button" aria-haspopup="dialog" aria-label="Ubah wilayah pencarian, saat ini Jakarta Selatan"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+      <input type="search" placeholder="Cari kamera, tenda, sound system&hellip;" aria-label="Cari item">
+      <button class="search-btn" type="button" aria-label="Cari"><span aria-hidden="true">&#128269;</span></button>
+    </div>
+    <p class="search-hint">Pencarian dibatasi wilayah aktif &mdash; item di luar Jakarta Selatan tidak ditampilkan (REQ-SRC-01).</p>
+    <ul class="search-suggest">
+      <li><a href="item-list.html">&#128247; Kamera mirrorless</a></li>
+      <li><a href="item-list.html">&#9962; Tenda &amp; alat kemah</a></li>
+      <li><a href="item-list.html">&#127908; Sound system</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

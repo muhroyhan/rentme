@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolution Center — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi toko">
+      <details class="nav-group" open>
+        <summary>Toko</summary>
+        <div class="nav-group-items">
+        <a href="store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Profil Toko</a>
+        <a href="store-hours.html"><span class="icon" aria-hidden="true">&#128336;</span> Jam Operasional</a>
+        <a href="store-holidays.html"><span class="icon" aria-hidden="true">&#128197;</span> Hari Libur</a>
+        <a href="delivery-settings.html"><span class="icon" aria-hidden="true">&#128666;</span> Pengaturan Ongkir</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Toko</a>
+        <a href="stock-management.html"><span class="icon" aria-hidden="true">&#128202;</span> Stok</a>
+        <a href="item-calendar.html"><span class="icon" aria-hidden="true">&#128198;</span> Kalender Stok</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#129534;</span> Order Masuk</a>
+        <a href="dispute-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="../renter/balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Toko</a>
+        <a href="../renter/withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../renter/order-list.html"><span class="icon" aria-hidden="true">&#129485;</span> Beralih ke Renter</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Toko Lensa Kita / Resolution Center</nav>
+          <h1 class="page-title">Resolution Center</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+
+      <input class="tab-radio" type="radio" name="rtab" id="t1" checked>
+      <input class="tab-radio" type="radio" name="rtab" id="t2">
+      <div class="tabs">
+        <label for="t1">Raised By User <span class="tab-count">2</span></label>
+        <label for="t2">Raised By Vendor <span class="tab-count">1</span></label>
+      </div>
+      
+      <div class="tab-panels">
+        <div class="tab-panel">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Order</th><th>Topik</th><th>Pelapor</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="mono">#RM-20260701-0021</td><td>Barang rusak saat diterima</td><td>Budi Santoso</td>
+                  <td><span class="badge-attr badge-attr-alert">Terbuka</span></td>
+                  <td><a href="../renter/dispute-detail.html" class="btn btn-secondary btn-sm">Buka</a></td>
+                </tr>
+                <tr>
+                  <td class="mono">#RM-20260615-0009</td><td>Keterlambatan pengiriman</td><td>Sari Wulandari</td>
+                  <td><span class="badge-attr">Ditutup</span></td>
+                  <td><a href="../renter/dispute-detail.html" class="btn btn-secondary btn-sm">Buka</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-muted mt-3">Di tab ini kamu dapat <strong>kirim pesan ke user</strong>, <strong>tutup laporan</strong>, atau <strong>minta bantuan tim Raggam</strong> (REQ-COM-07).</p>
+        </div>
+
+        <div class="tab-panel">
+          <div class="page-head" style="margin-bottom:var(--space-4);">
+            <span></span>
+            <a href="../renter/dispute-create.html" class="btn btn-primary btn-sm">+ Buat Dispute</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Order</th><th>Topik</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="mono">#RM-20260610-0005</td><td>Barang dikembalikan tidak lengkap (aksesori hilang)</td>
+                  <td><span class="badge-attr badge-attr-alert">Terbuka</span></td>
+                  <td><a href="../renter/dispute-detail.html" class="btn btn-secondary btn-sm">Ubah</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-muted mt-3">Di tab ini kamu hanya dapat <strong>mengedit</strong> laporan yang sudah ada (REQ-COM-06).</p>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#9878;&#65039;</div>
+        <p class="empty-title">Tidak ada laporan terbuka</p>
+        <p>Laporan dari penyewa maupun yang kamu buat sendiri akan muncul di sini beserta status penanganannya.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

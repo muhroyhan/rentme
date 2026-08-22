@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Saya — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .profile-hero { display: flex; gap: var(--space-5); align-items: center; margin-bottom: var(--space-6); }
+  .profile-hero .avatar { width: 72px; height: 72px; font-size: var(--text-2xl); }
+  .stat-mini { display: flex; gap: var(--space-6); margin-top: var(--space-2); flex-wrap: wrap; }
+  .stat-mini div { font-size: var(--text-sm); }
+  .stat-mini .val { font-weight: var(--weight-semibold); font-family: var(--font-mono); }
+  .role-switch { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .role-switch .role-pill { flex: 1; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); text-align: center; }
+  .role-switch .role-pill.is-active { border-color: var(--color-primary); background: var(--color-primary-tint); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Akun / Profil Saya</nav>
+          <h1 class="page-title">Profil Saya</h1>
+        </div>
+      </div>
+      <div class="flex-gap-3">
+        <span class="text-xs text-muted">Identitas</span> <span class="badge-attr">Menunggu Tinjauan Admin</span>
+        <div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content-narrow">
+      <div class="profile-hero">
+        <div class="avatar">BS</div>
+        <div>
+          <h2 class="mb-1">Budi Santoso</h2>
+          <p class="text-muted mb-0">budi.santoso88@gmail.com · +62 812-3456-7890</p>
+          <div class="stat-mini">
+            <div>Saldo: <span class="val">Rp350.000</span></div>
+            <div>Order selesai: <span class="val">12</span></div>
+            <div>Bergabung: <span class="val">Jan 2025</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning">
+        <span class="alert-icon" aria-hidden="true">🪪</span>
+        <div><strong>Verifikasi identitas belum selesai.</strong> Kamu perlu menyelesaikan KYC sebelum bisa menyewa barang. <a href="identification.html">Lengkapi sekarang →</a></div>
+      </div>
+
+      <h2 class="h5 mt-6">Peran akun</h2>
+      <p class="text-sm text-muted">Peran melekat pada kepemilikan toko — satu akun bisa jadi renter dan vendor sekaligus (REQ-AUTH-11).</p>
+      <div class="role-switch">
+        <div class="role-pill is-active"><strong>🧍 Renter</strong><p class="text-xs text-muted mb-0">Aktif</p></div>
+        <div class="role-pill"><strong>🏪 Vendor</strong><p class="text-xs text-muted mb-0">Belum punya toko</p><a href="../vendor/store-create.html" class="btn btn-ghost btn-sm mt-2">Buka toko →</a></div>
+      </div>
+
+      <h2 class="h5 mt-6">Informasi akun</h2>
+      <div class="card">
+        <!-- Pola Shopee (AUD-CMP-03 opsi B): field non-sensitif = input + Simpan;
+             field terverifikasi = read-only tersamar + "Ubah" (memicu verifikasi ulang);
+             kata sandi keluar dari form menjadi tombol tersendiri. -->
+        <form class="stack-4">
+          <div class="field mb-0" style="max-width:420px;">
+            <label for="fullname">Nama lengkap</label>
+            <input id="fullname" class="input" value="Budi Santoso">
+            <div class="hint">Ditampilkan kepada vendor pada order kamu.</div>
+          </div>
+          <button class="btn btn-primary" type="button" style="align-self:start;" onclick="document.getElementById('t-profil-simpan').hidden=false">Simpan Perubahan</button>
+        </form>
+
+        <h3 class="h6 mt-6">Kontak terverifikasi</h3>
+        <p class="text-sm text-muted">Disamarkan secara bawaan. Mengubahnya memicu verifikasi ulang (REQ-AUTH-02).</p>
+        <div class="data-row">
+          <span class="k">Email</span>
+          <span class="v"><span class="masked">bu***********@gmail.com</span> <span class="badge-attr badge-attr-ok">Terverifikasi</span></span>
+          <a href="#" class="btn btn-ghost btn-sm">Ubah</a>
+        </div>
+        <div class="data-row">
+          <span class="k">Nomor telepon</span>
+          <span class="v"><span class="masked">+62 812-****-7890</span> <span class="badge-attr badge-attr-ok">Terverifikasi</span></span>
+          <a href="../public/verify-phone-otp.html" class="btn btn-ghost btn-sm">Ubah</a>
+        </div>
+        <div class="data-row">
+          <span class="k">Identitas (KYC)</span>
+          <span class="v"><span class="masked">3174********0001</span> <span class="badge-attr">Menunggu Tinjauan Admin</span></span>
+          <a href="identification.html" class="btn btn-ghost btn-sm">Lihat</a>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-6">Keamanan</h2>
+      <div class="card">
+        <div class="flex-between flex-wrap" style="gap:var(--space-3);">
+          <div>
+            <strong class="text-sm">Kata sandi</strong>
+            <p class="text-xs text-muted mb-0">Terakhir diubah 12 Mei 2026. Kata sandi tidak pernah ditampilkan sebagai isian di halaman ini.</p>
+          </div>
+          <a href="../public/forgot-password.html" class="btn btn-secondary btn-sm">Ubah Kata Sandi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-profil-simpan" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Profil disimpan</span><div class="text-xs text-muted">Nama tampilan diperbarui. Email dan telepon tidak berubah.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

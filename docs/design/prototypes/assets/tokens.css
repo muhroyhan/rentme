@@ -1,0 +1,229 @@
+/* ==========================================================================
+   rentme — Design Tokens
+   Sumber: docs/development/06-design-system-seo.md §6.2
+   Satu-satunya sumber kebenaran visual. Tidak ada nilai warna/spasi/font
+   yang ditulis langsung di halaman — semua lewat token di file ini.
+
+   CATATAN REVISI (AUDIT-FINDINGS.md):
+   §6.2 DILENGKAPI, tidak direvisi. Blok "PELENGKAP" di bawah menambah token
+   baru untuk kebutuhan yang tidak dicakup §6.2 (permukaan gelap, gerak).
+   Tidak ada satu pun nilai §6.2 yang diubah.
+   ========================================================================== */
+
+:root {
+  /* ---------- §6.2.1 Warna (APA ADANYA dari dokumen) ---------- */
+  --color-bg: #FFFFFF;
+  --color-surface: #F8F9FA;
+  --color-border: #E5E7EB;
+  --color-fg: #111827;
+  --color-fg-muted: #6B7280;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-info: #0891B2;
+
+  /* Tint lembut untuk latar Badge/alert — turunan warna di atas */
+  --color-primary-tint: #EFF6FF;
+  --color-success-tint: #ECFDF5;
+  --color-warning-tint: #FFFBEB;
+  --color-danger-tint: #FEF2F2;
+  --color-info-tint: #ECFEFF;
+
+  /* §6.2.1 Warna status order — lima kelompok.
+     PENTING (AUD-CMP-01): kelompok ini HANYA untuk status order.
+     Atribut non-status memakai keluarga .badge-attr-* di components.css. */
+  --status-menunggu: var(--color-info);
+  --status-menunggu-tint: var(--color-info-tint);
+  --status-berjalan: var(--color-primary);
+  --status-berjalan-tint: var(--color-primary-tint);
+  --status-perhatian: var(--color-warning);
+  --status-perhatian-tint: var(--color-warning-tint);
+  --status-selesai: var(--color-success);
+  --status-selesai-tint: var(--color-success-tint);
+  --status-negatif: var(--color-danger);
+  --status-negatif-tint: var(--color-danger-tint);
+
+  /* ---------- §6.2.2 Tipografi (APA ADANYA) ---------- */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-body: 1.5;
+  --leading-heading: 1.25;
+  --measure: 72ch;
+
+  /* ---------- §6.2.3 Spasi, radius, bayangan (APA ADANYA) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 1px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.12), 0 2px 6px rgba(17, 24, 39, 0.06);
+
+  /* ======================================================================
+     PELENGKAP §6.2 — token baru, tidak menimpa apa pun di atas
+     ====================================================================== */
+
+  /* (a) Permukaan gelap — AUD-CON-02.
+     Sidebar app-shell dibangun setelah palet §6.2.1 ditetapkan, sehingga
+     warnanya sebelumnya ditulis hardcoded (#2A3441 ×27, #8B95A6 ×6). */
+  --color-surface-inverse: #111827;        /* = --color-fg, dipakai sebagai latar */
+  --color-surface-inverse-raised: #1F2937; /* hover item sidebar */
+  --color-border-inverse: #2A3441;
+  --color-fg-inverse: #FFFFFF;
+  --color-fg-inverse-muted: #C3CAD6;
+  --color-fg-inverse-subtle: #8B95A6;      /* label sekunder di CMS */
+  --color-accent-inverse: #60A5FA;         /* aksen brand di atas gelap */
+
+  /* (b) Gerak — AUD-MOT-01.
+     Dua durasi saja. §6.1.1: gerak menjelaskan perpindahan keadaan,
+     tidak menghias. */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  /* Durasi untuk gerak yang BUKAN perpindahan keadaan — AUD-26.
+     Dipisahkan dari fast/base karena keduanya mengukur hal berbeda:
+     fast/base = seberapa cepat satu keadaan berganti; dua di bawah =
+     seberapa lama sebuah isyarat berlangsung. */
+  --motion-slow: 1400ms;   /* denyut skeleton, berulang */
+  --motion-pulse: 1000ms;  /* kilat sekali-jalan, mis. price-flash */
+
+  /* (b3) Alert — AUD-26.
+     §6.2.1 menyediakan --color-*-tint untuk LATAR, tetapi tidak menyediakan
+     pasangan border & teks untuk keempat alert; kekurangan itu sebelumnya
+     ditambal 8 hex hardcoded di components.css. Ini pelengkap, bukan revisi:
+     tidak satu pun nilai §6.2.1 berubah. */
+  --color-info-border: #A5F3FC;
+  --color-info-fg: #0E7490;
+  --color-success-border: #A7F3D0;
+  --color-success-fg: #065F46;
+  --color-warning-border: #FDE68A;
+  --color-warning-fg: #92400E;
+  --color-danger-border: #FECACA;
+  --color-danger-fg: #991B1B;
+
+  /* (b4) Scrim — AUD-26. Latar gelap transparan di belakang lapisan
+     mengambang (modal, drawer, bayangan sticky-cta). Sebelumnya ditulis
+     tiga kali sebagai rgba(17,24,39,...) — yakni --color-fg dalam angka. */
+  --color-scrim: rgba(17, 24, 39, 0.5);
+  --color-scrim-soft: rgba(17, 24, 39, 0.08);
+
+  /* Nada primary yang lebih pekat untuk hover pada latar primary-tint. */
+  --color-primary-tint-hover: #DBEAFE;
+  --color-danger-hover: #B91C1C;      /* hover .btn-danger */
+  --color-skeleton-sheen: #EEF0F2;    /* kilau gradien skeleton */
+
+  /* (b2) Display & glyph — ukuran di LUAR skala teks §6.2.2 secara sengaja.
+     Skala §6.2.2 mengatur teks yang dibaca; angka di bawah ini untuk headline
+     hero dan glyph dekoratif (emoji ikon), yang bukan teks bacaan. Dipisahkan
+     agar keduanya tidak saling menarik. */
+  --display-1: 44px;
+  --glyph-md: 32px;
+  --glyph-lg: 40px;
+  --glyph-xl: 64px;
+
+  /* (c) Lapis (z-index) — dinaikkan ke token agar urutan tumpukan
+     tidak ditebak per halaman. */
+  --z-sticky: 40;
+  --z-drawer: 45;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* Reset tipis */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading: tingkat semantik dipisahkan dari ukuran visual (AUD-A11Y-02).
+   Judul halaman adalah <h1> di app-topbar; isi halaman mulai dari <h2>.
+   Kelas .h1..h5 dipakai bila ukuran perlu berbeda dari tingkatnya. */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-3);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.01em;
+}
+h1, .h1 { font-size: var(--text-4xl); }
+h2, .h2 { font-size: var(--text-3xl); }
+h3, .h3 { font-size: var(--text-2xl); }
+h4, .h4 { font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+h5, .h5 { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.h6 { font-size: var(--text-base); font-weight: var(--weight-semibold); }
+p { margin: 0 0 var(--space-4); color: var(--color-fg); }
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+small, .text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+.text-muted { color: var(--color-fg-muted); }
+img { max-width: 100%; display: block; }
+ul, ol { padding-left: 1.25em; }
+
+/* Angka & kode — §6.2.2: monospace agar digit sejajar */
+.mono, .money, .order-id, code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5); }
+.container-narrow { max-width: 960px; margin: 0 auto; padding: 0 var(--space-5); }
+.prose { max-width: var(--measure); }
+.prose h2 { margin-top: var(--space-7); }
+.prose h3 { margin-top: var(--space-6); }
+.prose p, .prose ul, .prose ol { margin-bottom: var(--space-4); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--color-primary); color: var(--color-fg-inverse);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+}
+.skip-link:focus { left: var(--space-3); top: var(--space-3); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* AUD-MOT-01: hormati preferensi sistem. Satu guard global —
+   seluruh transisi & animasi di components.css tunduk padanya. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

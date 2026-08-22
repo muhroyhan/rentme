@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .auth-wrap { min-height: calc(100vh - 48px); display: flex; align-items: center; justify-content: center; padding: var(--space-6); }
+  .auth-card { width: 100%; max-width: 420px; }
+  .auth-card .brand { display: block; text-align: center; margin-bottom: var(--space-6); }
+  .auth-footer-link { text-align: center; font-size: var(--text-sm); margin-top: var(--space-5); }
+</style>
+</head>
+<body>
+<div class="demo-banner">Proyek demo — data KTP/dokumen tidak diverifikasi ke instansi nyata</div>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <a href="homepage.html" class="brand" style="font-size:var(--text-2xl);">rent<span class="dot">me</span></a>
+    <div class="card">
+      <h1 class="h4">Buat akun baru</h1>
+      <p class="text-sm text-muted">Butuh 3 verifikasi: email, nomor telepon, dan identitas — sebelum bisa menyewa.</p>
+
+      <form class="stack-4 mt-4">
+        <div class="field mb-0">
+          <label for="fullname">Nama lengkap</label>
+          <input id="fullname" class="input" type="text" placeholder="Nama sesuai KTP">
+        </div>
+        <div class="field mb-0">
+          <label for="email2">Email</label>
+          <input id="email2" class="input" type="email" placeholder="nama@email.com" value="budi.santoso88@gmail.com">
+          <div class="error-text" hidden>Email sudah terdaftar. <a href="login.html">Masuk di sini</a>?</div>
+        </div>
+        <div class="field mb-0">
+          <label for="phone">Nomor telepon</label>
+          <div class="input-group">
+            <input id="phone" class="input" style="max-width:80px;flex:none;" value="+62" readonly>
+            <input class="input" type="tel" placeholder="812xxxxxxx" value="81234567890" aria-label="812xxxxxxx">
+          </div>
+          <div class="hint">Dipakai untuk verifikasi OTP di langkah berikutnya.</div>
+        </div>
+        <div class="field mb-0">
+          <label for="pw">Kata sandi</label>
+          <input id="pw" class="input" type="password" placeholder="Minimal 8 karakter">
+        </div>
+        <label class="checkbox-row"><input type="checkbox" checked> Saya menyetujui <a href="terms.html">Terms of Use</a> &amp; <a href="privacy.html">Privacy Policy</a></label>
+        <a href="verify-phone-otp.html" class="btn btn-primary btn-block" onclick="document.getElementById('t-daftar-gagal').hidden=false">Lanjutkan ke verifikasi telepon</a>
+      </form>
+    </div>
+    <p class="auth-footer-link">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+  </div>
+</div>
+<div class="toast-stack" id="t-daftar-gagal" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Email sudah terdaftar</span><div class="text-xs text-muted">Alamat itu sudah dipakai. Masuk dengan akun tersebut atau pakai email lain.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manajemen Stok — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .stock-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .stock-cards .card { text-align: center; }
+  .stock-cards .val { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: var(--weight-bold); }
+  .stock-cards .lbl { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: var(--space-1); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi toko">
+      <details class="nav-group" open>
+        <summary>Toko</summary>
+        <div class="nav-group-items">
+        <a href="store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Profil Toko</a>
+        <a href="store-hours.html"><span class="icon" aria-hidden="true">&#128336;</span> Jam Operasional</a>
+        <a href="store-holidays.html"><span class="icon" aria-hidden="true">&#128197;</span> Hari Libur</a>
+        <a href="delivery-settings.html"><span class="icon" aria-hidden="true">&#128666;</span> Pengaturan Ongkir</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Katalog</summary>
+        <div class="nav-group-items">
+        <a href="item-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Item Toko</a>
+        <a href="stock-management.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128202;</span> Stok</a>
+        <a href="item-calendar.html"><span class="icon" aria-hidden="true">&#128198;</span> Kalender Stok</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#129534;</span> Order Masuk</a>
+        <a href="dispute-list.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Resolution Center</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="../renter/balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Toko</a>
+        <a href="../renter/withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../renter/order-list.html"><span class="icon" aria-hidden="true">&#129485;</span> Beralih ke Renter</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Toko Lensa Kita / Stok</nav>
+          <h1 class="page-title">Manajemen Stok</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="page-head">
+        <p class="text-muted mb-0">Terpisah dari Add Product (REQ-ITEM-16) — kelola kuantitas tanpa mengedit detail item.</p>
+      </div>
+
+      <h4>Sony A7 III + Lensa 24-70mm f/2.8</h4>
+      <div class="stock-cards">
+        <div class="card">
+          <div class="val">2</div><div class="lbl">Quantity (total unit)</div>
+        </div>
+        <div class="card">
+          <div class="val">1</div><div class="lbl">Outstanding Quantity <br>(sedang disewa, read-only)</div>
+        </div>
+        <div class="card">
+          <div class="val">0</div><div class="lbl">Lost Quantity<br>(hilang permanen)</div>
+        </div>
+        <div class="card">
+          <div class="val" style="color:var(--color-primary);">2</div><div class="lbl">Kapasitas Efektif<br>quantity − lost − keluar jadwal</div>
+        </div>
+      </div>
+
+      <div class="card mt-5">
+        <h4>Ubah Kuantitas</h4>
+        <div class="field-row">
+          <div class="field mb-0"><label for="quantity-baru">Quantity baru</label><input id="quantity-baru" class="input" value="1"></div>
+          <div class="field mb-0" style="align-self:end;"><button class="btn btn-primary btn-block" type="button" onclick="document.getElementById('t-stok-simpan').hidden=false">Simpan</button> <button class="btn btn-ghost btn-sm demo-fail" type="button" onclick="document.getElementById('t-stok-gagal').hidden=false">Lihat contoh gagal</button></div>
+        </div>
+        <div class="alert alert-danger mt-3">
+          <span class="alert-icon" aria-hidden="true">🚫</span>
+          <div><strong>Ditolak.</strong> Quantity baru (1) berada di bawah pemakaian puncak reservasi mendatang (2 unit dipesan untuk 18–20 Sep 2026). Kurangi reservasi terlebih dahulu atau pilih nilai ≥ 2.</div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <h4>Akui Unit Hilang Permanen</h4>
+        <p class="text-sm text-muted">Menurunkan <strong>Lost Quantity</strong> menurunkan <strong>Quantity</strong> secara bersamaan (REQ-ORD-39) — hanya vendor yang dapat melakukan ini.</p>
+        <div class="field-row">
+          <div class="field mb-0"><label for="jumlah-unit-hilang">Jumlah unit hilang</label><input id="jumlah-unit-hilang" class="input" value="0"></div>
+          <div class="field mb-0" style="align-self:end;"><button class="btn btn-danger btn-block" type="button" onclick="document.getElementById('t-stok-simpan').hidden=false">Akui Unit Hilang</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-stok-simpan" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Stok diperbarui</span><div class="text-xs text-muted">Kuantitas Sony A7 III menjadi 3 unit. Kalender ketersediaan dihitung ulang.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-stok-gagal" role="status" aria-live="polite" hidden>
+  <div class="toast toast-danger">
+    <span aria-hidden="true">&#10060;</span>
+    <div class="toast-body"><span class="toast-title">Stok tidak dapat dikurangi</span><div class="text-xs text-muted">Nilai baru berada di bawah pemakaian puncak reservasi mendatang (2 unit, 18&ndash;20 Sep 2026).</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

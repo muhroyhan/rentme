@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute #DSP-0042 — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .msg { display: flex; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .msg .bubble { background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); max-width: 420px; }
+  .msg.is-mine { flex-direction: row-reverse; }
+  .msg.is-mine .bubble { background: var(--color-primary-tint); }
+  .msg .who { font-size: var(--text-xs); font-weight: 600; margin-bottom: 2px; }
+  .msg .time { font-size: var(--text-xs); color: var(--color-fg-muted); margin-top: 4px; }
+  .msg-actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+  .msg-img { width: 80px; height: 60px; background: var(--color-border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-top: var(--space-2); font-size: var(--text-xs); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="order-detail.html">Order #RM-20260701-0021</a> / Dispute #DSP-0042</nav>
+          <h1 class="page-title">Detail Dispute</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="page-head">
+        <div><h2 class="mb-0">Dispute #DSP-0042 — Barang rusak saat diterima</h2><p class="text-muted mb-0">Order #RM-20260701-0021 · Canon EOS R6 Mark II</p></div>
+        <span class="badge-attr badge-attr-alert">Terbuka</span>
+      </div>
+
+      <div class="layout-rail layout-rail-narrow">
+        <div>
+          <div class="card">
+            <h4>Percakapan</h4>
+
+            <div class="msg is-mine">
+              <div class="avatar" style="width:32px;height:32px;font-size: var(--text-xs);">BS</div>
+              <div>
+                <div class="bubble">
+                  <div class="who">Kamu (pembuat laporan)</div>
+                  Lensa ada goresan di bagian depan, tidak sesuai kondisi saat pengambilan.
+                  <div class="msg-img">📷 foto1.jpg</div>
+                </div>
+                <div class="time">1 Agu 2026, 14:20 <a href="#">Ubah</a></div>
+              </div>
+            </div>
+
+            <div class="msg">
+              <div class="avatar" style="width:32px;height:32px;font-size: var(--text-xs);">KJ</div>
+              <div>
+                <div class="bubble">
+                  <div class="who">Kamera Jakarta Rental (vendor)</div>
+                  Terima kasih laporannya, kami cek dulu riwayat kondisi barang sebelum disewakan.
+                </div>
+                <div class="time">1 Agu 2026, 16:05 <span class="text-muted" style="opacity:.5;">Ubah (hanya pembuat laporan)</span></div>
+              </div>
+            </div>
+
+            <div class="field mt-4">
+              <textarea class="textarea" aria-label="Tulis balasan untuk dispute ini" placeholder="Tulis balasan…" rows="2"></textarea>
+              <button class="btn btn-primary btn-sm mt-2" onclick="document.getElementById('t-dispute-balas').hidden=false">Kirim Balasan</button>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h5>Riwayat Status</h5>
+            <ul class="timeline">
+              <li class="is-current"><div class="t-title">Terbuka</div><div class="t-meta">1 Agu 2026, 14:20</div></li>
+              <li class="is-complete"><div class="t-title">Laporan dibuat</div><div class="t-meta">1 Agu 2026, 14:20 · Renter</div></li>
+            </ul>
+          </div>
+          <div class="card mt-4">
+            <h5>Aturan</h5>
+            <p class="text-xs text-muted mb-0">Hanya pembuat laporan yang dapat mengedit isi laporannya sendiri (REQ-COM-08). Balasan tetap terbuka untuk kedua pihak.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-stack" id="t-dispute-balas" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Balasan terkirim</span><div class="text-xs text-muted">Balasanmu tercatat di kronologi dispute dan dikirim ke vendor.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

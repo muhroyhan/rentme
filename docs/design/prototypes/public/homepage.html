@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rentme — Sewa apa pun, dari orang di sekitarmu</title>
+<meta name="description" content="Marketplace rental barang. Temukan kamera, alat pesta, peralatan outdoor, dan lainnya dari vendor terverifikasi di kotamu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "rentme",
+  "url": "https://rentme.example/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://rentme.example/cari?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "rentme",
+  "url": "https://rentme.example/",
+  "description": "Proyek demo marketplace rental — pembayaran memakai sandbox."
+}
+</script>
+<style>
+  .hero { padding: var(--space-8) 0 var(--space-7); text-align: center; }
+  .hero h1 { font-size: var(--display-1); max-width: 18ch; margin: 0 auto var(--space-4); }
+  .hero p.lead { font-size: var(--text-lg); color: var(--color-fg-muted); max-width: 52ch; margin: 0 auto var(--space-6); }
+  .hero-search { max-width: 720px; margin: 0 auto; }
+  .cat-pill { display: inline-flex; align-items: center; gap: var(--space-2); border: 1px solid var(--color-border); border-radius: 999px; padding: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--color-fg); }
+  .cat-pill:hover { border-color: var(--color-primary); color: var(--color-primary); text-decoration: none; background: var(--color-primary-tint); }
+  .trust-row { display: flex; justify-content: center; gap: var(--space-7); margin-top: var(--space-6); flex-wrap: wrap; }
+  .trust-item { text-align: center; }
+  .trust-item .num { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: var(--weight-bold); color: var(--color-primary); }
+  .trust-item .lbl { font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-5); }
+  .location-card { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-banner">Proyek demo — pembayaran memakai <strong>Xendit sandbox</strong>. Tidak ada transaksi uang sungguhan. <a href="panduan.html">Lihat panduan interaktif →</a></div>
+
+<header class="site-header">
+    <div class="container bar">
+      <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+      <div class="searchbar">
+        <button class="loc-btn" type="button" aria-haspopup="dialog" aria-label="Ubah wilayah pencarian, saat ini Jakarta Selatan"><span aria-hidden="true">&#128205;</span> Jakarta Selatan</button>
+        <input type="search" placeholder="Cari kamera, tenda, sound system&hellip;" aria-label="Cari item">
+        <button class="search-btn" type="button" aria-label="Cari"><span aria-hidden="true">&#128269;</span></button>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="../renter/cart.html" aria-label="Keranjang, 3 item"><span aria-hidden="true">&#128722;</span><span class="count">3</span></a>
+        <button class="icon-btn" type="button" id="bell" aria-label="Notifikasi, 2 belum dibaca"
+                onclick="document.getElementById('toast-phase2').hidden=false"><span aria-hidden="true">&#128276;</span><span class="count">2</span></button>
+        <a href="login.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+    </div>
+  </header>
+
+<main id="main">
+  <section class="hero container">
+    <h1>Sewa apa pun, dari orang di sekitarmu</h1>
+    <p class="lead">Kamera, alat pesta, peralatan outdoor, sampai perkakas — sewa harian atau per jam dari vendor terverifikasi di kotamu.</p>
+    <div class="hero-search">
+      <div class="searchbar" style="max-width:none;">
+        <button class="loc-btn" type="button">📍 Jakarta Selatan</button>
+        <input type="search" placeholder="Mau sewa apa hari ini?" aria-label="Cari item">
+        <button class="search-btn" type="button" onclick="document.getElementById('t-wilayah').hidden=false">Cari</button>
+      </div>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item"><div class="num">2.480+</div><div class="lbl">Item aktif</div></div>
+      <div class="trust-item"><div class="num">312</div><div class="lbl">Vendor terverifikasi</div></div>
+      <div class="trust-item"><div class="num">4,8</div><div class="lbl">Rating rata-rata</div></div>
+      <div class="trust-item"><div class="num">18</div><div class="lbl">Kota terjangkau</div></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><h2 class="h3 mt-0 mb-0">Jelajahi kategori</h2></div>
+    <div class="flex-gap-3" style="flex-wrap:wrap;">
+      <a class="cat-pill" href="category.html">📷 Kamera &amp; Videografi</a>
+      <a class="cat-pill" href="category.html">🎉 Perlengkapan Pesta</a>
+      <a class="cat-pill" href="category.html">⛺ Outdoor &amp; Camping</a>
+      <a class="cat-pill" href="category.html">🔊 Sound System</a>
+      <a class="cat-pill" href="category.html">🚲 Sepeda &amp; Skuter</a>
+      <a class="cat-pill" href="category.html">🛠️ Perkakas &amp; Konstruksi</a>
+      <a class="cat-pill" href="category.html">💻 Elektronik</a>
+      <a class="cat-pill" href="category.html">👗 Fashion &amp; Kostum</a>
+    </div>
+  </section>
+
+  <section class="section-tight container">
+    <div class="section-head">
+      <h2 class="h3 mt-0 mb-0">Item populer di Jakarta Selatan</h2>
+      <a href="item-list.html">Lihat semua →</a>
+    </div>
+    <div class="grid-cards">
+      <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+        <div class="thumb">📷</div>
+        <div class="body">
+          <div class="name">Sony A7 III + Lensa 24-70mm f/2.8</div>
+          <div class="store">Toko Lensa Kita · Jaksel</div>
+          <div class="rating"><span class="stars">★★★★★</span><span class="count">4,9 (128)</span></div>
+          <div class="price mt-2">Rp150.000<span class="unit"> /hari</span></div>
+          <div class="badges-row"><span class="badge-attr">Instant Booking</span></div>
+        </div>
+      </a>
+      <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+        <div class="thumb">⛺</div>
+        <div class="body">
+          <div class="name">Tenda Dome Eiger 4 Orang</div>
+          <div class="store">Camp Gear Rental · Jaksel</div>
+          <div class="rating"><span class="stars">★★★★★</span><span class="count">4,7 (64)</span></div>
+          <div class="price mt-2">Rp45.000<span class="unit"> /hari</span></div>
+          <div class="badges-row"><span class="badge-attr">Standard Booking</span></div>
+        </div>
+      </a>
+      <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+        <div class="thumb">🔊</div>
+        <div class="body">
+          <div class="name">Sound System JBL 2x15" + Mixer</div>
+          <div class="store">Audio Pro Rental · Tangsel</div>
+          <div class="rating"><span class="stars">★★★★<span class="star-off">★</span></span><span class="count">4,4 (39)</span></div>
+          <div class="price mt-2">Rp350.000<span class="unit"> /hari</span></div>
+          <div class="badges-row"><span class="badge-attr">24 Jam Setelah Booking</span></div>
+        </div>
+      </a>
+      <a href="item-detail.html" class="item-card card-clickable" style="text-decoration:none;color:inherit;">
+        <div class="thumb">🎉</div>
+        <div class="body">
+          <div class="name">Photobooth + Printer Instax</div>
+          <div class="store">Party Rental Depok · Depok</div>
+          <div class="rating"><span class="stars">★★★★★</span><span class="count">5,0 (21)</span></div>
+          <div class="price mt-2">Rp275.000<span class="unit"> /hari</span></div>
+          <div class="badges-row"><span class="badge-attr">Instant Booking</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-tight container">
+    <div class="location-card">
+      <h3>Punya barang menganggur?</h3>
+      <p class="text-muted">Buka toko dan sewakan barangmu — vendor menerima 90–97% dari harga sewa setelah service fee.</p>
+      <a href="register.html" class="btn btn-primary">Mulai jadi vendor</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="homepage.html" class="brand">rent<span class="dot">me</span></a>
+        <p class="footer-blurb mt-3">Marketplace rental barang — sewa kamera, alat pesta, dan peralatan outdoor dari vendor terverifikasi di kotamu.</p>
+        <span class="footer-sandbox-badge">🧪 Proyek demo — pembayaran sandbox</span>
+      </div>
+      <div>
+        <h5>Jelajahi</h5>
+        <ul>
+          <li><a href="category.html">Kamera &amp; Videografi</a></li>
+          <li><a href="category.html">Perlengkapan Pesta</a></li>
+          <li><a href="category.html">Outdoor &amp; Camping</a></li>
+          <li><a href="category.html">Jakarta Selatan</a></li>
+          <li><a href="category.html">Bandung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Untuk Vendor</h5>
+        <ul>
+          <li><a href="register.html">Cara membuka toko</a></li>
+          <li><a href="blog-article.html">Panduan menentukan harga</a></li>
+          <li><a href="terms.html">Biaya layanan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Bantuan</h5>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="panduan.html">Cara kerja rentme</a></li>
+          <li><a href="about.html">Hubungi kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="cookie.html">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-blurb" style="max-width:none;">rentme menghubungkan penyewa dan pemilik barang di seluruh Jabodetabek dan kota besar lainnya — mulai dari kamera profesional, tenda camping, sampai sound system untuk acara, semua dengan proses verifikasi identitas dan jaminan deposit.</p>
+    <div class="footer-bottom">
+      <span>© 2026 rentme. Proyek portofolio non-komersial.</span>
+      <span><a href="about.html">Tentang rentme</a> · <a href="panduan.html">Panduan interaktif</a></span>
+    </div>
+  </div>
+</footer>
+<div class="toast-stack" id="toast-phase2" role="status" aria-live="polite" hidden>
+  <div class="toast toast-warning">
+    <span aria-hidden="true">&#128276;</span>
+    <div class="toast-body"><span class="toast-title">Notifikasi</span><div class="text-xs text-muted">Fitur ini akan dibangun di Fase 2.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-wilayah" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Wilayah diperbarui</span><div class="text-xs text-muted">Katalog kini menampilkan item di Jakarta Selatan saja (REQ-SRC-01).</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Saya — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0">Akun / Order Saya</nav>
+          <h1 class="page-title">Order Saya</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+
+      <input class="tab-radio" type="radio" name="ordertab" id="t1" checked>
+      <input class="tab-radio" type="radio" name="ordertab" id="t2">
+      <input class="tab-radio" type="radio" name="ordertab" id="t3">
+      <input class="tab-radio" type="radio" name="ordertab" id="t4">
+      <div class="tabs" role="tablist">
+        <label for="t1">Semua <span class="tab-count">6</span></label>
+        <label for="t2">Berjalan <span class="tab-count">3</span></label>
+        <label for="t3">Perlu Perhatian <span class="tab-count">1</span></label>
+        <label for="t4">Selesai <span class="tab-count">2</span></label>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260821-0091</div>
+          <strong>Sony A7 III + Lensa 24-70mm f/2.8</strong> · Toko Lensa Kita
+          <div class="text-xs text-muted mt-1">18–20 Sep 2026 · Rp472.500</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-menunggu">Menunggu Pembayaran</span>
+          <div class="countdown-chip mt-1">Batal otomatis dalam 01:42:10</div>
+        </div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Bayar Sekarang</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">⛺</div>
+        <div class="main">
+          <div class="id">#RM-20260818-0077</div>
+          <strong>Tenda Dome Eiger 4 Orang</strong> · Camp Gear Rental
+          <div class="text-xs text-muted mt-1">22–24 Sep 2026 · Rp205.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-menunggu">Menunggu Konfirmasi Vendor</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">🔊</div>
+        <div class="main">
+          <div class="id">#RM-20260810-0055</div>
+          <strong>Sound System JBL 2x15"</strong> · Audio Pro Rental
+          <div class="text-xs text-muted mt-1">Berakhir 20 Agu 2026 — <strong style="color:var(--color-warning);">terlambat 1 hari</strong></div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-perhatian">Negosiasi Keterlambatan</span></div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Tanggapi</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">🎉</div>
+        <div class="main">
+          <div class="id">#RM-20260812-0060</div>
+          <strong>Photobooth + Printer Instax</strong> · Party Rental Depok
+          <div class="text-xs text-muted mt-1">14–15 Agu 2026 · Rp550.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-berjalan">Sedang Disewa</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260701-0021</div>
+          <strong>Canon EOS R6 Mark II</strong> · Kamera Jakarta Rental
+          <div class="text-xs text-muted mt-1">1–3 Jul 2026 · Rp405.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-selesai">Selesai</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">🚲</div>
+        <div class="main">
+          <div class="id">#RM-20260615-0009</div>
+          <strong>Sepeda Lipat Brompton</strong> · Bike Rental Jaksel
+          <div class="text-xs text-muted mt-1">15–16 Jun 2026 · Rp180.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-negatif">Dibatalkan</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+        </div>
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260821-0091</div>
+          <strong>Sony A7 III + Lensa 24-70mm f/2.8</strong> · Toko Lensa Kita
+          <div class="text-xs text-muted mt-1">18–20 Sep 2026 · Rp472.500</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-menunggu">Menunggu Pembayaran</span>
+          <div class="countdown-chip mt-1">Batal otomatis dalam 01:42:10</div>
+        </div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Bayar Sekarang</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">⛺</div>
+        <div class="main">
+          <div class="id">#RM-20260818-0077</div>
+          <strong>Tenda Dome Eiger 4 Orang</strong> · Camp Gear Rental
+          <div class="text-xs text-muted mt-1">22–24 Sep 2026 · Rp205.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-menunggu">Menunggu Konfirmasi Vendor</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">🎉</div>
+        <div class="main">
+          <div class="id">#RM-20260812-0060</div>
+          <strong>Photobooth + Printer Instax</strong> · Party Rental Depok
+          <div class="text-xs text-muted mt-1">14–15 Agu 2026 · Rp550.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-berjalan">Sedang Disewa</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+        </div>
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">🔊</div>
+        <div class="main">
+          <div class="id">#RM-20260810-0055</div>
+          <strong>Sound System JBL 2x15"</strong> · Audio Pro Rental
+          <div class="text-xs text-muted mt-1">Berakhir 20 Agu 2026 — <strong style="color:var(--color-warning);">terlambat 1 hari</strong></div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-perhatian">Negosiasi Keterlambatan</span></div>
+        <a href="order-detail.html" class="btn btn-primary btn-sm">Tanggapi</a>
+      </div>
+        </div>
+        <div class="tab-panel">
+      <div class="list-row">
+        <div class="thumb">📷</div>
+        <div class="main">
+          <div class="id">#RM-20260701-0021</div>
+          <strong>Canon EOS R6 Mark II</strong> · Kamera Jakarta Rental
+          <div class="text-xs text-muted mt-1">1–3 Jul 2026 · Rp405.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-selesai">Selesai</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+      <div class="list-row">
+        <div class="thumb">🚲</div>
+        <div class="main">
+          <div class="id">#RM-20260615-0009</div>
+          <strong>Sepeda Lipat Brompton</strong> · Bike Rental Jaksel
+          <div class="text-xs text-muted mt-1">15–16 Jun 2026 · Rp180.000</div>
+        </div>
+        <div style="text-align:right;"><span class="badge badge-negatif">Dibatalkan</span></div>
+        <a href="order-detail.html" class="btn btn-secondary btn-sm">Lihat Detail</a>
+      </div>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+      <p class="text-sm text-muted">Yang dilihat akun demo yang baru dibuat.</p>
+      <div class="empty-state mt-4">
+        <div class="empty-icon" aria-hidden="true">&#128230;</div>
+        <p class="empty-title">Belum ada order</p>
+        <p>Setiap barang yang kamu sewa akan muncul di sini beserta status dan tenggatnya. Mulai dari katalog untuk membuat order pertamamu.</p>
+        <a href="../public/item-list.html" class="btn btn-primary">Jelajahi Katalog</a>
+      </div>
+      <div class="mt-5" aria-hidden="true">
+        <p class="text-xs text-muted">Keadaan memuat (skeleton):</p>
+        <div class="skeleton-row"><div class="skeleton skeleton-thumb"></div><div class="sk-main"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-80"></div><div class="skeleton skeleton-line w-60"></div></div></div>
+        <div class="skeleton-row"><div class="skeleton skeleton-thumb"></div><div class="sk-main"><div class="skeleton skeleton-line w-60"></div><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-80"></div></div></div>
+      </div>
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

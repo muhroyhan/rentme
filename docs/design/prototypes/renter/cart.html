@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keranjang — rentme</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  .store-group { border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: var(--space-5); overflow: hidden; }
+  .store-group-head { background: var(--color-surface); padding: var(--space-3) var(--space-4); font-weight: var(--weight-semibold); font-size: var(--text-sm); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+  .cart-line { display: grid; grid-template-columns: 72px 1fr auto; gap: var(--space-4); padding: var(--space-4); border-top: 1px solid var(--color-border); }
+  .cart-line .thumb { width: 72px; height: 72px; background: var(--color-surface); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: var(--text-2xl); color: var(--color-border); }
+  .cart-line .controls { display: flex; gap: var(--space-3); margin-top: var(--space-3); flex-wrap: wrap; align-items: flex-end; }
+  .cart-line .controls .field { margin-bottom: 0; }
+  .cart-line .controls .input, .cart-line .controls .select { font-size: var(--text-xs); padding: 6px var(--space-2); width: auto; }
+  .subtotal-row { text-align: right; padding: var(--space-3) var(--space-4); font-size: var(--text-sm); border-top: 1px solid var(--color-border); background: var(--color-surface); }
+  @media (max-width: 640px) { .cart-line { grid-template-columns: 56px 1fr; } .cart-line .side { grid-column: 1 / -1; text-align: left; } }
+</style>
+</head>
+<body>
+<!-- shell-app renter (AUD-LAY-01): keranjang justru tempat orang bolak-balik
+     ke katalog, jadi navigasi TIDAK dipersempit. Penyempitan hanya di checkout. -->
+<div class="app-shell has-sticky-cta">
+  <aside class="app-sidebar" id="sidebar">
+    <a href="../public/homepage.html" class="brand">rent<span class="dot">me</span></a>
+    <nav aria-label="Navigasi akun">
+      <details class="nav-group" open>
+        <summary>Akun</summary>
+        <div class="nav-group-items">
+        <a href="profile.html"><span class="icon" aria-hidden="true">&#128100;</span> Profil Saya</a>
+        <a href="addresses.html"><span class="icon" aria-hidden="true">&#128205;</span> Alamat</a>
+        <a href="identification.html"><span class="icon" aria-hidden="true">&#129706;</span> Identitas (KYC)</a>
+        <a href="bank-info.html"><span class="icon" aria-hidden="true">&#127974;</span> Info Bank</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Transaksi</summary>
+        <div class="nav-group-items">
+        <a href="../public/item-list.html"><span class="icon" aria-hidden="true">&#128269;</span> Cari Item</a>
+        <a href="cart.html" class="is-active" aria-current="page"><span class="icon" aria-hidden="true">&#128722;</span> Keranjang</a>
+        <a href="order-list.html"><span class="icon" aria-hidden="true">&#128230;</span> Order Saya</a>
+        <a href="dispute-detail.html"><span class="icon" aria-hidden="true">&#9878;&#65039;</span> Dispute</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <div class="nav-group-items">
+        <a href="balance.html"><span class="icon" aria-hidden="true">&#128176;</span> Saldo Saya</a>
+        <a href="withdrawal.html"><span class="icon" aria-hidden="true">&#127975;</span> Penarikan</a>
+        </div>
+      </details>
+      <hr class="sidebar-sep">
+      <a href="../vendor/store-create.html"><span class="icon" aria-hidden="true">&#127978;</span> Buka Toko</a>
+      <a href="../public/login.html"><span class="icon" aria-hidden="true">&#128682;</span> Keluar</a>
+    </nav>
+  </aside>
+  <div class="drawer-backdrop"></div>
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="flex-gap-3">
+        <button class="drawer-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <nav class="breadcrumb mb-0"><a href="../public/homepage.html">Beranda</a> / Keranjang</nav>
+          <h1 class="page-title">Keranjang</h1>
+        </div>
+      </div>
+      <div class="flex-gap-2"><div class="avatar">BS</div></div>
+    </div>
+
+    <div class="app-content">
+      <div class="layout-rail">
+        <div>
+          <div class="store-group">
+            <div class="store-group-head">
+              <span aria-hidden="true">&#127978;</span> Toko Lensa Kita
+              <span class="badge-attr badge-attr-ok">Terverifikasi</span>
+            </div>
+            <div class="cart-line">
+              <div class="thumb" aria-hidden="true">&#128247;</div>
+              <div>
+                <strong class="text-sm">Sony A7 III + Lensa 24-70mm f/2.8</strong>
+                <div class="text-xs text-muted mt-1">18&ndash;20 Sep 2026 (3 hari)</div>
+                <div class="controls">
+                  <div class="field">
+                    <label class="text-xs" for="c1-date">Tanggal</label>
+                    <input id="c1-date" class="input" value="18–20 Sep 2026">
+                  </div>
+                  <div class="field">
+                    <span class="label text-xs" id="c1-qty-lbl">Jumlah</span>
+                    <div class="qty-stepper" role="group" aria-labelledby="c1-qty-lbl">
+                      <button type="button" aria-label="Kurangi jumlah" disabled>&minus;</button>
+                      <input class="qty-val" value="1" aria-label="Jumlah unit" readonly>
+                      <button type="button" aria-label="Tambah jumlah" onclick="document.getElementById('t-cart-ubah').hidden=false">+</button>
+                    </div>
+                    <div class="qty-limit">maks. 2 unit untuk tanggal ini</div>
+                  </div>
+                  <div class="field">
+                    <label class="text-xs" for="c1-ship">Pengiriman</label>
+                    <select id="c1-ship" class="select"><option>Store Pickup</option><option>In-house Delivery</option></select>
+                  </div>
+                </div>
+                <div class="alert alert-warning mt-3" style="padding:var(--space-2) var(--space-3);font-size:var(--text-xs);">
+                  <span class="alert-icon" aria-hidden="true">&#9888;&#65039;</span>
+                  <div>19 Sep adalah hari libur toko — kamu berhak <strong>+1 hari sewa gratis</strong>.</div>
+                </div>
+                <div class="text-xs text-muted mt-2">Deposit: <strong>Rp2.000.000</strong> &middot; <span class="badge-attr">Immediate 14 Days</span></div>
+              </div>
+              <div class="side text-right">
+                <div class="money text-sm" style="font-weight:var(--weight-semibold);">Rp450.000</div>
+                <button class="btn btn-ghost btn-sm mt-2" type="button" onclick="document.getElementById('t-cart-hapus').hidden=false">Hapus</button>
+              </div>
+            </div>
+            <div class="subtotal-row">Subtotal toko: <strong class="mono">Rp450.000</strong></div>
+          </div>
+
+          <div class="store-group">
+            <div class="store-group-head">
+              <span aria-hidden="true">&#127978;</span> Camp Gear Rental
+              <span class="badge-attr badge-attr-ok">Terverifikasi</span>
+            </div>
+            <div class="cart-line">
+              <div class="thumb" aria-hidden="true">&#9978;</div>
+              <div>
+                <strong class="text-sm">Tenda Dome Eiger 4 Orang</strong>
+                <div class="text-xs text-muted mt-1">22&ndash;24 Sep 2026 (2 hari)</div>
+                <div class="controls">
+                  <div class="field">
+                    <label class="text-xs" for="c2-date">Tanggal</label>
+                    <input id="c2-date" class="input" value="22–24 Sep 2026">
+                  </div>
+                  <div class="field">
+                    <span class="label text-xs" id="c2-qty-lbl">Jumlah</span>
+                    <div class="qty-stepper" role="group" aria-labelledby="c2-qty-lbl">
+                      <button type="button" aria-label="Kurangi jumlah">&minus;</button>
+                      <input class="qty-val" value="2" aria-label="Jumlah unit" readonly>
+                      <button type="button" aria-label="Tambah jumlah" disabled>+</button>
+                    </div>
+                    <div class="qty-limit">maks. 2 unit untuk tanggal ini</div>
+                  </div>
+                  <div class="field">
+                    <label class="text-xs" for="c2-ship">Pengiriman</label>
+                    <select id="c2-ship" class="select"><option>In-house Delivery</option><option>Store Pickup</option></select>
+                  </div>
+                </div>
+                <div class="text-xs text-muted mt-2">Deposit: <strong>Rp200.000</strong> &middot; <span class="badge-attr">Last Minute</span></div>
+              </div>
+              <div class="side text-right">
+                <div class="money text-sm" style="font-weight:var(--weight-semibold);">Rp180.000</div>
+                <button class="btn btn-ghost btn-sm mt-2" type="button" onclick="document.getElementById('t-cart-hapus').hidden=false">Hapus</button>
+              </div>
+            </div>
+            <div class="subtotal-row">Subtotal toko: <strong class="mono">Rp180.000</strong></div>
+          </div>
+
+          <div class="alert alert-danger">
+            <span class="alert-icon" aria-hidden="true">&#128683;</span>
+            <div><strong>Item tidak dapat ditambahkan:</strong> &ldquo;Speaker JBL Partybox&rdquo; adalah milik tokomu sendiri. Kamu tidak dapat menyewa barangmu sendiri.</div>
+          </div>
+
+          <!-- ===== Keadaan alternatif (AUD-CMP-02 opsi B) ===== -->
+          <h2 class="h5 mt-7">Keadaan lain halaman ini</h2>
+          <p class="text-sm text-muted">Ditampilkan berdampingan agar tata letaknya terverifikasi dalam konteks, bukan hanya terdokumentasi.</p>
+
+          <div class="empty-state mt-4">
+            <div class="empty-icon" aria-hidden="true">&#128722;</div>
+            <p class="empty-title">Keranjangmu masih kosong</p>
+            <p>Telusuri katalog dan tambahkan barang yang ingin kamu sewa. Harga lengkap — termasuk deposit dan ongkir — selalu tampil sebelum kamu membayar.</p>
+            <a href="../public/item-list.html" class="btn btn-primary">Jelajahi Katalog</a>
+          </div>
+
+          <div class="mt-5" aria-hidden="true">
+            <p class="text-xs text-muted">Keadaan memuat (skeleton):</p>
+            <div class="skeleton-row">
+              <div class="skeleton skeleton-thumb"></div>
+              <div class="sk-main">
+                <div class="skeleton skeleton-line w-60"></div>
+                <div class="skeleton skeleton-line w-40"></div>
+                <div class="skeleton skeleton-line w-80"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rail-sticky">
+          <div class="price-breakdown">
+            <h2 class="pb-title h5">Total Belanja (2 toko)</h2>
+            <div class="row"><span>Sewa</span><span class="amount">Rp630.000</span></div>
+            <div class="row"><span>Service fee (5%)</span><span class="amount">Rp31.500</span></div>
+            <div class="row"><span>Ongkir</span><span class="amount">Rp25.000</span></div>
+            <div class="row"><span>Deposit (dikembalikan)</span><span class="amount">Rp2.200.000</span></div>
+            <hr>
+            <div class="row total"><span>Total</span><span class="amount">Rp2.886.500</span></div>
+            <p class="price-note">Rincian ini identik dengan yang akan tampil di checkout — tidak ada biaya baru yang muncul di langkah berikutnya.</p>
+          </div>
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg mt-4">Lanjut ke Checkout</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky CTA mobile (AUD-LAY-03). Tidak berlaku di checkout (shell-focus). -->
+<div class="sticky-cta">
+  <div class="cta-price">
+    <span class="cta-total">Rp2.886.500</span>
+    <span class="cta-note">Termasuk deposit Rp2.200.000</span>
+  </div>
+  <a href="checkout.html" class="btn btn-primary">Checkout</a>
+</div>
+
+<div class="toast-stack" id="t-cart-ubah" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Keranjang diperbarui</span><div class="text-xs text-muted">Kuantitas Sony A7 III menjadi 1 unit. Total dihitung ulang.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+<div class="toast-stack" id="t-cart-hapus" role="status" aria-live="polite" hidden>
+  <div class="toast toast-success">
+    <span aria-hidden="true">&#9989;</span>
+    <div class="toast-body"><span class="toast-title">Item dihapus</span><div class="text-xs text-muted">Tripod Manfrotto dikeluarkan dari keranjang.</div></div>
+    <button class="toast-close" type="button" aria-label="Tutup notifikasi" onclick="this.closest('.toast-stack').hidden=true">&times;</button>
+  </div>
+</div>
+</body>
+</html>
