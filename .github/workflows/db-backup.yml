@@ -1,0 +1,31 @@
+name: db-backup
+
+# §5.5: daily dump to object storage. TODO(deploy-infra): no Neon/R2 account
+# exists yet (S0) — this workflow is correct in shape but guarded so it
+# never pretends to succeed against infrastructure that isn't provisioned.
+on:
+  schedule:
+    - cron: "0 18 * * *" # 01:00 GMT+7
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump PostgreSQL to object storage
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          R2_BUCKET: ${{ secrets.R2_BACKUP_BUCKET }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$R2_BUCKET" ]; then
+            echo "TODO(deploy-infra): PROD_DATABASE_URL / R2 secrets not set — no hosted Neon/R2 account yet (S0). Skipping backup."
+            exit 0
+          fi
+          sudo apt-get update && sudo apt-get install -y postgresql-client awscli
+          STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          pg_dump "$DATABASE_URL" --format=custom --file="rentme-${STAMP}.dump"
+          aws s3 cp "rentme-${STAMP}.dump" "s3://${R2_BUCKET}/db-backups/rentme-${STAMP}.dump" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"

@@ -1,0 +1,24 @@
+name: keepalive
+
+# §5.2.3: free-tier backends (Render) sleep after 15 min idle, which can
+# make scheduled jobs (§2.1.5) silently miss their run. This is the guard —
+# it does NOT replace §2.5.5's condition-based idempotency, it just reduces
+# how often the sleep window is hit at all.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping API health endpoint
+        env:
+          API_HEALTH_URL: ${{ secrets.API_HEALTH_URL }}
+        run: |
+          if [ -z "$API_HEALTH_URL" ]; then
+            echo "TODO(deploy-infra): API_HEALTH_URL secret not set — no hosted backend yet (S0). Skipping ping."
+            exit 0
+          fi
+          curl -fsS --max-time 20 "$API_HEALTH_URL"

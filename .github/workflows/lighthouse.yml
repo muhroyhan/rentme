@@ -1,0 +1,28 @@
+name: lighthouse
+
+# §5.3.1 / C2 / C3: Lighthouse CI, fails below budget. Runs against a real
+# production build served by `next start`, not `next dev`, so the numbers
+# reflect what a visitor actually gets.
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w apps/web
+      - name: Start production server
+        working-directory: apps/web
+        run: npx next start -p 3100 &
+      - name: Wait for server
+        run: npx wait-on http://localhost:3100 --timeout 60000
+      - name: Run Lighthouse CI
+        working-directory: apps/web
+        run: npx @lhci/cli@0.14.x autorun --config=./lighthouserc.json
