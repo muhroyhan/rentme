@@ -22,6 +22,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run build -w packages/contracts
       - run: npm run lint --workspaces --if-present
       - run: npm run typecheck --workspaces --if-present
 
@@ -48,6 +49,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run prisma:generate -w apps/api
       # Testcontainers pulls its own Postgres image and talks to the
       # runner's Docker daemon directly — no docker-compose service needed.
       - run: npm run test:integration -w apps/api
@@ -94,7 +96,7 @@ jobs:
       - name: Assert schema is back to empty
         run: |
           REMAINING=$(PGPASSWORD=rentme psql -h localhost -U rentme -d rentme -tAc \
-            "select count(*) from information_schema.tables where table_schema = 'public'")
+            "select count(*) from information_schema.tables where table_schema = 'public' and table_name != '_prisma_migrations'")
           echo "Remaining application tables: $REMAINING"
           if [ "$REMAINING" != "0" ]; then
             echo "::error::down migrations left $REMAINING table(s) behind"
@@ -121,5 +123,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run prisma:generate -w apps/api
+      - run: npm run build -w packages/contracts
       - run: npm run build -w apps/api
       - run: npm run build -w apps/web
