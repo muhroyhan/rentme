@@ -1,0 +1,13 @@
+{
+  "name": "@rentme/config",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.js",
+  "exports": {
+    "./tsconfig-base.json": "./tsconfig-base.json",
+    "./tsconfig-nest.json": "./tsconfig-nest.json",
+    "./eslint-base": "./eslint-base.js",
+    "./eslint-domain-purity": "./eslint-domain-purity.js",
+    "./tailwind-preset": "./tailwind-preset.js"
+  }
+}
