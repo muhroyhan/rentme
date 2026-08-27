@@ -5,6 +5,12 @@ name: e2e
 # webServer (apps/web/playwright.config.ts boots `next dev` on :3100)
 # against the PR's code directly. Once Vercel preview deploys exist, point
 # `baseURL`/`PLAYWRIGHT_BASE_URL` at the preview URL instead.
+#
+# From S1 the suite covers E2E-01 (registrasi → OTP → verifikasi email →
+# login), which talks to the real API — so this job also boots Postgres,
+# applies the migrations, seeds (C9), and starts apps/api. The spec refuses to
+# skip when CI is set: an API that failed to start must fail the run, not
+# quietly reduce it to the homepage smoke test.
 on:
   pull_request:
     branches: [main]
@@ -12,6 +18,39 @@ on:
 jobs:
   playwright:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: rentme
+          POSTGRES_PASSWORD: rentme
+          POSTGRES_DB: rentme
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rentme"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        # BullMQ connects at boot (§2.1 scheduler); without this the API logs
+        # connection errors on every retry and the run gets noisier the longer
+        # it lasts.
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://rentme:rentme@localhost:5432/rentme
+      REDIS_URL: redis://localhost:6379
+      # apps/web runs on :3100 under Playwright, so that is the origin the API
+      # must allow — the browser blocks the response otherwise.
+      CORS_ORIGIN: http://localhost:3100
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
+      JWT_SECRET: e2e-secret-not-used-in-any-deployed-environment
+      DEMO_MODE: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +58,24 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run prisma:generate -w apps/api
+      - run: npm run build -w packages/contracts
+      - name: Apply migrations
+        working-directory: apps/api
+        run: npx prisma migrate deploy
+      - name: Seed demo data (C9)
+        run: npm run seed
+      - run: npm run build -w apps/api
+      - name: Start API
+        run: |
+          npm run start -w apps/api &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3001/api/v1/health > /dev/null; then
+              echo "API up after ${i}s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::API did not become healthy within 60s"; exit 1
       - name: Install Playwright browsers
         working-directory: apps/web
         run: npx playwright install --with-deps chromium
