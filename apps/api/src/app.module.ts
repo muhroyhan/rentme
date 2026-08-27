@@ -8,6 +8,8 @@ import { QueueModule } from './infra/queue/queue.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ExamplesModule } from './modules/examples/examples.module';
 import { HealthModule } from './modules/health/health.module';
+import { RegionsModule } from './modules/regions/regions.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -28,6 +30,8 @@ import { HealthModule } from './modules/health/health.module';
     HealthModule,
     ExamplesModule,
     AuthModule,
+    UsersModule,
+    RegionsModule,
   ],
   providers: [
     {

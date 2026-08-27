@@ -25,7 +25,9 @@ export function StatusBadge({ tone, children }: StatusBadgeProps) {
 export type AttrBadgeEmphasis = 'strong' | 'ok' | 'alert';
 
 export interface AttrBadgeProps {
-  emphasis?: AttrBadgeEmphasis;
+  /** `| undefined` explicitly: callers pass a dictionary entry whose emphasis
+      is absent for the neutral variant (exactOptionalPropertyTypes). */
+  emphasis?: AttrBadgeEmphasis | undefined;
   children: ReactNode;
 }
 

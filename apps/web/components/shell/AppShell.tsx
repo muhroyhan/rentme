@@ -3,14 +3,60 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { sidebarByVariant, type NavGroupDef, type ShellVariant } from './sidebarNav';
+import { sidebarByVariant, type NavGroupDef, type NavLink, type ShellVariant } from './sidebarNav';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useSession } from '@/components/session/SessionProvider';
+import { AttrBadge } from '@/components/ui/Badge';
+import { identityStatusEntry } from '@/lib/kamus-status';
+import { initials } from '@/lib/format';
 
 export interface AppShellProps {
   variant: ShellVariant;
   title: string;
   breadcrumb?: string;
+  /** `.app-content-narrow` (900px) — what renter/profile.html and addresses.html use. */
+  narrow?: boolean;
   children: ReactNode;
+}
+
+function NavItem({
+  link,
+  pathname,
+  onLogout,
+}: {
+  link: NavLink;
+  pathname: string;
+  onLogout?: () => void;
+}) {
+  const icon = (
+    <>
+      <span className="icon" aria-hidden="true">
+        {link.icon}
+      </span>{' '}
+      {link.label}
+    </>
+  );
+
+  // "Keluar" is a write — it revokes the refresh-token family server-side
+  // (POST /auth/logout) — so it is a button, not a link that merely lands on
+  // /masuk while the old session stays valid.
+  if (link.action === 'logout') {
+    return (
+      <button type="button" className="nav-action" onClick={onLogout}>
+        {icon}
+      </button>
+    );
+  }
+
+  return (
+    <Link
+      href={link.href}
+      className={pathname === link.href ? 'is-active' : ''}
+      aria-current={pathname === link.href ? 'page' : undefined}
+    >
+      {icon}
+    </Link>
+  );
 }
 
 function NavGroup({ group, pathname }: { group: NavGroupDef; pathname: string }) {
@@ -37,12 +83,7 @@ function NavGroup({ group, pathname }: { group: NavGroupDef; pathname: string })
       {open && (
         <div className="nav-group-items">
           {group.links.map((link) => (
-            <Link key={link.href} href={link.href} className={pathname === link.href ? 'is-active' : ''} aria-current={pathname === link.href ? 'page' : undefined}>
-              <span className="icon" aria-hidden="true">
-                {link.icon}
-              </span>{' '}
-              {link.label}
-            </Link>
+            <NavItem key={link.href} link={link} pathname={pathname} />
           ))}
         </div>
       )}
@@ -57,33 +98,25 @@ function NavGroup({ group, pathname }: { group: NavGroupDef; pathname: string })
  * actually toggles via real state + a real focus trap, per the S0 "utang
  * implementasi" checklist — the prototype only had styled-but-inert markup.
  */
-export function AppShell({ variant, title, breadcrumb, children }: AppShellProps) {
+export function AppShell({ variant, title, breadcrumb, narrow = false, children }: AppShellProps) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const sidebar = sidebarByVariant[variant];
   const drawerRef = useFocusTrap(drawerOpen, () => setDrawerOpen(false));
+  const { me, logout } = useSession();
+  const identity = me ? identityStatusEntry(me.identity_status) : null;
 
   const navContent = (
     <nav aria-label="Navigasi akun">
       {sidebar.topLinks?.map((link) => (
-        <Link key={link.href} href={link.href} className={pathname === link.href ? 'is-active' : ''} aria-current={pathname === link.href ? 'page' : undefined}>
-          <span className="icon" aria-hidden="true">
-            {link.icon}
-          </span>{' '}
-          {link.label}
-        </Link>
+        <NavItem key={link.href} link={link} pathname={pathname} onLogout={() => void logout()} />
       ))}
       {sidebar.groups.map((group) => (
         <NavGroup key={group.title} group={group} pathname={pathname} />
       ))}
       <hr className="sidebar-sep" />
       {sidebar.footerLinks.map((link) => (
-        <Link key={link.href} href={link.href}>
-          <span className="icon" aria-hidden="true">
-            {link.icon}
-          </span>{' '}
-          {link.label}
-        </Link>
+        <NavItem key={link.href} link={link} pathname={pathname} onLogout={() => void logout()} />
       ))}
     </nav>
   );
@@ -121,11 +154,17 @@ export function AppShell({ variant, title, breadcrumb, children }: AppShellProps
               <h1 className="page-title">{title}</h1>
             </div>
           </div>
-          <div className="flex-gap-2">
-            <div className="avatar">RM</div>
+          <div className="flex-gap-3">
+            {identity && (
+              <>
+                <span className="text-xs text-muted">Identitas</span>{' '}
+                <AttrBadge emphasis={identity.emphasis}>{identity.label}</AttrBadge>
+              </>
+            )}
+            <div className="avatar">{me ? initials(me.full_name) : ' '}</div>
           </div>
         </div>
-        <div className="app-content">{children}</div>
+        <div className={narrow ? 'app-content-narrow' : 'app-content'}>{children}</div>
       </div>
     </div>
   );

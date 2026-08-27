@@ -38,6 +38,10 @@ const DELIBERATELY_PUBLIC = new Set([
   'POST /auth/email/resend',
   'POST /auth/password/forgot',
   'POST /auth/password/reset',
+  // §2.4.2 — published administrative reference data. A guest fills in an
+  // address before having an account (REQ-CART-05).
+  'GET /regions/cities',
+  'GET /regions/districts',
 ]);
 
 @Module({ imports: [AppModule, DiscoveryModule] })
@@ -139,8 +143,9 @@ describe('TC-SEC-14 — every route makes an explicit authorization decision', (
     expect(stale).toEqual([]);
   });
 
-  it('no account route is public (the /me surface arrives with the account commit)', () => {
+  it('every account route is protected, not merely assumed to be', () => {
     const accountRoutes = routes.filter((route) => /\s\/me(\/|$)/.test(route.signature));
+    expect(accountRoutes.length).toBeGreaterThanOrEqual(7);
     expect(accountRoutes.filter((route) => route.isPublic)).toEqual([]);
   });
 });

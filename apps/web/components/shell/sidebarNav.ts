@@ -8,6 +8,12 @@ export interface NavLink {
   href: string;
   label: string;
   icon: string; // emoji, aria-hidden — decorative per README "Ikon memakai emoji"
+  /**
+   * Set on entries that perform a write instead of navigating. "Keluar" must
+   * revoke the refresh-token family (POST /auth/logout), so <AppShell> renders
+   * it as a button; `href` stays as the destination afterwards.
+   */
+  action?: 'logout';
 }
 
 export interface NavGroupDef {
@@ -53,7 +59,7 @@ export const renterSidebar: SidebarDef = {
   ],
   footerLinks: [
     { href: '/vendor/toko/baru', label: 'Buka Toko', icon: '🏬' },
-    { href: '/masuk', label: 'Keluar', icon: '🚪' },
+    { href: '/masuk', label: 'Keluar', icon: '🚪', action: 'logout' },
   ],
 };
 
@@ -93,7 +99,7 @@ export const vendorSidebar: SidebarDef = {
   ],
   footerLinks: [
     { href: '/pesanan', label: 'Beralih ke Renter', icon: '🤝' },
-    { href: '/masuk', label: 'Keluar', icon: '🚪' },
+    { href: '/masuk', label: 'Keluar', icon: '🚪', action: 'logout' },
   ],
 };
 
@@ -128,7 +134,7 @@ export const adminSidebar: SidebarDef = {
       links: [{ href: '/admin/withdrawal', label: 'Withdrawal', icon: '💸' }],
     },
   ],
-  footerLinks: [{ href: '/masuk', label: 'Keluar', icon: '🚪' }],
+  footerLinks: [{ href: '/masuk', label: 'Keluar', icon: '🚪', action: 'logout' }],
 };
 
 export const sidebarByVariant = {

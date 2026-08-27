@@ -39,6 +39,16 @@ test.describe('homepage skeleton (S0)', () => {
 
   test('mobile drawer toggles open and closed via real state', async ({ page }) => {
     await page.setViewportSize({ width: 480, height: 900 });
+
+    // Since S1 every `(app)` route is behind a session, so the shell can only
+    // be reached by logging in. The seeded demo renter (C9) is a real account
+    // with a real password — no test-only bypass exists, deliberately.
+    await page.goto('/masuk');
+    await page.getByLabel('Email').fill('renter@rentme.demo');
+    await page.getByLabel('Kata sandi').fill('demo1234');
+    await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+    await expect(page).toHaveURL(/\/akun\/profil$/);
+
     await page.goto('/pesanan');
 
     const sidebar = page.locator('#sidebar');
