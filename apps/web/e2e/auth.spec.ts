@@ -29,7 +29,7 @@ test.beforeAll(async ({ request }) => {
 test.beforeEach(() => {
   test.skip(
     !apiUp,
-    `API tidak berjalan di ${API_BASE_URL}. Jalankan: npm run dev:infra && npm run start:dev -w apps/api`,
+    `API tidak berjalan di ${API_BASE_URL}. Jalankan: npm run dev:infra && npm run dev -w apps/api`,
   );
 });
 

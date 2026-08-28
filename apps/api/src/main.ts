@@ -1,3 +1,12 @@
+// Must be the first import: the Prisma CLI (migrate/generate) auto-loads
+// .env on its own, but the running app never did — everything here reads
+// process.env directly (auth.config.ts, PrismaService's implicit datasource
+// URL), so without this, `npm run dev` throws
+// PrismaClientInitializationError unless every var happens to already be
+// exported in the shell. dotenv never overwrites a var that is already set,
+// so this is a no-op in every environment (CI, Testcontainers) that sets its
+// own env vars and has no .env file.
+import 'dotenv/config';
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';

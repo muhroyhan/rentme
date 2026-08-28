@@ -9,6 +9,9 @@
  * Scope is S1's slice: regions (reference data for the address cascade) and the
  * demo accounts. Later sprints extend this file with their own tables.
  */
+// Run directly via ts-node, not through main.ts, so it needs its own env
+// loading — see the identical note in src/main.ts.
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { Algorithm, hash } from '@node-rs/argon2';
 
