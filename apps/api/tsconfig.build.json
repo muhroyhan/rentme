@@ -1,0 +1,11 @@
+{
+  // Build-only view of tsconfig.json: `src/` and nothing else.
+  //
+  // Without this, `nest build` compiles test/ and scripts/ as well, which makes
+  // `src` a *sibling* of them under dist/ — the entry point silently moves to
+  // dist/src/main.js and both `npm start` and the `node dist/main.js` step in
+  // e2e.yml break, while the build itself still reports success.
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "test", "scripts", "**/*.spec.ts", "**/*.int-spec.ts"]
+}

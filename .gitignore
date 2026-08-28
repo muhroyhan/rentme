@@ -12,3 +12,4 @@ packages/contracts/src/openapi.ts.bak
 npm-debug.log*
 .DS_Store
 Thumbs.db
+node_modules

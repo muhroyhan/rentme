@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Public } from '../../common/auth/public.decorator';
 import { DomainException } from '../../common/filters/domain-exception';
 
 /**
@@ -9,12 +10,16 @@ import { DomainException } from '../../common/filters/domain-exception';
 @ApiTags('examples')
 @Controller('examples')
 export class ExamplesController {
+  // Both routes are demonstrations of the error contract, carrying no user
+  // data — public so they stay reachable exactly as S0 proved them.
+  @Public()
   @Get('ping')
   @ApiOperation({ summary: 'Trivial liveness check for the examples module' })
   ping(): { ok: true } {
     return { ok: true };
   }
 
+  @Public()
   @Get('error-demo')
   @ApiOperation({
     summary: 'Deliberately throws, demonstrating the §2.4.12 error envelope',

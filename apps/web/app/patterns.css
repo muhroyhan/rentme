@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Layout patterns promoted out of the prototypes' per-page <style> blocks.
+
+   The prototypes repeat these rules inline on every auth page
+   (login/register/verify-phone-otp) and every account page
+   (profile/addresses). components.css's own criterion is "appears on >=3
+   pages", so they belong in a shared layer rather than being copy-pasted into
+   nine React components.
+
+   Kept separate from globals.css deliberately: globals.css is a byte-for-byte
+   copy of the prototype's tokens.css + components.css and must stay
+   diffable against it. Additions go here instead.
+
+   Every value below is a token (rule P7) — no raw hex, rgba, duration, or
+   off-scale font-size.
+   ========================================================================== */
+
+/* --- Auth card (public/login.html, register.html, verify-phone-otp.html) --- */
+
+.auth-wrap {
+  min-height: calc(100vh - 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* register.html uses a slightly wider card — it has four fields, not two. */
+.auth-card-wide {
+  max-width: 420px;
+}
+
+.auth-card .brand {
+  display: block;
+  text-align: center;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-2xl);
+}
+
+.auth-footer-link {
+  text-align: center;
+  font-size: var(--text-sm);
+  margin-top: var(--space-5);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-fg-muted);
+  font-size: var(--text-xs);
+  margin: var(--space-5) 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* --- OTP input (public/verify-phone-otp.html) ---------------------------- */
+
+.otp-inputs {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  margin: var(--space-5) 0;
+}
+
+.otp-inputs input {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: var(--text-xl);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-bold);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.otp-inputs input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-tint);
+}
+
+.countdown {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-fg-muted);
+}
+
+/* --- Profile (renter/profile.html) --------------------------------------- */
+
+.profile-hero {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+
+.profile-hero .avatar {
+  width: 72px;
+  height: 72px;
+  font-size: var(--text-2xl);
+}
+
+.stat-mini {
+  display: flex;
+  gap: var(--space-6);
+  margin-top: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.stat-mini div {
+  font-size: var(--text-sm);
+}
+
+.stat-mini .val {
+  font-weight: var(--weight-semibold);
+  font-family: var(--font-mono);
+}
+
+.role-switch {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.role-switch .role-pill {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.role-switch .role-pill.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+/* Collapses to one column on narrow screens, like the rest of the shell. */
+@media (max-width: 860px) {
+  .role-switch {
+    flex-direction: column;
+  }
+
+  .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --- Address list (renter/addresses.html) -------------------------------- */
+
+.addr-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.addr-card + .addr-card {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 860px) {
+  .addr-card {
+    flex-direction: column;
+  }
+}
+
+/* --- Sidebar action item (shell-app) -------------------------------------
+   "Keluar" performs a write (POST /auth/logout) before it navigates, so it is
+   a <button>, not an <a>. components.css styles `.app-sidebar nav a` only —
+   this gives the button the identical box without touching that file. */
+
+.app-sidebar nav button.nav-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-fg-inverse-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.app-sidebar nav button.nav-action:hover {
+  background: var(--color-surface-inverse-raised);
+  color: var(--color-fg-inverse);
+}
+
+/* --- Bank info gate (renter/bank-info.html, turunan addresses.html) ------- */
+
+.bank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.bank-row + .bank-row {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 860px) {
+  .bank-row {
+    flex-direction: column;
+  }
+}
