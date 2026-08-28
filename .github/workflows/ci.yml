@@ -23,6 +23,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build -w packages/contracts
+      # Without this, @prisma/client's types are the unbuilt stub — no
+      # PrismaClientKnownRequestError, query results untyped — which cascades
+      # into implicit-any everywhere a query result is used. The other three
+      # jobs already generate before touching apps/api; this one didn't.
+      - run: npm run prisma:generate -w apps/api
       - run: npm run lint --workspaces --if-present
       - run: npm run typecheck --workspaces --if-present
 
